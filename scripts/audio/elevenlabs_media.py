@@ -115,12 +115,23 @@ def plan(project_dir: Path, kind: str, only: set[str] | None = None, force: bool
         unknown = sorted(only - {i["id"] for i in items})
         if unknown:
             raise ac.StudioError(f"--only: no ElevenLabs {spec['list']} named {unknown}")
-    rows = []
+    rows: list[dict[str, Any]] = []
+    owner: dict[str, dict[str, Any]] = {}
     for item in items:
         if not item["file"].startswith(OUT_DIR) or not item["file"].endswith(".wav"):
             raise ac.StudioError(f"{item['id']}: file must be {OUT_DIR}<name>.wav inside the project (got {item['file']})")
         body, fmt, seconds = request_for(kind, item, timeline)
         params = ac.sha256_json({"body": body, "output_format": fmt})
+        first = owner.get(item["file"])
+        if first is not None:
+            # Several cues may reuse one file (a house tick on every cut): it is made, and paid for, once.
+            if first["params"] != params or prep_mode(kind, item) != first["mode"]:
+                raise ac.StudioError(f"{item['id']}: shares {item['file']} with {first['id']} but asks for a different sound; "
+                                     f"give it its own file or the same elevenlabs block")
+            rows.append({"id": item["id"], "file": item["file"], "body": body, "output_format": fmt, "seconds": seconds,
+                         "params": params, "action": "shared", "shared_with": first["id"], "credits": 0,
+                         "prompt": item["elevenlabs"]["prompt"]})
+            continue
         exists = (project_dir / item["file"]).is_file()
         if only is not None:
             action = "generate" if item["id"] in only and (force or not exists or params != item["elevenlabs"].get("params_sha256")) else "keep"
@@ -130,7 +141,8 @@ def plan(project_dir: Path, kind: str, only: set[str] | None = None, force: bool
             action = "generate" if params != item["elevenlabs"].get("params_sha256") else "keep"
         rows.append({"id": item["id"], "file": item["file"], "body": body, "output_format": fmt, "seconds": seconds,
                      "params": params, "action": action, "credits": estimate_credits(kind, seconds) if action == "generate" else 0,
-                     "prompt": item["elevenlabs"]["prompt"]})
+                     "prompt": item["elevenlabs"]["prompt"], "mode": prep_mode(kind, item)})
+        owner[item["file"]] = rows[-1]
     return {"kind": kind, "doc": doc, "rows": rows, "credits": sum(r["credits"] for r in rows)}
 
 
@@ -138,21 +150,53 @@ def print_plan(p: dict[str, Any]) -> None:
     unit = "40 credits/s" if p["kind"] == "sfx" else f"~{MUSIC_CREDITS_PER_MIN} credits/min (varies by plan)"
     print(f"ElevenLabs {p['kind']} plan ({unit}):")
     for r in p["rows"]:
-        flag = "GENERATE" if r["action"] == "generate" else "keep    "
-        print(f"  {flag} {r['id']:<6} {r['seconds']:6.1f}s  {r['credits']:5d} cr  {r['prompt'][:70]!r}")
+        flag = {"generate": "GENERATE", "shared": "shared  "}.get(r["action"], "keep    ")
+        what = f"same file as {r['shared_with']}" if r["action"] == "shared" else repr(r["prompt"][:70])
+        print(f"  {flag} {r['id']:<6} {r['seconds']:6.1f}s  {r['credits']:5d} cr  {what}")
     n = sum(1 for r in p["rows"] if r["action"] == "generate")
     print(f"Total: {n} generation(s), about {p['credits']} credits (about {p['credits'] * 2} with one retake each).")
 
 
-def decode_to_wav(raw: Path, out: Path) -> None:
+def prepare(raw: Path, out: Path, mode: str) -> None:
+    """Decode to 48 kHz stereo WAV and prepare it like the house library, so cue gain_db means the same for every file.
+
+    oneshot: 5 ms guards, peak to −1 dBFS. loop: integrated loudness to −23 LUFS, no edge fades (seamless).
+    bed (music): −23 LUFS with a −1.5 dBFS limiter and short edge fades. The mixer sets the final levels.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=f".{out.stem}.", suffix=".wav", dir=out.parent)
-    os.close(fd)
-    try:
-        ac.ffmpeg("-i", str(raw), "-ar", str(ac.SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_s16le", tmp)
-        os.replace(tmp, out)
-    finally:
-        Path(tmp).unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(prefix="el-prep-") as work:
+        flat = Path(work) / "flat.wav"
+        ac.ffmpeg("-i", str(raw), "-ar", str(ac.SAMPLE_RATE), "-ac", "2", "-c:a", "pcm_f32le", str(flat))
+        dur = ac.decoded_duration(flat)
+        if mode == "oneshot":
+            guarded = Path(work) / "guarded.wav"
+            ac.ffmpeg("-i", str(flat), "-af", f"afade=t=in:st=0:d=0.005,afade=t=out:st={max(0.0, dur - 0.005):.6f}:d=0.005",
+                      "-c:a", "pcm_f32le", str(guarded))
+            peak = ac.peak_dbfs(guarded)
+            if peak is None:
+                raise ac.StudioError(f"{out.name}: ElevenLabs returned silence")
+            src, chain = guarded, f"volume={synth.SFX_PEAK_DBFS - peak:.4f}dB"
+        else:
+            level = ac.loudness(flat)["integrated_lufs"]
+            if level is None:
+                raise ac.StudioError(f"{out.name}: ElevenLabs returned silence")
+            src = flat
+            chain = f"volume={synth.BED_LUFS - level:.4f}dB,alimiter=limit={ac.db_to_amp(-1.5):.6f}:level=false:latency=true"
+            if mode == "bed":
+                chain += f",afade=t=in:st=0:d=0.02,afade=t=out:st={max(0.0, dur - 0.05):.6f}:d=0.05"
+        fd, tmp = tempfile.mkstemp(prefix=f".{out.stem}.", suffix=".wav", dir=out.parent)
+        os.close(fd)
+        try:
+            ac.ffmpeg("-i", str(src), "-af", chain, "-c:a", "pcm_s24le", tmp)
+            os.replace(tmp, out)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+
+
+def prep_mode(kind: str, item: dict[str, Any]) -> str:
+    if kind == "music":
+        return "bed"
+    return "loop" if item.get("kind") == "ambience" or item["elevenlabs"].get("loop") else "oneshot"
 
 
 def check_gate(project_dir: Path, allow_without_gate: str | None) -> None:
@@ -202,16 +246,19 @@ def generate(project_dir: Path, p: dict[str, Any], client: ElevenLabsClient, lic
         with tempfile.TemporaryDirectory(prefix="el-media-") as work:
             raw = Path(work) / f"raw{extension(row['output_format'])}"
             raw.write_bytes(result.audio)
-            decode_to_wav(raw, project_dir / row["file"])
+            prepare(raw, project_dir / row["file"], prep_mode(kind, item))
         used = result.cost if result.cost is not None else float(row["credits"])
         credits += used
-        block = item["elevenlabs"]
-        block.update({"params_sha256": row["params"], "request_id": result.request_id, "generated_at": ac.now_iso(),
-                      "credits": used, "output_format": row["output_format"]})
+        stamp = {"params_sha256": row["params"], "request_id": result.request_id, "generated_at": ac.now_iso(),
+                 "output_format": row["output_format"]}
         if row["body"].get("model_id"):
-            block["model_id"] = row["body"]["model_id"]
+            stamp["model_id"] = row["body"]["model_id"]
         if kind == "music":
-            block["song_id"] = result.song_id
+            stamp["song_id"] = result.song_id
+        item["elevenlabs"].update(stamp, credits=used)
+        for other in p["rows"]:
+            if other["action"] == "shared" and other["shared_with"] == row["id"]:
+                by_id[other["id"]]["elevenlabs"].update(stamp, credits=0)
         scene = item.get("scene_id") or item.get("start_scene")
         cost_record(project_dir, kind, row["id"], scene, row["seconds"], used, result.request_id, result.cost is None)
         write(project_dir, kind, doc, license_check, notes)

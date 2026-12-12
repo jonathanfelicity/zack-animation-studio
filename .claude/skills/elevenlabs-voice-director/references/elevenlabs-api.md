@@ -85,6 +85,25 @@ A failed segment gets `status: "failed"`, `attempts`, `error` in `narration.json
 
 API credit cost per character (pricing FAQ): Eleven v4, v3 and Multilingual v2 **1 credit/char**; Turbo, Flash and v3 Conversational **0.5 credit/char**. The API price list gives the same 2:1 ratio in USD: $0.08 per 1K characters for v4, v3 and Multilingual v2, and $0.04 for v4 Turbo, v3 Conversational and Flash/Turbo. Self-serve plans deduct credits at a plan-specific rate. See `licensing-and-cost.md` for the estimate and approval flow.
 
+## Sound effects and music (billed; the user wants ElevenLabs for all audio)
+
+Checked in the official docs on 2026-12-12. No page showed a date.
+
+| | Sound effects | Music |
+|---|---|---|
+| Call | `POST /v1/sound-generation?output_format=…` | `POST /v1/music?output_format=…` |
+| Body the studio sends | `text`, `duration_seconds` (0.5–30, always set), `loop`, `prompt_influence` (0–1, default 0.3), `model_id` `eleven_text_to_sound_v3` | `prompt`, `music_length_ms` (3000–600000; the capability page says 5 min max, so the studio caps at 300 s), `force_instrumental` true, `model_id` `music_v2_5` |
+| Not used | `enable_logging=false` (enterprise only) | `composition_plan` (can't be combined with `prompt`), `seed` (can't be combined with `prompt`), `finetune_id`, `sign_with_c2pa`, `store_for_inpainting` |
+| Response | raw audio bytes in `output_format` (MP3 for all effects; WAV 48 kHz for non-looping) | raw audio bytes; a song id is "in the response headers" (header name not documented) |
+| Format the studio asks for | `mp3_44100_128` (every plan; 192 kbps MP3 needs Creator+, 44.1 kHz PCM/WAV needs Pro), decoded to 48 kHz WAV | `mp3_44100_128`, decoded to 48 kHz WAV |
+| Cost | Pricing FAQ: 40 credits per second with a set duration (200 per generation when automatic) | Pricing FAQ: "about 900 per minute, and the exact cost varies by plan"; API price $0.15/min |
+| Plan | any (Free = personal use only) | "The Music API is available for paid subscribers" |
+| Deprecations | `eleven_text_to_sound_v2` (API default) is removed on 1 March 2027 | `music_v1` (API default) is removed on 31 January 2027; migrate to `music_v2_5` |
+
+Not documented: cost or id response headers for either call (`request-id` is stored if present), automatic-duration behaviour beyond the FAQ price, a separate composition-plan endpoint, and what the music API does with a prompt that names an artist (the Music Terms forbid such prompts, so the studio never sends one). The sound-effects minimum duration is 0.5 s on the API reference but 0.1 s on the capability page; the studio uses 0.5 s.
+
+Implementation: `scripts/audio/elevenlabs_api.py` (`sound_generation`, `compose_music`), `scripts/audio/elevenlabs_media.py` (planning, dry run, gate, generation, house-level preparation, cost log), entry points `elevenlabs_sfx.py` and `elevenlabs_music.py`.
+
 ## Key handling
 
 1. The client gets the key with `studio_core.secrets.get_secret("ELEVENLABS_API_KEY")` (variable name from `config/voices.json → api.key_env_var`): process environment first, then the git-ignored studio-root env file. Nothing else reads or prints that file.
@@ -104,5 +123,11 @@ API credit cost per character (pricing FAQ): Eleven v4, v3 and Multilingual v2 *
 | Pricing (FAQ, plans) | https://elevenlabs.io/pricing | credits per character, "Commercial License" from Starter up |
 | API pricing | https://elevenlabs.io/pricing/api | USD per 1K characters by model |
 | Terms of Service (non-EEA) | https://elevenlabs.io/terms-of-use | last updated 09 Oct 2026, §1(c) commercial use |
+| Text to sound effects (API) | https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert | path, body fields and ranges, output formats and tier limits, model ids |
+| Sound effects (capability) | https://elevenlabs.io/docs/overview/capabilities/sound-effects | 40 credits/s, v2 deprecation, formats |
+| Compose music (API) | https://elevenlabs.io/docs/api-reference/music/compose | path, body fields and ranges, model ids, output formats |
+| Music (capability) | https://elevenlabs.io/docs/overview/capabilities/music | paid subscribers only, 3 s–5 min, v1 deprecation |
+| Music Terms | https://elevenlabs.io/music-terms | last updated 09 Oct 2026: Exhibit A rights by plan, §2.1 prompt restrictions, §4.4 platform AI disclosure |
+| Sound effects page | https://elevenlabs.io/sound-effects | Free "Personal use only", Starter+ "Commercial"; FAQ: royalty-free commercial use on paid accounts, YouTube included |
 
 The errors reference page refused automated fetching (HTTP 403), so the error handling above follows the API reference pages and observed responses (the live `401 missing_permissions` body).

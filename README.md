@@ -1,6 +1,6 @@
 # AI 3D Shorts Studio
 
-A Claude Code production studio for original, cinematic 3D explainer Shorts ("What happens if you fall into Jupiter?"). It runs locally on free tools: **Blender** for scenes, animation and rendering, **FFmpeg** for assembly, **yt-dlp** for public reference research, and **ElevenLabs** (paid, metered) for narration.
+A Claude Code production studio for original, cinematic 3D explainer Shorts ("What happens if you fall into Jupiter?"). It runs locally on free tools: **Blender** for scenes, animation and rendering, **FFmpeg** for assembly, **yt-dlp** for public reference research, and **ElevenLabs** (paid, metered) for all audio: narration, sound effects and music.
 
 You ask for a video in plain language. Claude, acting as production manager, then works through each stage. Each stage is a skill:
 
@@ -19,10 +19,10 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 
 > **Status (2026-12-12): Phases 1–8 built and tested on this machine; Phase 9 (the Jupiter video) is waiting at its first approval gate.**
 >
-> **Proven end to end** on a 4-scene demo: draft narration → measured timeline → headless Blender build from JSON → preview and final EEVEE renders (resumable, recovered from a hard kill) → procedural SFX/music and mix (−14 LUFS) → caption overlay + SRT → 1080×1920 H.264 MP4 → automated QC. 247 unit tests pass.
+> **Proven end to end** on a 4-scene demo (with the earlier draft voice and procedural sound, both now switched off): draft narration → measured timeline → headless Blender build from JSON → preview and final EEVEE renders (resumable, recovered from a hard kill) → procedural SFX/music and mix (−14 LUFS) → caption overlay + SRT → 1080×1920 H.264 MP4 → automated QC. 257 unit tests pass.
 >
 > **Not done yet:**
-> - Real ElevenLabs narration. The key is set but cannot read the subscription, voices or models (401), so no voice is chosen and no credits have been spent.
+> - Real ElevenLabs audio. All audio is ElevenLabs by your instruction, and the narration, sound-effect and music tools are built and tested offline. The key is set but cannot read the subscription, voices or models (401), so no voice is chosen and no credits have been spent.
 > - MPFB/Mixamo character import. Characters are procedural for now.
 > - The Jupiter production itself.
 >
@@ -39,7 +39,7 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 | Blender MCP extension (Blender Lab) | live inspection by Claude | ✓ |
 | FFmpeg + ffprobe | assembly, QC | 9.1 ✓ (no libass/libfreetype, see [Captions](#captions)) |
 | yt-dlp | reference metadata and captions | ✓ |
-| ElevenLabs account + API key | final narration | key set; lacks read scopes (401 on subscription/voices/models, 2026-12-12) |
+| ElevenLabs account + API key | all audio: narration, sound effects, music (paid plan needed for music and commercial use) | key set; lacks read scopes (401 on subscription/voices/models, 2026-12-12) |
 | macOS `say` | not used: narration is always ElevenLabs (the draft tool is disabled) | — |
 | MPFB (MakeHuman for Blender) | optional human characters | not installed, ask first |
 | Mixamo (free Adobe account, web) | optional rigs and motion clips | manual download |
@@ -88,7 +88,7 @@ Domain tools have their own CLIs and READMEs:
 | `scripts/qc/` | script checker, first-listen packet, video QC checks |
 | `scripts/storyboard/` | storyboard markdown, contact-sheet grid, style sheet |
 | `scripts/blender/` | headless scene build from the JSON plans, scene inspection, blocking renders |
-| `scripts/audio/` | ElevenLabs TTS (dry run by default), voice listing, timeline, procedural SFX/music, mix (the macOS draft voice is disabled) |
+| `scripts/audio/` | ElevenLabs narration, sound effects and music (all dry run by default), voice listing, timeline, mix (the macOS draft voice and procedural synth are disabled) |
 | `scripts/plans/` | re-time plans after the narration timing changes |
 | `scripts/rendering/` | resumable per-scene render runner, frame checks, benchmarks |
 | `scripts/captions/` | caption builder, Blender caption overlay |
@@ -178,7 +178,7 @@ See [decisions/0007](docs/decisions/0007-captions-without-libass.md).
 
 ## Costs, licences, publishing
 
-- **ElevenLabs** is the only planned paid service. Characters are estimated and approved before generation, and each billed call is logged to `projects/<slug>/logs/costs.jsonl`.
+- **ElevenLabs** is the only planned paid service, used for all audio (narration, sound effects, music). Credits are estimated and approved before every billed run, and each billed call is logged to `projects/<slug>/logs/costs.jsonl`.
 - **No paid AI video generation.** This includes credit-metered MCP generators, unless you ask for a specific use.
 - **Licences are registered before use.** Every third-party file goes into `assets/registry.json` first. Monetized projects need `commercial_use: "allowed"` on every asset, voice and plan.
 - **Nothing is uploaded or published.** Delivery ends at `output/final/<slug>/`.
@@ -192,7 +192,7 @@ See [decisions/0007](docs/decisions/0007-captions-without-libass.md).
 | 3 | Research & storytelling: reference analysis on real Shorts, topic shortlist, ledger, script checks | ✅ tooling; 3 Shorts analysed, Jupiter shortlist made. Ledger + script wait for the topic gate |
 | 4 | Storyboard & visual design: boards, style sheets, contact sheets | ✅ done |
 | 5 | Blender automation: build framework, cameras, environments, characters, animation, VFX, lighting, resumable renders | ✅ done (procedural characters; MPFB/Mixamo import not built) |
-| 6 | ElevenLabs & sound: TTS with timestamps, timeline lock, cost tracking, SFX/music, mixing | ◐ tooling tested; real ElevenLabs narration waits for key scopes, a voice and cost approval |
+| 6 | ElevenLabs & sound: TTS with timestamps, ElevenLabs SFX and music, timeline lock, cost tracking, mixing | ◐ tooling tested offline; live ElevenLabs runs wait for key scopes, a voice and cost approval |
 | 7 | Video editing: FFmpeg assembly, transitions, caption overlay, exports | ✅ done |
 | 8 | Quality control: automated checks, preview review, resume, delivery, time/cost report | ✅ done |
 | 9 | First complete video: "What Happens If You Fall Into Jupiter?" (30–45 s) | ⏸ topic gate |

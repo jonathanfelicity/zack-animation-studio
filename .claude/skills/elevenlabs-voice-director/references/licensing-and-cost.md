@@ -20,6 +20,30 @@ Further points to check each time:
 - **Cloned voices:** only clone a voice you own or have written permission to clone. Never clone a real person (celebrity, creator, narrator) without documented consent. The studio does not do this.
 - **Platform disclosure:** YouTube, TikTok and Instagram may require disclosure of realistic synthetic or altered content in some cases. Narration-only AI voice over clearly animated content is commonly outside those rules, but verify the platform's current policy before publishing.
 
+### Sound effects and music (the user wants ElevenLabs for all audio)
+
+Read on 2026-12-12 from https://elevenlabs.io/sound-effects, https://elevenlabs.io/pricing, https://elevenlabs.io/pricing/api and https://elevenlabs.io/music-terms (last updated 09 Oct 2026). Re-check before a monetized release.
+
+| | Free | Starter | Creator / Pro | Scale+ / Business |
+|---|---|---|---|---|
+| Sound effects | personal use only | commercial, royalty-free (YouTube named in the FAQ) | same | same |
+| Music via the API | **no API access** | yes | yes | yes |
+| Music media rights | (Exhibit A lists commercial rights, but the ToS limits Free users to non-commercial use, so treat it as not allowed) | all online and offline commercial use **except film, TV, radio and Studio Games** | same | Business+: all uses |
+| Music attribution | "denote Eleven Music" | none | none | none |
+| Music eligibility | individual use only | individual use only | individual use only | Scale: entities with fewer than 10 employees; Business: fewer than 50 |
+| Music-streaming release of the track itself | prohibited | prohibited | permitted | permitted |
+| Music downloads per month | not permitted | 30 min | 250 / 500 min | higher |
+
+A background bed in a YouTube Short is online use, so Starter+ covers it. The studio never releases its beds as songs.
+
+**Prompt rules (Music Terms §2.1, §3.3):** no artist or stage names, song titles, album titles or lyrics; no output that mimics a recording artist. The studio's originality rule also bars channel names and "in the style of". `config/audio.json → elevenlabs.prompt_denylist` enforces the common forms.
+
+**Platform disclosure (Music Terms §4.4):** follow the platform's AI-content disclosure rules when publishing. The user decides that at upload time, since the studio never publishes.
+
+`sound.json → license_check` and `music.json → license_check` hold the plan check made by the tool (`commercial_terms(..., product="sfx"|"music")`). QC reads them for `licensing_assets`, and `audio_source` fails any cue or track not made with ElevenLabs.
+
+**Cost:** sound effects cost 40 credits per second (the studio always sets the duration). Music costs about 900 credits per minute and varies by plan. Dry runs print the estimate; nothing is billed without `--confirm-cost` after the user's yes.
+
 ## 2. The `license_check` block in `narration.json`
 
 ```json

@@ -17,7 +17,7 @@ brief → topic ⛔ → research → story (+hooks) → script → script_qc + f
 
 ⛔ = user approval gate: **topic**, **script**, **storyboard**, **style** (\*only when `design/style.json → approval_required` is true; otherwise recorded as not required) and **final**. Stop and ask at each gate. Never start the next stage in the same turn. Gate rules are in `.claude/rules/approvals-and-honesty.md`.
 
-Narration is **always ElevenLabs** (user's instruction, 2026-12-12), including previews and tests: never the macOS `say` draft voice (`local_tts.py` is disabled in `config/voices.json`). If ElevenLabs is blocked, stop and ask. Narration runs right after the storyboard gate, in parallel with the style stage. Characters and environments wait for the style gate. Animation, cameras, VFX, sound and captions are timed to the *measured* audio in `plans/timeline.json`. Never animate to estimated durations and stretch audio afterwards.
+**All audio is ElevenLabs** (user's instruction, 2026-12-12): narration, sound effects and music, including previews and tests. Never use the macOS `say` draft voice or procedural synth audio; both are disabled in `config/voices.json` / `config/audio.json`. Each billed run still needs the user's yes on the estimate. If ElevenLabs is blocked, stop and ask. Narration runs right after the storyboard gate, in parallel with the style stage. Characters and environments wait for the style gate. Animation, cameras, VFX, sound and captions are timed to the *measured* audio in `plans/timeline.json`. Never animate to estimated durations and stretch audio afterwards.
 
 ## Golden rules
 
@@ -61,7 +61,9 @@ Blender --background --factory-startup --python-exit-code 1 --python scripts/ble
 uv run scripts/audio/elevenlabs_tts.py --project <slug>            # dry run: characters + credits; --check-account (free reads); --confirm-cost to bill
 uv run scripts/audio/timeline.py --project <slug>                  # measured audio → plans/timeline.json
 uv run scripts/plans/retime.py --project <slug> [--dry-run]        # re-anchor plans after the timing changed
-uv run scripts/audio/synth.py --project <slug> && uv run scripts/audio/mix.py --project <slug>
+uv run scripts/audio/elevenlabs_sfx.py --project <slug>          # dry run: credits per cue; --confirm-cost to bill
+uv run scripts/audio/elevenlabs_music.py --project <slug>        # dry run: credits for the bed; --confirm-cost to bill
+uv run scripts/audio/mix.py --project <slug>
 uv run scripts/captions/build_captions.py --project <slug> && uv run scripts/captions/render_overlay.py --project <slug>
 uv run scripts/rendering/render_scene.py --project <slug> --all --kind preview|final   # resumable
 uv run scripts/rendering/check_frames.py --project <slug> --kind preview|final
@@ -100,7 +102,7 @@ Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applicatio
 | 3 | Research & storytelling tooling | built and tested; 3 real reference Shorts analysed (captions only), Jupiter topic shortlist made. Ledger + script wait for the topic gate |
 | 4 | Storyboard & visual design tooling | done: render-md boards, style sheet, blocking contact sheet rendered from the demo plan |
 | 5 | Blender automation | done: 4 demo scenes built + previewed headless from JSON, no manual steps. Characters are procedural (Theo, astronaut); MPFB/Mixamo import not built |
-| 6 | ElevenLabs & sound | tooling built and tested; timeline + mix in spec with the macOS draft voice. **Real ElevenLabs narration not yet run**: key lacks read scopes, no voice chosen, no cost approval |
+| 6 | ElevenLabs & sound | tooling built and tested offline: ElevenLabs narration, sound effects (`elevenlabs_sfx.py`) and music (`elevenlabs_music.py`), timeline, mix. Timeline + mix were proven with the old draft voice and procedural sound (now disabled). **No live ElevenLabs run yet**: key lacks read scopes, no voice chosen, no cost approval |
 | 7 | Video editing | done: 1080×1920 H.264 MP4 assembled from real EEVEE renders of the demo (24.6 s, −14.0 LUFS, caption overlay + mov_text + SRT) |
 | 8 | Quality control | done: seeded defects caught (tests); a hard-killed final render diagnosed by `resume` and finished; final QC and `deliver` correctly refuse the draft-voice demo |
 | 9 | First complete video ("What Happens If You Fall Into Jupiter?") | waiting at the topic gate (`projects/jupiter-fall`) |

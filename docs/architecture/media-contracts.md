@@ -20,7 +20,8 @@ This document fixes the files that pass between stages, so each tool can be buil
 | scene_build (`scripts/blender`) | `scenes/<sNN>.blend` | One .blend per scene. Frame range `1 … N` with `N = frame_end - frame_start + 1`, fps 30, resolution = delivery size at 100% (render presets set the percentage), active camera set. |
 | | `scenes/build_report.json` | Per scene: objects built, passes run, warnings, errors. |
 | preview / render (`scripts/rendering`) | `render/preview/frames/<sNN>/NNNN.png`, `render/frames/<sNN>/NNNN.png` | 4-digit scene-local frame numbers from `0001`, PNG RGB 8-bit, resolution = delivery size × preset percentage. `render/preview.json` and `render/render.json` record `frames_rendered`, `status`, attempts and errors. |
-| sound + music (`scripts/audio`) | `sound/generated/*.wav` | Studio-generated procedural SFX and music (no third-party licence). |
+| sound + music (`scripts/audio`) | `sound/elevenlabs/*.wav` | ElevenLabs sound effects and music (the default: the user wants ElevenLabs for all audio). 48 kHz stereo WAV, one-shots peak −1 dBFS, loops and beds −23 LUFS. Licence: `license_check` in sound.json / music.json. |
+| | `sound/generated/*.wav` | Studio-generated procedural SFX and music (no third-party licence). Disabled while `config/audio.json → procedural.enabled` is false. |
 | | `sound/stems/{narration,sfx,ambience,music}.wav`, `sound/stems/master.wav` | 48 kHz stereo PCM WAV, full programme length (`timeline.total_duration_s`), t = 0 at global frame 1. `master.wav` is the complete programme mix (narration plus ducked beds and SFX), measured against `config/audio.json`. |
 | captions (`scripts/captions`) | `edit/captions.json` | From `build_captions.py`. |
 | | `edit/captions/overlay/…` | Transparent RGBA caption overlay at delivery resolution, timed in global frames. |

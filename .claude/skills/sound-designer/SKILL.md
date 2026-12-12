@@ -1,6 +1,6 @@
 ---
 name: sound-designer
-description: Makes each video immersive with sound effects, ambience and transition sounds that are legally cleared and locked to the picture. Identifies the sounds every scene needs from the storyboard beats, picks or synthesises licence-safe assets, registers them in assets/registry.json, places cues in scene-local time synced to beats and animation, and sets the mix targets (loudness, music bed level, ducking) in sound/sound.json. Music itself (choice, licence, placement, silences) belongs to music-director in sound/music.json.
+description: Makes each video immersive with sound effects, ambience and transition sounds that are legally cleared and locked to the picture. Identifies the sounds every scene needs from the storyboard beats, writes an ElevenLabs sound-effect prompt for each one (the user wants ElevenLabs for all audio), places cues in scene-local time synced to beats and animation, and sets the mix targets (loudness, music bed level, ducking) in sound/sound.json. Music itself (choice, licence, placement, silences) belongs to music-director in sound/music.json.
 when_to_use: Trigger on "add sound effects", "sound design this", "what SFX does scene 3 need", "find free sounds for…", "is this sound OK to use commercially", "make the impact land", "set the mix levels", or when the production-manager runs the sound stage after narration. Stage `sound` of the studio pipeline. Also usable standalone for cue sheets, sourcing and licence checks. For music use music-director.
 ---
 
@@ -49,8 +49,13 @@ You design what the audience hears besides the narration and the music: the hits
    - **Music**: not yours. Read `sound/music.json` (if the music stage ran) for its silences and swells, and leave room for them.
 
    Map each need to a recipe in `references/sfx-vocabulary.md`.
-3. **Source in this order:** (a) `assets/registry.json` reuse → (b) synthesise original sounds with ffmpeg (house whoosh, tick and sub swell recipes in `references/sfx-vocabulary.md` §Synthesised house sounds; licence "original work") → (c) licence-safe libraries in `references/free-sound-sources.md`. Never use a sound whose licence you cannot name and link.
-4. **Register before use.** For each new file, add an `assets/registry.json` entry: `id`, `type` (`sfx` / `ambience`), `path`, `source` (name, url, author, original_filename), `license` (name, url, commercial_use, attribution_required, attribution_text, verified_at), `added_at`, `sha256`. Keep the untouched download as `<asset_id>.orig.<ext>` next to the prepared file.
+3. **Source: ElevenLabs only.** The user asked on 2026-12-12 for ElevenLabs on all audio, so every cue gets an `elevenlabs` block and `"file": "sound/elevenlabs/<asset_id>.wav"`. Don't use the procedural synth, registry reuse or free libraries unless the user turns them back on (`config/audio.json → procedural.enabled`).
+   - `prompt`: a plain physical description: event, material, size, distance, space, character. For example, "heavy steel hammer head hits packed dry soil, single dull thud, close, no reverb". Never use artist, film, game, channel or brand names, or "in the style of" (`config/audio.json → elevenlabs.prompt_denylist` refuses them). In a vacuum scene, describe what the audience should hear per `references/sfx-vocabulary.md` (felt, muffled, contact sounds).
+   - `duration_s` 0.5–30, always set: this fixes the cost at 40 credits per second (an automatic length costs 200). Make it a little longer than the event; `trim_in_s`/`duration_s` on the cue cut it in the mix.
+   - Ambience: `loop: true` with 8–15 s. The mix loops it over the cue window.
+   - `prompt_influence` (0–1, default 0.3): raise it towards 0.6 when the model drifts from the prompt.
+   - A dry run prices the plan: `uv run scripts/audio/elevenlabs_sfx.py --project <slug>`. Give the user the total credits and generate with `--confirm-cost` only after their yes (and only after the storyboard gate).
+4. **Licence.** ElevenLabs cues need no registry entry. The licence is the plan recorded in `sound.json → license_check`, which the tool fills when it reads the account. Paid plans allow commercial use; the Free plan is personal use only. If the plan can't be read, it stays `unknown`, which blocks a monetized delivery.
 5. **Prepare files** (house library standard, `references/mixing-levels.md` §Asset preparation): 48 kHz, 24-bit or 16-bit WAV, trimmed to the transient (no leading silence), 5 ms fade-in/out guards, SFX peak-normalised to −1 dBFS, ambience loudness-normalised to −23 LUFS (the music-director prepares music the same way). This makes `gain_db` values in cues mean the same thing for every file.
 6. **Place cues** in `sound/sound.json` (scene-local seconds):
    - `id`: `sfxNN` for SFX, transitions and stingers; `ambNN` for ambience. Music is not a cue here: music-director places tracks in `sound/music.json`.
@@ -77,7 +82,7 @@ You design what the audience hears besides the narration and the music: the hits
 ## Quality checklist
 
 - [ ] Every storyboard `sfx` entry and every hard-sync beat has a cue or a `missing[]` entry
-- [ ] Every cue's `asset_id` exists in `assets/registry.json` with a licence; monetized → all `commercial_use: "allowed"`
+- [ ] Every cue has an `elevenlabs` block (prompt with no names, duration_s set) and `sound.json → license_check`; monetized → `commercial_use: "allowed"`
 - [ ] Attribution texts collected for every `attribution_required` asset (for `CREDITS.md`)
 - [ ] Hard-sync cues within ±1 frame of their beat/track; `sync_to` filled
 - [ ] Every cue starts inside its scene; cross-cut cues list `spans_scenes`
@@ -108,13 +113,14 @@ Tell the production manager: the cue count, anything still in `missing[]`, any n
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI: `validate`, `stage`, `status` | available (Phase 1) | `scripts/pipeline/studio.py` |
-| Procedural SFX and beds (whoosh, tick, subswell, thud, rustle, rise, ping, swell; wind, rumble, drone, outdoor_day) | exists, tested: deterministic per seed, SFX peak −1 dBFS, beds −23 LUFS | `scripts/audio/synth.py` (`--list`, `--recipe … --out …`, `--project <slug>`) |
+| ElevenLabs sound effects (dry run by default; `--check-account` free reads; `--confirm-cost` bills; storyboard gate; costs.jsonl; resumes; decodes to 48 kHz WAV) | exists, tested with a scripted HTTP stand-in (`tests/test_elevenlabs_media.py`); **no live call yet**: the key cannot read the plan, and no cost is approved | `scripts/audio/elevenlabs_sfx.py --project <slug> [--only sfx01] [--confirm-cost]` |
+| Procedural SFX and beds (whoosh, tick, subswell, …) | exists, tested; **disabled at the user's request** (ElevenLabs only) | `scripts/audio/synth.py` |
 | Mixer: narration + SFX + ambience + music stems, ducking, master to −14 LUFS / −1 dBTP, measurements into `sound.json → mix_report` | exists, tested | `scripts/audio/mix.py` |
 | Final mux of the master with picture | Phase 7 (video-editor) | `scripts/editing/` |
-| Registry licence audit | Phase 8 (QC) | `scripts/qc/` |
+| Licence audit + ElevenLabs-only check (`licensing_assets`, `audio_source`) | exists, tested | `scripts/qc/` |
 | Audacity | **not installed** (optional, manual editing) | n/a |
 
-**Generated cues.** A cue made by `synth.py` carries `"generated": {"recipe", "seed", "params"?, "duration_s"?}` and `"file": "sound/generated/<asset_id>.wav"`. It is original studio work, so it needs no `assets/registry.json` entry (`sound/generated/manifest.json` records recipe, seed and hash). *Current gap:* `studio.py validate` still warns `sound_unregistered` for them until the cross-check learns about `generated`. Cue length comes from `generated.duration_s`, else the cue's `duration_s`, else the window to the end of its (last spanned) scene. Run `synth.py --project <slug>` after the timeline exists, then `mix.py --project <slug>`. Mix exit code 2 means a target was missed: read `problems`. The example `templates/examples/demo-hammer-feather/sound/sound.json` uses only generated cues. No library sounds are in `assets/sounds/` yet.
+**ElevenLabs cues.** A cue looks like `{"id": "sfx03", …, "file": "sound/elevenlabs/sfx-hammer-thud.wav", "elevenlabs": {"prompt": "…", "duration_s": 1.5}}`. After generation the tool adds `params_sha256`, `request_id`, `generated_at` and `credits`. Editing the prompt or length makes the file stale, and the next run regenerates only that cue. Cues may share one file (a house tick on every cut) when their `elevenlabs` blocks are identical: it is generated and paid for once, and the plan lists the others as `shared`. Different blocks on one file are refused. Order: timeline → `elevenlabs_sfx.py` dry run → user approves the credits → `--confirm-cost` → `mix.py --project <slug>`. The mix names any cue whose ElevenLabs file is missing. The example `templates/examples/demo-hammer-feather/sound/sound.json` still uses the older procedural cues, and is kept as a test fixture.
 
 ## References
 

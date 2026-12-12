@@ -9,7 +9,8 @@
 ## Costs
 - Identify an unavoidable API cost before incurring it: what service, how many units, the estimated cost or quota use. Get an explicit yes for anything billed.
 - Never purchase or upgrade subscriptions. Never use paid AI video generation, including credit-metered MCP video, image, music or voice generators (for example vidIQ generation tools), unless the user explicitly asks for that specific use.
-- ElevenLabs credits are spent only after the storyboard gate, and only for segments whose text changed. Check `narration.json → script_hash` before regenerating.
+- All audio comes from ElevenLabs: narration, sound effects and music (the user's instruction, 2026-12-12). This is the explicit request the paid-generator rule asks for. Each billed run still needs its estimate approved.
+- ElevenLabs credits are spent only after the storyboard gate, and only for items whose request changed. Check `narration.json → script_hash` and each cue's or track's `params_sha256` before regenerating.
 - Log every billed call to `projects/<slug>/logs/costs.jsonl` for the production report.
 
 ## Installs

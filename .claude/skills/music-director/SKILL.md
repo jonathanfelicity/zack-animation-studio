@@ -1,6 +1,6 @@
 ---
 name: music-director
-description: Decides whether a 3D explainer short needs music, then what and where. Builds a per-scene mood map (energy, tension, mood), chooses an approach (none, subtle bed, tension, cinematic, light explanatory), places licence-verified or original tracks in scene-local time with fades and gain, and plans deliberate silences (the drop-out before a payoff line). Writes sound/music.json. Every track is registered in assets/registry.json with a licence that was read at the source before use. Monetized projects use only tracks whose licence clearly allows commercial use on every target platform. Never assumes a track is free.
+description: Decides whether a 3D explainer short needs music, then what and where. Builds a per-scene mood map (energy, tension, mood), chooses an approach (none, subtle bed, tension, cinematic, light explanatory), generates the track with ElevenLabs Music (the user wants ElevenLabs for all audio) and places it in scene-local time with fades and gain, and plans deliberate silences (the drop-out before a payoff line). Writes sound/music.json. The licence is the ElevenLabs plan's Music Terms, recorded in music.json license_check. Monetized projects need a paid plan confirmed for commercial use. Never assumes a track is free.
 when_to_use: Trigger on "add music", "pick a music bed", "does this need music", "the music fights the voice", "make the reveal hit harder", "is this track OK to use", "find royalty-free music for…", or when the production-manager runs the music stage after narration. Stage `music` of the studio pipeline. Also usable standalone for music licence checks and music briefs.
 ---
 
@@ -52,16 +52,25 @@ Schema rules: `approach: "none"` means `tracks` must be empty; any other approac
 2. **Mood map.** For each scene, rate `energy` and `tension` from 0 to 10, pick a `mood` (curiosity, wonder, tension, danger, reveal, calm, humour, resolution) and decide `music_on`. Follow the story's arc and the style's `intensity_arc`. Method: `references/scoring-to-picture.md` §1.
 3. **Choose the approach.** Default to `subtle_bed` for curiosity explainers and `none` when the film is short and the SFX carry it. Use `tension` or `cinematic` only when the story's stakes rise (danger, scale shock). Write the reason in `rationale`.
 4. **Plan silences first.** Mark where music must drop out: the beat before the payoff line, vacuum or space reveals, a shock moment. Each silence gets `scene_id`, `at_s`, `duration_s` and `reason` (§3).
-5. **Find or make the track.** Write the brief (`templates/music-brief.md`): tempo, key mood, instrumentation, length, and the events it must hit. Source in this order:
-   - reuse a registered track,
-   - original music (house stings synthesised with ffmpeg, or a composer brief),
-   - a library track whose licence you read at the source and that fits the project's platforms and monetization.
+5. **Make the track with ElevenLabs Music.** The user asked on 2026-12-12 for ElevenLabs on all audio. Don't use procedural beds, registry reuse or library tracks unless they turn that back on (`config/audio.json → procedural.enabled`).
+   - Write the brief (`templates/music-brief.md`), then turn it into the track's `elevenlabs` block with `"file": "sound/elevenlabs/<asset_id>.wav"`.
+   - `prompt`: genre-neutral musical description: mood, tempo in BPM, key feel, instrumentation, dynamics, and where it builds or thins out. For example, "calm curious instrumental bed, 96 BPM, soft marimba ostinato and warm pads, gentle build, no drums until the last third".
+   - Never name an artist, band, song, album, film score, game or channel, and never quote lyrics. The Music Terms §2.1 forbid it, and `config/audio.json → elevenlabs.prompt_denylist` refuses common forms.
+   - `force_instrumental` stays true (the default), so the bed never competes with the narration.
+   - `duration_s` 3–300. Omit it to size the track from its timeline window plus 1 s.
+   - Model `music_v2_5` (v1 is deprecated).
+   - Cost: about 900 credits per minute (varies by plan). A dry run prices it: `uv run scripts/audio/elevenlabs_music.py --project <slug>`. Give the user the estimate and run `--confirm-cost` only after their yes (and only after the storyboard gate).
+6. **Licence.** No registry entry: `music.json → license_check` records the plan, which the tool fills from the account. Music Terms (09 Oct 2026):
+   - The API needs a paid plan (Starter+).
+   - Starter+ may use the music commercially online and offline, except film, TV, radio and Studio Games.
+   - No attribution from Starter up. Free-Pro are "for individual use only"; a company needs Scale+.
+   - The track itself may not be released on music-streaming services on Free/Starter.
+   - YouTube's AI-content disclosure rules apply (§4.4).
 
-   `references/licensing.md` explains how to verify.
-6. **Register before use.** Fill the registry entry with the licence name, URL, `commercial_use`, attribution and `verified_at` (today), and keep proof of the licence (`references/licensing.md` §3). Monetized projects need `commercial_use: "allowed"` covering every target platform. Anything unclear is `unknown`, and an `unknown` track is not used.
+   `unknown` blocks a monetized delivery.
 7. **Place it.** Give `start_scene`/`start_s`, optional `end_scene`/`end_s`, `trim_in_s` to start on a musical phrase, and fades (in 1–2 s or on a downbeat; out 2–3 s or end on a hit). Set `gain_db` 0 on a −23 LUFS-prepared track; the mixer applies the bed level and ducking from `sound.json → mix`. Align phrase changes with scene cuts where the tempo allows (§2).
 8. **Validate:** `uv run scripts/pipeline/studio.py validate <slug> --stage music`. Fix every error.
-9. **Audition** once the Phase 6 mixer exists (`scripts/audio/mix.py --preview`). Check that the music never masks a stressed word, that the drop-out lands, and that it still reads on phone speakers.
+9. **Audition** with `uv run scripts/audio/mix.py --project <slug> --preview`. Check that the music never masks a stressed word, that the drop-out lands, and that it still reads on phone speakers.
 10. **Done:** `uv run scripts/pipeline/studio.py stage <slug> music done --note "<approach>; <n> tracks; licences: …"`.
 
 ## Craft rules
@@ -101,12 +110,12 @@ Tell the production manager: the approach, the tracks with their licences and sc
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI validate / stage / status (incl. music cross-checks) | available | `scripts/pipeline/studio.py` |
-| Procedural music beds: `pad` (sustained chords) and `pulse` (plucked arpeggio over a pad); key, mode, progression, tempo, octave, brightness | exists, tested: deterministic, prepared to −23 LUFS | `scripts/audio/synth.py` |
+| ElevenLabs Music (dry run by default; `--check-account`; `--confirm-cost` bills; storyboard gate; costs.jsonl; prepared to −23 LUFS) | exists, tested with a scripted HTTP stand-in (`tests/test_elevenlabs_media.py`); **no live call yet**: the key cannot read the plan, and no cost is approved | `scripts/audio/elevenlabs_music.py --project <slug> [--confirm-cost]` |
+| Procedural music beds (`pad`, `pulse`) | exists, tested; **disabled at the user's request** (ElevenLabs only) | `scripts/audio/synth.py` |
 | Music stem in the mix: bed level `mix.music_bed_db` under narration, sidechain ducking, `silences` drop-outs with short ramps, looping of short tracks | exists, tested (example mix: narration 26 LU over music) | `scripts/audio/mix.py` |
-| Licensed or composed music tracks | **none in `assets/music/` yet** | n/a |
-| Automated licence audit of the registry | Phase 8 (QC) | n/a |
+| Licence audit + ElevenLabs-only check (`licensing_assets`, `audio_source`) | exists, tested | `scripts/qc/` |
 
-**Generated tracks.** A track with `"generated": {"recipe": "pad"|"pulse", "seed", "params"}` and `"file": "sound/generated/<asset_id>.wav"` is studio-original and needs no registry entry. *Current gap:* `studio.py validate` does not yet recognise `generated` and reports `music_unregistered`, an error on monetized projects, until the cross-check is patched (pipeline owner). Keep `gain_db: 0`: the bed is prepared at −23 LUFS and the mixer sets its level. The procedural beds are deliberately simple; use a licensed or composed track when a film needs a real score. A silence must end inside its scene, or `mix.py` refuses the plan and asks for re-timing.
+**ElevenLabs tracks.** After generation the tool adds `params_sha256`, `request_id`, `song_id` (if returned), `generated_at` and `credits`. Changing the prompt or length makes the file stale, and the next run regenerates it. Keep `gain_db: 0`: the file is prepared to −23 LUFS, and the mixer sets the bed level and ducking. A silence must end inside its scene, or `mix.py` refuses the plan and asks for re-timing. The example's `mus01` is still a procedural bed, kept as a test fixture.
 
 ## References
 

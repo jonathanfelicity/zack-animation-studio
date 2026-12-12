@@ -264,6 +264,18 @@ class ProjectCheckTests(unittest.TestCase):
         rows = by_id(pc.licensing_checks(self.ctx_with("sound", sound)))["licensing_assets"]["measured"]["assets"]
         self.assertEqual(next(r for r in rows if r["kind"] == "sfx")["origin"], "generated")
 
+    def test_audio_source_requires_elevenlabs_while_procedural_is_off(self):
+        c = pc.audio_source_check(self.ctx)  # the example's cues and bed are procedural
+        self.assertEqual((c["status"], c["severity"]), ("fail", "major"))
+        self.assertIn("mus01", c["measured"]["non_elevenlabs"])
+        sound, music = copy.deepcopy(self.ctx.doc("sound")), copy.deepcopy(self.ctx.doc("music"))
+        for item in sound["cues"] + music["tracks"]:
+            item.pop("generated", None)
+            item["elevenlabs"] = {"prompt": "test sound", "duration_s": 1.0}
+        ctx = self.ctx_with("sound", sound)
+        ctx.docs["music"] = music
+        self.assertEqual(pc.audio_source_check(ctx)["status"], "pass")
+
     def test_render_frames_scan(self):
         render = load_json(self.dir / "render/render.json")
         frames = self.dir / render["scenes"][0]["frames_dir"]

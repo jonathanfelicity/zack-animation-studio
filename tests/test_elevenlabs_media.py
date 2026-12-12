@@ -123,9 +123,10 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual((body["text"], body["duration_seconds"]), ("a short soft whoosh as a small object is lifted", 1.2))
         info = ac.probe_audio(self.proj / "sound" / "elevenlabs" / "sfx01.wav")
         self.assertEqual((info.get("sample_rate"), info.get("channels")), (48000, 2))
+        self.assertAlmostEqual(ac.peak_dbfs(self.proj / "sound" / "elevenlabs" / "sfx01.wav"), -1.0, delta=0.3)  # house SFX level
         doc = ac.load_json(self.proj / "sound" / "sound.json")
         self.assertEqual(ac.schemas.validate(doc, "sound"), [])
-        block = doc["cues"][0]["elevenlabs"]
+        block = next(c for c in doc["cues"] if c["id"] == "sfx01")["elevenlabs"]
         self.assertEqual((block["request_id"], block["credits"]), ("req-1", 48.0))
         self.assertEqual(doc["license_check"]["commercial_use"], "allowed")
         cost = [json.loads(line) for line in (self.proj / "logs" / "costs.jsonl").read_text().splitlines()]
@@ -134,6 +135,33 @@ class GenerateTests(unittest.TestCase):
         again = {r["id"]: r["action"] for r in em.plan(self.proj, "sfx")["rows"]}
         self.assertEqual(again["sfx01"], "keep")
         self.assertEqual(again["amb01"], "generate")  # no file yet
+
+    def test_cues_sharing_a_file_are_generated_and_paid_once(self):
+        sound = ac.load_json(self.proj / "sound" / "sound.json")
+        twin = json.loads(json.dumps(next(c for c in sound["cues"] if c["id"] == "sfx01")))
+        twin.update(id="sfx90", scene_id="s02", at_s=0.5)
+        twin.pop("sync_to", None)
+        sound["cues"].append(twin)
+        ac.write_json_atomic(self.proj / "sound" / "sound.json", sound)
+        p = em.plan(self.proj, "sfx", only={"sfx01"})
+        rows = {r["id"]: r for r in p["rows"]}
+        self.assertEqual((rows["sfx90"]["action"], rows["sfx90"]["credits"], rows["sfx90"]["shared_with"]), ("shared", 0, "sfx01"))
+        self.assertEqual(p["credits"], 48)
+        http = FakeHTTP([(200, self.audio, {"Content-Type": "audio/mpeg", "request-id": "req-9"})])
+        lic = api.commercial_terms({"tier": "creator", "status": "active"}, "2026-12-12", "sfx")
+        summary = em.generate(self.proj, p, self.client(http), lic, None, QUIET)
+        self.assertEqual((summary["generated"], len(http.requests)), (["sfx01"], 1))
+        doc = ac.load_json(self.proj / "sound" / "sound.json")
+        blocks = {c["id"]: c["elevenlabs"] for c in doc["cues"]}
+        self.assertEqual((blocks["sfx90"]["request_id"], blocks["sfx90"]["credits"]), ("req-9", 0))
+        self.assertEqual(blocks["sfx90"]["params_sha256"], blocks["sfx01"]["params_sha256"])
+        again = {r["id"]: r["action"] for r in em.plan(self.proj, "sfx")["rows"]}
+        self.assertEqual((again["sfx01"], again["sfx90"]), ("keep", "shared"))
+        twin_doc = next(c for c in doc["cues"] if c["id"] == "sfx90")
+        twin_doc["elevenlabs"]["prompt"] = "a different sound"
+        ac.write_json_atomic(self.proj / "sound" / "sound.json", doc)
+        with self.assertRaisesRegex(ac.StudioError, "shares sound/elevenlabs/sfx01.wav"):
+            em.plan(self.proj, "sfx")
 
     def test_json_body_is_an_error_not_audio(self):
         p = em.plan(self.proj, "music")
@@ -155,7 +183,8 @@ class PolicyTests(unittest.TestCase):
             used = {a["id"]: a for a in asset_usage.used_assets({"sound": sound, "music": music})}
             origin, lic, _ = asset_usage.asset_licence(used[music["tracks"][0]["asset_id"]], {})
             self.assertEqual((origin, lic["commercial_use"], lic["attribution_required"]), ("elevenlabs", "allowed", False))
-            origin, lic, _ = asset_usage.asset_licence(used[sound["cues"][0]["asset_id"]], {})
+            sfx01 = next(c for c in sound["cues"] if c["id"] == "sfx01")
+            origin, lic, _ = asset_usage.asset_licence(used[sfx01["asset_id"]], {})
             self.assertEqual((origin, lic["commercial_use"]), ("elevenlabs", "unknown"))  # no plan read for the sfx doc
 
     def test_procedural_audio_is_switched_off(self):
