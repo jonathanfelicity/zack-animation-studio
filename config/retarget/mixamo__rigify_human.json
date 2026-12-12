@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "version": 1,
+    "updated_at": "2026-12-12T17:40:00Z",
+    "tested": "not run: no Mixamo FBX is in the studio (downloads need the user's Adobe sign-in). The bone names were written from the standard 'mixamorig:' skeleton; expect to fix names or twist_refs on the first real clip.",
+    "notes": "Bone map for scripts/blender/charbuild/retarget.py: world-space rotation deltas from the source's reference pose (its rest pose with every mapped bone turned to the target's rest direction) are applied to the target controls. Targets are Rigify 'human' FK controls as generated from the MPFB rigify.human metarig (Rigify 0.6.10, Blender 5.2.2). Arms and legs are switched to FK (IK_FK = 1) in every retargeted clip. The root bone's translation is scaled by the ratio of hip heights. Character left = .L; both sources name the character's left side. Source: Mixamo 'mixamorig:' skeleton (65 bones). align_exclude: Rigify's lower spine FK bones are reversed (they hang from the torso pivot), so their rest directions are not comparable with the source's; the spine is upright in both rest poses and needs no alignment. twist_refs: the hands also align the index-to-pinky axis so the palm plane matches (source T-pose palms down vs MPFB A-pose palms in)."
+  },
+  "source_skeleton": "mixamo",
+  "target_skeleton": "rigify_human",
+  "root": {
+    "source": "mixamorig:Hips",
+    "target": "torso"
+  },
+  "switches": {
+    "upper_arm_parent.L": {
+      "IK_FK": 1.0
+    },
+    "upper_arm_parent.R": {
+      "IK_FK": 1.0
+    },
+    "thigh_parent.L": {
+      "IK_FK": 1.0
+    },
+    "thigh_parent.R": {
+      "IK_FK": 1.0
+    }
+  },
+  "bones": [
+    [
+      "mixamorig:Hips",
+      "spine_fk"
+    ],
+    [
+      "mixamorig:Spine",
+      "spine_fk.001"
+    ],
+    [
+      "mixamorig:Spine1",
+      "spine_fk.002"
+    ],
+    [
+      "mixamorig:Spine1",
+      "spine_fk.003"
+    ],
+    [
+      "mixamorig:Spine2",
+      "spine_fk.004"
+    ],
+    [
+      "mixamorig:Neck",
+      "neck"
+    ],
+    [
+      "mixamorig:Head",
+      "head"
+    ],
+    [
+      "mixamorig:LeftShoulder",
+      "shoulder.L"
+    ],
+    [
+      "mixamorig:LeftArm",
+      "upper_arm_fk.L"
+    ],
+    [
+      "mixamorig:LeftForeArm",
+      "forearm_fk.L"
+    ],
+    [
+      "mixamorig:LeftHand",
+      "hand_fk.L"
+    ],
+    [
+      "mixamorig:LeftHandThumb1",
+      "thumb.01.L"
+    ],
+    [
+      "mixamorig:LeftHandThumb2",
+      "thumb.02.L"
+    ],
+    [
+      "mixamorig:LeftHandThumb3",
+      "thumb.03.L"
+    ],
+    [
+      "mixamorig:LeftHandIndex1",
+      "f_index.01.L"
+    ],
+    [
+      "mixamorig:LeftHandIndex2",
+      "f_index.02.L"
+    ],
+    [
+      "mixamorig:LeftHandIndex3",
+      "f_index.03.L"
+    ],
+    [
+      "mixamorig:LeftHandMiddle1",
+      "f_middle.01.L"
+    ],
+    [
+      "mixamorig:LeftHandMiddle2",
+      "f_middle.02.L"
+    ],
+    [
+      "mixamorig:LeftHandMiddle3",
+      "f_middle.03.L"
+    ],
+    [
+      "mixamorig:LeftHandRing1",
+      "f_ring.01.L"
+    ],
+    [
+      "mixamorig:LeftHandRing2",
+      "f_ring.02.L"
+    ],
+    [
+      "mixamorig:LeftHandRing3",
+      "f_ring.03.L"
+    ],
+    [
+      "mixamorig:LeftHandPinky1",
+      "f_pinky.01.L"
+    ],
+    [
+      "mixamorig:LeftHandPinky2",
+      "f_pinky.02.L"
+    ],
+    [
+      "mixamorig:LeftHandPinky3",
+      "f_pinky.03.L"
+    ],
+    [
+      "mixamorig:LeftUpLeg",
+      "thigh_fk.L"
+    ],
+    [
+      "mixamorig:LeftLeg",
+      "shin_fk.L"
+    ],
+    [
+      "mixamorig:LeftFoot",
+      "foot_fk.L"
+    ],
+    [
+      "mixamorig:LeftToeBase",
+      "toe_fk.L"
+    ],
+    [
+      "mixamorig:RightShoulder",
+      "shoulder.R"
+    ],
+    [
+      "mixamorig:RightArm",
+      "upper_arm_fk.R"
+    ],
+    [
+      "mixamorig:RightForeArm",
+      "forearm_fk.R"
+    ],
+    [
+      "mixamorig:RightHand",
+      "hand_fk.R"
+    ],
+    [
+      "mixamorig:RightHandThumb1",
+      "thumb.01.R"
+    ],
+    [
+      "mixamorig:RightHandThumb2",
+      "thumb.02.R"
+    ],
+    [
+      "mixamorig:RightHandThumb3",
+      "thumb.03.R"
+    ],
+    [
+      "mixamorig:RightHandIndex1",
+      "f_index.01.R"
+    ],
+    [
+      "mixamorig:RightHandIndex2",
+      "f_index.02.R"
+    ],
+    [
+      "mixamorig:RightHandIndex3",
+      "f_index.03.R"
+    ],
+    [
+      "mixamorig:RightHandMiddle1",
+      "f_middle.01.R"
+    ],
+    [
+      "mixamorig:RightHandMiddle2",
+      "f_middle.02.R"
+    ],
+    [
+      "mixamorig:RightHandMiddle3",
+      "f_middle.03.R"
+    ],
+    [
+      "mixamorig:RightHandRing1",
+      "f_ring.01.R"
+    ],
+    [
+      "mixamorig:RightHandRing2",
+      "f_ring.02.R"
+    ],
+    [
+      "mixamorig:RightHandRing3",
+      "f_ring.03.R"
+    ],
+    [
+      "mixamorig:RightHandPinky1",
+      "f_pinky.01.R"
+    ],
+    [
+      "mixamorig:RightHandPinky2",
+      "f_pinky.02.R"
+    ],
+    [
+      "mixamorig:RightHandPinky3",
+      "f_pinky.03.R"
+    ],
+    [
+      "mixamorig:RightUpLeg",
+      "thigh_fk.R"
+    ],
+    [
+      "mixamorig:RightLeg",
+      "shin_fk.R"
+    ],
+    [
+      "mixamorig:RightFoot",
+      "foot_fk.R"
+    ],
+    [
+      "mixamorig:RightToeBase",
+      "toe_fk.R"
+    ]
+  ],
+  "align_exclude": [
+    "spine_fk",
+    "spine_fk.001",
+    "spine_fk.002",
+    "spine_fk.003",
+    "spine_fk.004"
+  ],
+  "twist_refs": {
+    "hand_fk.L": {
+      "source": [
+        "mixamorig:LeftHandIndex1",
+        "mixamorig:LeftHandPinky1"
+      ],
+      "target": [
+        "f_index.01.L",
+        "f_pinky.01.L"
+      ]
+    },
+    "hand_fk.R": {
+      "source": [
+        "mixamorig:RightHandIndex1",
+        "mixamorig:RightHandPinky1"
+      ],
+      "target": [
+        "f_index.01.R",
+        "f_pinky.01.R"
+      ]
+    }
+  }
+}

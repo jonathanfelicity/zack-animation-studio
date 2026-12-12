@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "version": 1,
+    "updated_at": "2026-12-12T17:40:00Z",
+    "tested": "tested 2026-12-12 on Blender 5.2.2: Quaternius UAL1_Standard Idle_Loop, Walk_Loop and Idle_Talking_Loop retargeted onto the MPFB Theo build (scripts/blender/build_character.py --id theo): 53/53 pairs found, feet within 1-3 cm of the floor (build_report.json → clips), clips reviewed in renders/clips_sheet.jpg. Not tested on the Unreal Engine mannequins themselves.",
+    "notes": "Bone map for scripts/blender/charbuild/retarget.py: world-space rotation deltas from the source's reference pose (its rest pose with every mapped bone turned to the target's rest direction) are applied to the target controls. Targets are Rigify 'human' FK controls as generated from the MPFB rigify.human metarig (Rigify 0.6.10, Blender 5.2.2). Arms and legs are switched to FK (IK_FK = 1) in every retargeted clip. The root bone's translation is scaled by the ratio of hip heights. Character left = .L; both sources name the character's left side. Source: Unreal-style skeleton (Quaternius UAL, also UE4/UE5 mannequins). align_exclude: Rigify's lower spine FK bones are reversed (they hang from the torso pivot), so their rest directions are not comparable with the source's; the spine is upright in both rest poses and needs no alignment. twist_refs: the hands also align the index-to-pinky axis so the palm plane matches (source T-pose palms down vs MPFB A-pose palms in)."
+  },
+  "source_skeleton": "ue_mannequin",
+  "target_skeleton": "rigify_human",
+  "root": {
+    "source": "pelvis",
+    "target": "torso"
+  },
+  "switches": {
+    "upper_arm_parent.L": {
+      "IK_FK": 1.0
+    },
+    "upper_arm_parent.R": {
+      "IK_FK": 1.0
+    },
+    "thigh_parent.L": {
+      "IK_FK": 1.0
+    },
+    "thigh_parent.R": {
+      "IK_FK": 1.0
+    }
+  },
+  "bones": [
+    [
+      "pelvis",
+      "spine_fk"
+    ],
+    [
+      "spine_01",
+      "spine_fk.001"
+    ],
+    [
+      "spine_02",
+      "spine_fk.002"
+    ],
+    [
+      "spine_02",
+      "spine_fk.003"
+    ],
+    [
+      "spine_03",
+      "spine_fk.004"
+    ],
+    [
+      "neck_01",
+      "neck"
+    ],
+    [
+      "Head",
+      "head"
+    ],
+    [
+      "clavicle_l",
+      "shoulder.L"
+    ],
+    [
+      "upperarm_l",
+      "upper_arm_fk.L"
+    ],
+    [
+      "lowerarm_l",
+      "forearm_fk.L"
+    ],
+    [
+      "hand_l",
+      "hand_fk.L"
+    ],
+    [
+      "thumb_01_l",
+      "thumb.01.L"
+    ],
+    [
+      "thumb_02_l",
+      "thumb.02.L"
+    ],
+    [
+      "thumb_03_l",
+      "thumb.03.L"
+    ],
+    [
+      "index_01_l",
+      "f_index.01.L"
+    ],
+    [
+      "index_02_l",
+      "f_index.02.L"
+    ],
+    [
+      "index_03_l",
+      "f_index.03.L"
+    ],
+    [
+      "middle_01_l",
+      "f_middle.01.L"
+    ],
+    [
+      "middle_02_l",
+      "f_middle.02.L"
+    ],
+    [
+      "middle_03_l",
+      "f_middle.03.L"
+    ],
+    [
+      "ring_01_l",
+      "f_ring.01.L"
+    ],
+    [
+      "ring_02_l",
+      "f_ring.02.L"
+    ],
+    [
+      "ring_03_l",
+      "f_ring.03.L"
+    ],
+    [
+      "pinky_01_l",
+      "f_pinky.01.L"
+    ],
+    [
+      "pinky_02_l",
+      "f_pinky.02.L"
+    ],
+    [
+      "pinky_03_l",
+      "f_pinky.03.L"
+    ],
+    [
+      "thigh_l",
+      "thigh_fk.L"
+    ],
+    [
+      "calf_l",
+      "shin_fk.L"
+    ],
+    [
+      "foot_l",
+      "foot_fk.L"
+    ],
+    [
+      "ball_l",
+      "toe_fk.L"
+    ],
+    [
+      "clavicle_r",
+      "shoulder.R"
+    ],
+    [
+      "upperarm_r",
+      "upper_arm_fk.R"
+    ],
+    [
+      "lowerarm_r",
+      "forearm_fk.R"
+    ],
+    [
+      "hand_r",
+      "hand_fk.R"
+    ],
+    [
+      "thumb_01_r",
+      "thumb.01.R"
+    ],
+    [
+      "thumb_02_r",
+      "thumb.02.R"
+    ],
+    [
+      "thumb_03_r",
+      "thumb.03.R"
+    ],
+    [
+      "index_01_r",
+      "f_index.01.R"
+    ],
+    [
+      "index_02_r",
+      "f_index.02.R"
+    ],
+    [
+      "index_03_r",
+      "f_index.03.R"
+    ],
+    [
+      "middle_01_r",
+      "f_middle.01.R"
+    ],
+    [
+      "middle_02_r",
+      "f_middle.02.R"
+    ],
+    [
+      "middle_03_r",
+      "f_middle.03.R"
+    ],
+    [
+      "ring_01_r",
+      "f_ring.01.R"
+    ],
+    [
+      "ring_02_r",
+      "f_ring.02.R"
+    ],
+    [
+      "ring_03_r",
+      "f_ring.03.R"
+    ],
+    [
+      "pinky_01_r",
+      "f_pinky.01.R"
+    ],
+    [
+      "pinky_02_r",
+      "f_pinky.02.R"
+    ],
+    [
+      "pinky_03_r",
+      "f_pinky.03.R"
+    ],
+    [
+      "thigh_r",
+      "thigh_fk.R"
+    ],
+    [
+      "calf_r",
+      "shin_fk.R"
+    ],
+    [
+      "foot_r",
+      "foot_fk.R"
+    ],
+    [
+      "ball_r",
+      "toe_fk.R"
+    ]
+  ],
+  "align_exclude": [
+    "spine_fk",
+    "spine_fk.001",
+    "spine_fk.002",
+    "spine_fk.003",
+    "spine_fk.004"
+  ],
+  "twist_refs": {
+    "hand_fk.L": {
+      "source": [
+        "index_01_l",
+        "pinky_01_l"
+      ],
+      "target": [
+        "f_index.01.L",
+        "f_pinky.01.L"
+      ]
+    },
+    "hand_fk.R": {
+      "source": [
+        "index_01_r",
+        "pinky_01_r"
+      ],
+      "target": [
+        "f_index.01.R",
+        "f_pinky.01.R"
+      ]
+    }
+  }
+}

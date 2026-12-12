@@ -58,6 +58,7 @@ Production tools (each folder has a README):
 
 ```bash
 Blender --background --factory-startup --python-exit-code 1 --python scripts/blender/build_scene.py -- --project <slug> --all
+uv run scripts/blender/build_character.py --id <id> [--no-renders]   # reusable character asset from character.json → build (MPFB 2 + Rigify)
 uv run scripts/audio/elevenlabs_tts.py --project <slug>            # dry run: characters + credits; --check-account (free reads); --confirm-cost to bill
 uv run scripts/audio/timeline.py --project <slug>                  # measured audio → plans/timeline.json
 uv run scripts/plans/retime.py --project <slug> [--dry-run]        # re-anchor plans after the timing changed
@@ -91,7 +92,7 @@ tests/       unittest suite
 
 ## Machine facts (inspected 2026-12-12)
 
-Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Not installed: MakeHuman/MPFB, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set; the user widened its permissions in the ElevenLabs dashboard on 2026-12-12 (Voices: Read, Models: Access, User: Access; Text to Speech, Sound Effects and Music Generation were already allowed). Free reads now work: plan `grant` (active, annual, 33,010,000 credits per period), 12 models, 23 voices. `grant` is not a published plan, so commercial use stays `unknown` until its own terms are read. The macOS `say` draft voice is disabled: narration is always ElevenLabs. Full report: `docs/architecture/technical-assessment.md`.
+Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Character tools installed 2026-12-12 with the user's approval: MPFB 2.0.18 + CC0 asset packs (primary generator), CharMorph 0.4.0 + Vitruvian (alternative, 1.2 GB, no adapter), and the Quaternius UAL1 Standard clips (CC0). Rigify 0.6.10 is bundled; enable it explicitly under `--factory-startup` (`docs/decisions/0008`). Not installed: MakeHuman standalone, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set; the user widened its permissions in the ElevenLabs dashboard on 2026-12-12 (Voices: Read, Models: Access, User: Access; Text to Speech, Sound Effects and Music Generation were already allowed). Free reads now work: plan `grant` (active, annual, 33,010,000 credits per period), 12 models, 23 voices. `grant` is not a published plan, so commercial use stays `unknown` until its own terms are read. The macOS `say` draft voice is disabled: narration is always ElevenLabs. Full report: `docs/architecture/technical-assessment.md`.
 
 ## Build status (plan: `docs/architecture/overview.md` §8)
 
@@ -101,7 +102,7 @@ Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applicatio
 | 2 | Claude Code foundation (rules, skills, agents, hooks, schemas, CLI v2) | done |
 | 3 | Research & storytelling tooling | built and tested; 3 real reference Shorts analysed (captions only), Jupiter topic shortlist made. Ledger + script wait for the topic gate |
 | 4 | Storyboard & visual design tooling | done: render-md boards, style sheet, blocking contact sheet rendered from the demo plan |
-| 5 | Blender automation | done: 4 demo scenes built + previewed headless from JSON, no manual steps. Characters are procedural (Theo, astronaut); MPFB/Mixamo import not built |
+| 5 | Blender automation | done: 4 demo scenes built + previewed headless from JSON, no manual steps. Scenes use the procedural characters (Theo, astronaut). Character asset pipeline (MPFB 2 + Rigify, `scripts/blender/build_character.py`) built and tested on Theo 2026-12-12 → `assets/characters/theo/theo.blend`, awaiting the user's visual review; scene builds don't load it yet; Mixamo map untested |
 | 6 | ElevenLabs & sound | done: ElevenLabs narration, sound effects and music ran live on the demo (2026-12-12, voice George, 1,704 credits), then timeline, retime, mix, captions, render and assembly. The `grant` plan's commercial terms are unverified, so monetized delivery is blocked |
 | 7 | Video editing | done: 1080×1920 H.264 MP4 assembled from real EEVEE renders of the demo (24.6 s, −14.0 LUFS, caption overlay + mov_text + SRT) |
 | 8 | Quality control | done: seeded defects caught (tests); a hard-killed final render diagnosed by `resume` and finished; final QC and `deliver` correctly refuse the draft-voice demo |

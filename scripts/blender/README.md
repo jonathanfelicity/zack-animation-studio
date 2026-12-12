@@ -31,6 +31,27 @@ Exit codes: 0 ok or warnings, 1 the scene failed (report written, `scenes/<sNN>.
 | `vfx/` | ghost_trail, air_streaks, measure_line, cutaway_plane, rim_atmosphere, ballistic_burst (regolith puff, soil burst) |
 | `lighting/presets.py` | The 9 schema presets merged with plan rigs |
 
+## Character assets (`build_character.py`, `charbuild/`)
+
+A separate entry point builds a reusable character asset from a library entry's `build` block with MPFB 2 + Rigify (docs/decisions/0008). It was run headless on Theo on 2026-12-12 and is covered by `tests/test_character_pipeline.py` (spec tests plus one temp rebuild, about 25 s).
+
+```bash
+uv run scripts/blender/build_character.py --id theo [--no-renders] [--out DIR]   # launches Blender, then makes the review sheets with ffmpeg
+```
+
+| Module | Does |
+|---|---|
+| `charbuild/spec.py` | resolves the `build` block over defaults, checks ranges, wardrobes, recolour rules and clip sources (no bpy) |
+| `charbuild/mpfb_gen.py` | MPFB 2.0.18 services: base human, rigs, face parts and clothes, ARKit face units, Rigify generation |
+| `charbuild/stylise.py` | head, hand, shoulder and leg scale through a temporary rig, eye enlargement, height normalisation, measurements |
+| `charbuild/expressions.py` | bakes the house keys from `config/face_expressions.json` and drives the brows, lashes, teeth and eyes from the body |
+| `charbuild/hair.py` | sculpted hair mass grown from the scalp (thickness, top volume, sweep, ridges), parented to the head bone |
+| `charbuild/materials.py`, `wardrobe.py` | skin with lip mask, recoloured iris, alpha cards, hair; per-part garment recolour from `build.wardrobes` rules |
+| `charbuild/retarget.py` | world-space rotation retarget of clips onto the Rigify FK controls (bone maps in `config/retarget/`), foot-height report |
+| `charbuild/assetize.py`, `renders.py` | collection, names, asset mark, textures copied next to the .blend, save; review renders |
+
+Requires the MPFB extension and its asset packs (installed 2026-12-12). Exit codes are as above.
+
 ## Plan fields the build adds (additive, optional schema fields)
 
 - `animation.json`: per-scene `placements` (location, rotation, `copy_of`, `visible`, `on_ground`) and track `constraint` `{type, parent: "<char>.hand_R", rotation_deg}` for held props.
@@ -39,4 +60,4 @@ Exit codes: 0 ok or warnings, 1 the scene failed (report written, `scenes/<sNN>.
 
 ## Not built / limits
 
-`mixamo_clip` tracks are refused (no retargeting onto the procedural rig); physics kinds other than `particles` fail the build with a clear error; Theo's `spacesuit_white` wardrobe is not built. See `.claude/rules/blender-python.md`.
+Scene builds use the procedural Theo; nothing loads a library `<id>.blend` asset into a scene yet. `mixamo_clip` tracks are refused (no retargeting onto the procedural rig); physics kinds other than `particles` fail the build with a clear error; Theo's `spacesuit_white` wardrobe is not built. See `.claude/rules/blender-python.md`.

@@ -1,98 +1,69 @@
 # MakeHuman via MPFB: Workflow
 
-**Status:** neither MakeHuman nor MPFB is installed on this machine (inspected 2026-12-12). Everything below is the planned Phase 4 workflow. Steps marked **(verify)** must be confirmed against the installed version before they are relied on.
+**Status:** MPFB 2.0.18 is installed with the MakeHuman system asset pack and the `faceunits01` pack (2026-12-12, user approved). The workflow below is automated by `scripts/blender/build_character.py` and was tested headless on Theo (`tests/test_character_pipeline.py`). Why MPFB and not CharMorph: `docs/decisions/0008-character-generator.md`.
 
-## 1. Which MakeHuman?
+## 1. Install facts
 
-| Option | What it is | Verdict for this studio |
-|---|---|---|
-| **MPFB** (MakeHuman Plugin For Blender, v2+) | MakeHuman's character creator running *inside* Blender as an extension | **Preferred.** No separate app, no export/import round-trip, scriptable from Python, works on Apple Silicon wherever Blender does |
-| MakeHuman 1.x standalone | Separate desktop application, exports FBX/OBJ/MHX2 | Fallback only. macOS builds have historically been awkward to install. Adds an export step |
+| Item | Where |
+|---|---|
+| Extension code (module `bl_ext.user_default.mpfb`) | `~/Library/Application Support/Blender/5.2/extensions/user_default/mpfb` (83 MB) |
+| User data: asset packs, face units | `~/Library/Application Support/Blender/5.2/extensions/.user/user_default/mpfb/data` (287 MB) |
+| Tested version | 2.0.18 (`charbuild/mpfb_gen.py → TESTED`). The build warns on other versions |
 
-Reasons for MPFB: the character is created where it is rigged, stylised and animated; settings can be scripted for reproducibility; and it uses the same MakeHuman asset ecosystem.
+`--factory-startup` does not load user extensions, so the build enables MPFB and Rigify itself (`mpfb_gen.enable()`).
 
-## 2. Install (Phase 4, ask the user first: it's a Blender extension install)
+## 2. Describe the character, don't click it
 
-1. Blender → Edit → Preferences → Get Extensions → search "MPFB" → Install. MPFB has been distributed through the Blender Extensions platform since Blender 4.2. **(verify the listing and that its declared compatibility includes 5.2)**
-2. MPFB downloads or loads its **system asset pack** (base mesh, skins, eyes, eyebrows) separately from the extension. Follow the extension's first-run instructions. **(verify)**
-3. Record the installed MPFB version and asset-pack version in `config/studio.json → environment_facts` (main agent) and in the character's `character.json → meta.notes`.
+Everything goes in `assets/characters/<id>/character.json → build` (schema: `character.schema.json → build`; template: `templates/stages/character.json`):
 
-Headless check after install (read-only):
+| Block | Controls |
+|---|---|
+| `body` | MakeHuman macros: `gender` 0–1, `age_years` (mapped to MakeHuman's age slider), `muscle`, `weight`, `proportions`. Height comes from `appearance.height_m` |
+| `stylise` | `head_scale`, `hand_scale`, `eye_scale`, `shoulder_scale`, `leg_scale`: applied by a temporary rig *before* rigging, then the body is normalised back to the spec height |
+| `face` | system assets: `eyes`, `eyebrows`, `eyelashes`, `teeth`, `tongue`. Thick brows read better on a phone (`eyebrow009` has the most coverage) |
+| `hair` | `style: "mass"` grows a sculpted shell from the scalp (`thickness_m`, `top_extra_m`, `top_power`, `sweep`, `sweep_m`, `ridge_m`, …), or `"asset"` for an MPFB hair asset, or `"none"` |
+| `wardrobes` | per wardrobe id: MPFB clothes (`mpfb`) and `recolour` rules (by loose part index, nearest source colour, or a band from the top or bottom) → palette hex |
+| `clips` | `{id, source, action, loop}` from a registered clip source (see animation-director) |
 
-```bash
-/Applications/Blender.app/Contents/MacOS/Blender --background \
-  --python-expr "import addon_utils; print([m.__name__ for m in addon_utils.modules() if 'mpfb' in m.__name__.lower()])"
-```
+## 3. What the build does
 
-Do not use `--factory-startup` for this check. Factory startup ignores user extensions.
+1. MPFB base human from the macros (no subdivision applied; the body stays at 19,158 verts).
+2. **Stylise** with MPFB's default rig as a temporary armature: pose-scale `head`, `wrist.*`, `clavicle.*` (children don't inherit scale) and the leg segments, apply, delete the temporary rig. Enlarge each eye region around its centroid. Normalise to the spec height with the feet at z = 0.
+3. Add the `rigify.human` metarig, then face parts and clothes with `set_up_rigging` (they fit and parent to the nearest skeleton, so add the metarig first). Clothes add a `Delete.<asset>` mask on the body.
+4. Load the 52 ARKit face units, bake the house keys from `config/face_expressions.json` (exact names from `expressions-and-poses.md`, house strength 1.25 on expressions), copy them to the brows, lashes, teeth and eyes, drive those from the body keys, then drop the raw units (`keep_arkit_units: false`).
+5. Generate the Rigify rig `<id>__rig` (children re-weighted to the `DEF-` bones).
+6. Hair mass, skin (lip mask), textured eyes with the iris recoloured to `appearance.eye_color`, alpha-card brows and lashes, wardrobe recolour.
+7. Retarget the clips, check the feet against the floor, save in the rest pose.
+8. `CHAR_<id>` collection marked as an asset, textures copied next to the .blend, review renders and sheets.
 
-## 3. Creating a base human
+Measurements against `design-language.md` §1 (head, hands, shoulders, hips, eye width) go into `build_report.json → checks`. A miss is a warning, not a failure.
 
-In MPFB's "New human" panel (names approximate, **verify**):
+## 4. Manual polish (Blender sculpting)
 
-1. **Macro sliders:** gender, age, muscle, weight, height, proportions, plus the phenotype blend sliders. Set them to match the character spec in `character.json → appearance`.
-2. **Skin:** choose an MPFB skin material, then retint to the spec's `skin_tone` hex in the shader. Keep subsurface low (see `design-language.md` §5).
-3. **Eyes, eyebrows, eyelashes:** from the system assets. Brows should be thick enough to read on a phone.
-4. **Hair:** a mesh-proxy hairstyle or a custom sculpted hair mass. No particle hair: it's slow to render and fragile to retarget.
-5. **Clothes:** MPFB clothes fit the body via proxies. For hero wardrobes we usually model simple garments ourselves (fewer polygons, no logos, palette-exact).
-6. **Topology choice:** prefer the default base mesh with **no subdivision applied**. Keep subdivision as a modifier (render level 1) so Mixamo uploads stay light.
+The automated look is a first pass: MakeHuman faces stay fairly realistic, and the hair mass is smooth. Do manual sculpt or shape fixes in a copy, and never hand-edit the built `<id>.blend` (the next build overwrites it). Once a manual step proves necessary every time, fold it into `charbuild/` and the spec.
 
-## 4. Stylise to house proportions
-
-Before any rig is attached:
-
-1. Apply MPFB's shape (bake the macro sliders to mesh) so you can edit it. **(verify the operator name)**
-2. Proportional edit (connected only), falloff Smooth:
-   - head and face: scale ~1.12× from the neck base
-   - eyes: +10% (scale eyeballs and socket edge loops together)
-   - hands: +10% from the wrist
-3. Check 6.5 heads with an orthographic front view and a 6.5-segment height guide.
-4. Run the silhouette test (`design-language.md` §2).
-
-## 5. Rig choice
-
-| Path | Body animation | Face | When |
-|---|---|---|---|
-| **A. MPFB mesh → FBX → Mixamo auto-rig** (default) | Every Mixamo clip works directly (shared `mixamorig:` skeleton across all characters) | Shape keys added in Blender afterwards | Hero and recurring characters |
-| B. MPFB built-in rig (+ Rigify option) | Hand keyframing; Mixamo clips need retargeting | Bone-based or shape keys | Characters animated mostly by hand |
-
-Path A keeps one skeleton for the whole library, so one Mixamo clip library serves every character. See `mixamo-workflow.md` for the upload, download and import details.
-
-Export for Mixamo: FBX, mesh only, **no armature**, A- or T-pose, scale in metres, a single joined body mesh (hair and clothes may be separate objects but should be parented). **(verify the export options once installed)**
-
-## 6. Facial shape keys
-
-After rigging, add shape keys on the head mesh with the exact names from `expressions-and-poses.md` (`smile`, `surprise`, `blink_L`, …):
-
-1. `Basis` = neutral.
-2. Sculpt each key with symmetry on (asymmetric keys: `_L` and `_R` variants).
-3. Test every key at 0.0, 0.5 and 1.0 in a close-up EEVEE preview render. No intersections between eyelids and eyes, and no teeth through the lips.
-4. List the keys in `character.json → rig.shape_keys` and the supported expressions in `expressions`.
-
-## 7. Files produced (per character)
+## 5. Files produced (per character)
 
 ```
 assets/characters/<id>/
-├── character.json          # status → modeled / rigged / production_ready
-├── reference_sheet.md
-├── <id>.blend              # MPFB-built, stylised mesh + rig + shape keys + materials
-├── <id>_mixamo_upload.fbx  # mesh sent to Mixamo (kept for re-rigging)
-├── <id>_rigged.fbx         # Mixamo download "With Skin" (source of the rig)
-└── renders/                # turnaround_front/side/back/3q.png, expressions.png, silhouette.png
+├── character.json          # spec incl. build block
+├── <id>.blend              # CHAR_<id> (asset): <id>__body, __rig, __hair, __eyes, … + clips <id>__<clip>
+├── textures/               # images used by the .blend (relative paths)
+├── build_report.json       # steps, timings, measurements, checks, rig, face keys, wardrobe parts, clips
+└── renders/                # turnaround_sheet.jpg, expressions_sheet.jpg, silhouette_sheet.png, clips_sheet.jpg
 ```
 
-## 8. Licences (verify before publishing)
+## 6. Licences (verified 2026-12-12)
 
-- MakeHuman states that models exported from MakeHuman 1.1+ (base mesh and official assets) are released under **CC0**, so the output can be used commercially without attribution. Confirm the statement on the MakeHuman site and in the MPFB documentation at install time, and record the URL and date in the registry entry.
-- **Community assets** (user-contributed hair, clothes, skins) carry their own licences, often CC-BY or other. Each one used must be registered separately with its exact licence.
-- MPFB code licence (GPL) covers the plugin, not your output models.
-- Registry entry: `assets/registry.json`, type `character`, source `MPFB/MakeHuman`, licence `CC0-1.0` with `verified_at` set, plus separate entries for any community assets.
+- The base mesh and every system asset used carry "This asset was explicitly released as CC0 in september 2020" in their own file headers. Every `faceunits01` entry has `license: CC0`. Verbatim copies: `assets/characters/_licenses/mpfb_cc0_statements.txt`. Registry: `mpfb-makehuman-theo`, `mpfb-makehuman-theo-textures`.
+- MPFB's code is GPL-3. That covers the plugin, not the output meshes.
+- **Community assets** (user-contributed hair, clothes, skins) carry their own licences, often CC-BY. Check the header of each file and register it before use. A new character using different MPFB assets needs its own registry entry.
 
-## 9. Known risks
+## 7. Known issues
 
-| Risk | Mitigation |
+| Issue | Status / mitigation |
 |---|---|
-| MPFB not yet compatible with Blender 5.2 | Check before install. Fallback: MakeHuman standalone export, or a `procedural_bpy` mannequin for the first end-to-end test (Phase 8) |
-| Mixamo auto-rig fails on stylised proportions | Keep the arms clear of the torso (A-pose), avoid extreme head scale (>1.2×), fill the mesh holes |
-| Clothes clip through the body in animation | Delete hidden body faces under clothes, or use slightly inflated clothing |
-| Phenotype sliders produce stereotypes | Design from the spec, not from slider presets. Review the face against `design-language.md` §3 |
+| The procedural eye material renders blank white in EEVEE | Fixed: the eyes use MakeSkin textures with an iris recolour (`materials.eyes`) |
+| `shoulder_scale` only narrows the clavicles; the deltoid mass stays | Theo measures 0.471 m vs 0.44 ± 0.03 m. Next lever: an MPFB torso-width target |
+| Clothes come in fixed CC0 cuts | The recolour gives palette-exact garments; distinctive cuts (zips, panels) need modelling |
+| Default armature modifier duplicated on some children | The build removes duplicates (`build_report → rig.duplicate_armature_modifiers_removed`) |

@@ -1,6 +1,8 @@
 # Mixamo Workflow: Rigging and Clips
 
-Mixamo (Adobe) gives us two things: an **auto-rigger** for our own meshes and a library of **motion-capture clips**. It is free with an Adobe account and runs in the browser. Nothing is installed locally.
+Mixamo (Adobe) offers an auto-rigger and a library of **motion-capture clips**. It is free with an Adobe account and runs in the browser, and nothing is installed locally.
+
+**Role in the studio (docs/decisions/0008):** Mixamo supplies **standard humanoid clips** only. Characters are rigged with Rigify by `scripts/blender/build_character.py`, not by the Mixamo auto-rigger, and clips are **retargeted** onto the Rigify FK controls with `config/retarget/mixamo__rigify_human.json`. **Status:** no Mixamo file has been downloaded yet, so that bone map is **untested**. The same retargeter is tested with the Quaternius clips (Unreal-style skeleton). Expect to fix bone names or `twist_refs` on the first real Mixamo clip, then set `meta.tested` in the map.
 
 > **Licence (verify current terms before publishing):** Adobe's Mixamo FAQ has stated that characters and animations may be used royalty-free in personal, commercial and non-profit projects (films, games, videos), and that the raw files may not be redistributed or sold as stand-alone assets. Re-read the FAQ at mixamo.com when registering the first clip, and record the URL and date in `assets/registry.json` (`source.name: "Mixamo"`).
 
@@ -9,9 +11,11 @@ Mixamo (Adobe) gives us two things: an **auto-rigger** for our own meshes and a 
 - The user signs in with their own Adobe ID in a browser. Claude never handles Adobe credentials.
 - Downloads are manual browser actions. Claude prepares the exact list (clip search terms and settings), the user downloads, and Claude imports and registers the files.
 
-## 2. Auto-rig our character
+## 2. Auto-rig a character (not the studio default)
 
-1. Export the stylised mesh from Blender as FBX (see `mpfb-makehuman-workflow.md` §5): body mesh, A- or T-pose, no armature, facing −Y (Blender front). File: `assets/characters/<id>/<id>_mixamo_upload.fbx`.
+Use this only for a one-off mesh that the MPFB pipeline cannot build. Library characters get their Rigify rig from the build.
+
+1. Export the mesh from Blender as FBX: body mesh, A- or T-pose, no armature, facing −Y (Blender front). File: `assets/characters/<id>/<id>_mixamo_upload.fbx`.
 2. On mixamo.com → Upload Character → drop the FBX.
 3. Place the markers: chin, wrists, elbows, knees, groin. Use symmetry on.
 4. **Skeleton LOD:** choose the option with full finger chains unless the hands are always mittens or gloves. Fewer bones is fine for suits. **(verify the option labels on the site)**
@@ -55,11 +59,11 @@ Rules after import:
 - Root motion: Mixamo puts translation on `mixamorig:Hips`. For "In Place" clips, horizontal Hips motion is removed; vertical bob remains (keep it).
 - Blender 5.x uses **slotted actions**. An action imported on one armature has a slot for that object. When reusing it on another armature, assign `animation_data.action` and then the slot (`animation_data.action_slot`), or use `bpy_extras.anim_utils.action_get_first_suitable_slot`. **(verify the reuse flow on 5.2 in Phase 4)**
 
-## 5. Sharing clips across characters (NLA)
+## 5. Clips on studio characters: retarget, then NLA
 
-Because all rigs share `mixamorig:` bone names, a clip action can drive any of them:
+Library characters share one Rigify layout (`rigify_human_mpfb`), not the `mixamorig:` skeleton. A Mixamo clip is retargeted once per character by the character build. That needs a `CLIP_SOURCES` entry in `charbuild/spec.py` for the downloaded file, plus a `build.clips` item. The result is an action `<id>__<clip>` keyed on the Rigify FK controls, with IK/FK switched to FK. From there:
 
-1. Keep clips in one library file: `assets/animations/mixamo_clips.blend` (actions with fake users).
+1. The retargeted actions live in the character's `.blend` (one action per clip, with a slot for the rig).
 2. Per character per scene, push clips onto NLA tracks (`animation_data.nla_tracks.new()`, `track.strips.new(name, start_frame, action)`).
 3. Verified `NlaStrip` properties on 5.2: `frame_start`, `frame_end`, `action_frame_start`, `action_frame_end`, `blend_in`, `blend_out`, `use_auto_blend`, `blend_type` (`REPLACE`, `COMBINE`, `ADD`, `SUBTRACT`, `MULTIPLY`), `extrapolation` (`NOTHING`, `HOLD`, `HOLD_FORWARD`), `repeat`, `scale`, `use_reverse`, `influence`, `use_animated_influence`, `use_sync_length`.
 4. Blend between clips with 6–10 frames of `blend_in`/`blend_out` on overlapping strips on separate tracks. Hand-key overrides (a head turn, a hand reaching) go on a top track with `blend_type = 'COMBINE'`.
@@ -70,7 +74,7 @@ Mixamo clips are captured on realistic proportions. On our 6.5-head characters:
 - **Hands touching the face** (thinking, facepalm) can clip through the larger head. Fix with an additive layer that raises the arm 3–6°.
 - **Arms crossing the torso** may intersect with thicker jackets. Same fix.
 - **Foot contact** is fine as long as the armature scale is uniform.
-- Check every clip on every character it is used with. Record the verified pairs in `character.json → animations`.
+- Check every clip on every character it is used with (the build's `clips_sheet.jpg` and `build_report.json → clips.*.feet`). Record the verified pairs in `character.json → animations`.
 
 ## 7. What Mixamo is *not* used for
 

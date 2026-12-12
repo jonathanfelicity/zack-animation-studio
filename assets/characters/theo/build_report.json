@@ -1,0 +1,413 @@
+{
+ "id": "theo",
+ "started_at": "2026-12-12T16:19:04Z",
+ "status": "ok",
+ "steps": {
+  "base_human": 0.23,
+  "stylise": 0.62,
+  "metarig": 0.19,
+  "fit_parts": 1.06,
+  "expressions": 3.28,
+  "rigify_generate": 0.5,
+  "hair": 0.17,
+  "materials": 0.27,
+  "retarget": 16.96,
+  "save": 0.09,
+  "renders": 25.4
+ },
+ "warnings": [
+  "wardrobes in the spec but not built: ['spacesuit_white']",
+  "shoulder_width_m 0.471 vs house 0.44 \u00b1 0.03"
+ ],
+ "checks": {
+  "head_height_m": {
+   "measured": 0.274,
+   "house": 0.27,
+   "tolerance": 0.02,
+   "ok": true
+  },
+  "hand_length_m": {
+   "measured": 0.226,
+   "house": 0.21,
+   "tolerance": 0.02,
+   "ok": true
+  },
+  "shoulder_width_m": {
+   "measured": 0.471,
+   "house": 0.44,
+   "tolerance": 0.03,
+   "ok": false
+  },
+  "hip_height_m": {
+   "measured": 0.89,
+   "house": 0.87,
+   "tolerance": 0.04,
+   "ok": true
+  },
+  "eye_width_m": {
+   "measured": 0.0394,
+   "house": 0.036,
+   "tolerance": 0.004,
+   "ok": true
+  },
+  "expression_keys": {
+   "missing": [],
+   "ok": true
+  }
+ },
+ "spec_sha256": "5198aec682f96c85848d8ef8bd2438c913ba1904c6bfc79fc01f25f0af68a3dd",
+ "generator": {
+  "name": "MPFB",
+  "version": "2.0.18",
+  "blender": "5.2.2 LTS"
+ },
+ "proportions": {
+  "height_m": 1.78,
+  "head_height_m": 0.274,
+  "head_heights": 6.49,
+  "scale_to_spec_height": 1.0696,
+  "shoulder_width_m": 0.471,
+  "hand_length_m": 0.226,
+  "hip_height_m": 0.89,
+  "eye_width_m": 0.0394
+ },
+ "face": {
+  "arkit_units_loaded": 52,
+  "studio_keys": {
+   "curious": 0.0079,
+   "smile": 0.0244,
+   "grin": 0.0242,
+   "surprise": 0.0312,
+   "awe": 0.0183,
+   "fear": 0.0104,
+   "wince": 0.0112,
+   "disgust": 0.0101,
+   "anger": 0.0102,
+   "sad": 0.0084,
+   "thinking": 0.0092,
+   "skeptical": 0.0074,
+   "blink_L": 0.0155,
+   "blink_R": 0.0155,
+   "brow_up_L": 0.0087,
+   "brow_up_R": 0.0087,
+   "brow_down_L": 0.0087,
+   "brow_down_R": 0.0087,
+   "squint_L": 0.0039,
+   "squint_R": 0.0039,
+   "eyes_wide": 0.0039,
+   "jaw_open": 0.0387,
+   "cheek_puff": 0.0142,
+   "vis_rest": 0.0,
+   "vis_AI": 0.0214,
+   "vis_E": 0.0113,
+   "vis_O": 0.0237,
+   "vis_U": 0.0121,
+   "vis_MBP": 0.0062,
+   "vis_FV": 0.0054,
+   "vis_L": 0.0137,
+   "vis_WQ": 0.0076
+  },
+  "child_keys": {
+   "high-poly": [
+    "thinking"
+   ],
+   "eyebrow009": [
+    "anger",
+    "awe",
+    "blink_L",
+    "blink_R",
+    "brow_down_L",
+    "brow_down_R",
+    "brow_up_L",
+    "brow_up_R",
+    "cheek_puff",
+    "curious",
+    "disgust",
+    "eyes_wide",
+    "fear",
+    "grin",
+    "jaw_open",
+    "sad",
+    "skeptical",
+    "smile",
+    "squint_L",
+    "squint_R",
+    "surprise",
+    "thinking",
+    "vis_AI",
+    "vis_E",
+    "vis_FV",
+    "vis_L",
+    "vis_O",
+    "vis_U",
+    "vis_WQ",
+    "wince"
+   ],
+   "eyelashes01": [
+    "anger",
+    "awe",
+    "blink_L",
+    "blink_R",
+    "brow_down_L",
+    "brow_down_R",
+    "cheek_puff",
+    "curious",
+    "disgust",
+    "eyes_wide",
+    "fear",
+    "grin",
+    "sad",
+    "skeptical",
+    "smile",
+    "squint_L",
+    "squint_R",
+    "surprise",
+    "thinking",
+    "vis_AI",
+    "vis_E",
+    "vis_L",
+    "wince"
+   ],
+   "teeth_base": [
+    "awe",
+    "fear",
+    "grin",
+    "jaw_open",
+    "surprise",
+    "vis_AI",
+    "vis_E",
+    "vis_FV",
+    "vis_L",
+    "vis_O",
+    "vis_U",
+    "vis_WQ"
+   ],
+   "tongue01": [
+    "awe",
+    "fear",
+    "grin",
+    "jaw_open",
+    "surprise",
+    "vis_AI",
+    "vis_E",
+    "vis_FV",
+    "vis_L",
+    "vis_O",
+    "vis_U",
+    "vis_WQ"
+   ]
+  },
+  "arkit_units_kept": false
+ },
+ "rig": {
+  "bones": 930,
+  "deform": 181,
+  "duplicate_armature_modifiers_removed": 1
+ },
+ "wardrobes": {
+  "utility_jacket": [
+   {
+    "asset": "male_casualsuit05",
+    "parts": [
+     {
+      "rank": 0,
+      "faces": 1600,
+      "mean_colour": "#80847F"
+     },
+     {
+      "rank": 1,
+      "faces": 856,
+      "mean_colour": "#90A7B9"
+     },
+     {
+      "rank": 2,
+      "faces": 308,
+      "mean_colour": "#896F75"
+     },
+     {
+      "rank": 3,
+      "faces": 234,
+      "mean_colour": "#878B86"
+     }
+    ],
+    "rules": {
+     "collar_stripe": 16,
+     "jacket": 1818,
+     "trousers": 856,
+     "tshirt": 308
+    },
+    "unmatched_faces": 0
+   },
+   {
+    "asset": "shoes01",
+    "parts": [
+     {
+      "rank": 0,
+      "faces": 704,
+      "mean_colour": "#B89279"
+     },
+     {
+      "rank": 1,
+      "faces": 704,
+      "mean_colour": "#B89279"
+     },
+     {
+      "rank": 2,
+      "faces": 126,
+      "mean_colour": "#D6D3DF"
+     },
+     {
+      "rank": 3,
+      "faces": 126,
+      "mean_colour": "#D6D3DF"
+     }
+    ],
+    "rules": {
+     "sole": 410,
+     "upper": 998,
+     "trim": 252
+    },
+    "unmatched_faces": 0
+   }
+  ]
+ },
+ "clips": {
+  "idle": {
+   "source": "quaternius-ual1-standard",
+   "action": "Idle_Loop",
+   "map": "config/retarget/ue_mannequin__rigify_human.json",
+   "frames": 95,
+   "seconds": 3.133,
+   "pairs": 53,
+   "missing_pairs": [],
+   "root_height_ratio": 0.9775,
+   "solve_s": 5.04,
+   "feet": {
+    "rest_lowest_m": 0.009,
+    "clip_lowest_m": -0.008,
+    "clip_highest_low_m": -0.007
+   }
+  },
+  "walk": {
+   "source": "quaternius-ual1-standard",
+   "action": "Walk_Loop",
+   "map": "config/retarget/ue_mannequin__rigify_human.json",
+   "frames": 51,
+   "seconds": 1.667,
+   "pairs": 53,
+   "missing_pairs": [],
+   "root_height_ratio": 0.9775,
+   "solve_s": 2.74,
+   "feet": {
+    "rest_lowest_m": 0.009,
+    "clip_lowest_m": -0.028,
+    "clip_highest_low_m": 0.005
+   }
+  },
+  "talk": {
+   "source": "quaternius-ual1-standard",
+   "action": "Idle_Talking_Loop",
+   "map": "config/retarget/ue_mannequin__rigify_human.json",
+   "frames": 111,
+   "seconds": 3.667,
+   "pairs": 53,
+   "missing_pairs": [],
+   "root_height_ratio": 0.9775,
+   "solve_s": 5.73,
+   "feet": {
+    "rest_lowest_m": 0.009,
+    "clip_lowest_m": -0.007,
+    "clip_highest_low_m": -0.007
+   }
+  }
+ },
+ "textures": [
+  "brown_eye.png",
+  "eyebrow009.png",
+  "eyelashes01.png",
+  "male_casualsuit05_ao.png",
+  "male_casualsuit05_diffuse.png",
+  "male_casualsuit05_normal.png",
+  "shoes01_diffuse.png",
+  "shoes01_normal.png",
+  "teeth.png",
+  "tongue01_diffuse.png"
+ ],
+ "outputs": {
+  "blend": "assets/characters/theo/theo.blend",
+  "collection": "CHAR_theo",
+  "rig": "theo__rig",
+  "objects": [
+   "theo__body",
+   "theo__eyebrows",
+   "theo__eyelashes",
+   "theo__eyes",
+   "theo__hair",
+   "theo__rig",
+   "theo__teeth",
+   "theo__tongue",
+   "theo__utility_jacket__male_casualsuit05",
+   "theo__utility_jacket__shoes01"
+  ],
+  "actions": {
+   "idle": "theo__idle",
+   "walk": "theo__walk",
+   "talk": "theo__talk"
+  }
+ },
+ "counts": {
+  "body_verts": 19158,
+  "scene_verts": 30177,
+  "blend_mb": 4.4
+ },
+ "renders": {
+  "turnaround_front": 1.5,
+  "turnaround_threeq": 0.44,
+  "turnaround_side": 0.69,
+  "turnaround_back": 0.44,
+  "face_neutral": 0.49,
+  "face_curious": 0.68,
+  "face_smile": 0.65,
+  "face_grin": 0.73,
+  "face_surprise": 0.73,
+  "face_awe": 0.67,
+  "face_fear": 0.69,
+  "face_wince": 0.64,
+  "face_disgust": 0.66,
+  "face_anger": 0.72,
+  "face_sad": 0.64,
+  "face_thinking": 0.75,
+  "face_skeptical": 0.72,
+  "face_blink_L": 0.69,
+  "face_blink_R": 0.67,
+  "face_brow_up_L": 0.69,
+  "face_brow_up_R": 0.57,
+  "face_brow_down_L": 0.68,
+  "face_brow_down_R": 0.72,
+  "face_squint_L": 0.65,
+  "face_squint_R": 0.71,
+  "face_eyes_wide": 0.62,
+  "face_jaw_open": 0.76,
+  "face_cheek_puff": 0.66,
+  "silhouette_rest": 0.09,
+  "silhouette_idle": 0.08,
+  "silhouette_walk": 0.07,
+  "clip_idle_0": 0.41,
+  "clip_idle_1": 0.5,
+  "clip_idle_2": 0.68,
+  "clip_walk_0": 0.75,
+  "clip_walk_1": 0.73,
+  "clip_walk_2": 0.67,
+  "clip_talk_0": 0.73,
+  "clip_talk_1": 0.66,
+  "clip_talk_2": 0.59
+ },
+ "total_s": 49.37,
+ "finished_at": "2026-12-12T16:19:53Z",
+ "sheets": [
+  "turnaround_sheet.jpg",
+  "expressions_sheet.jpg",
+  "silhouette_sheet.png",
+  "clips_sheet.jpg"
+ ]
+}

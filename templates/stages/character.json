@@ -29,11 +29,22 @@
   },
   "expressions": ["neutral", "smile", "surprise", "blink_L", "blink_R"],
   "poses": ["stand_neutral", "point_forward", "recoil"],
-  "rig": { "type": "mixamo", "skeleton": "mixamo_standard", "facial": "shape_keys", "shape_keys": ["smile", "surprise", "blink_L", "blink_R"], "root_bone": "mixamorig:Hips" },
+  "rig": { "type": "rigify", "skeleton": "rigify_human_mpfb", "facial": "shape_keys", "shape_keys": ["smile", "surprise", "blink_L", "blink_R"], "root_bone": "torso" },
   "source": {
     "tool": "mpfb_makehuman",
     "files": { "reference_sheet": "assets/characters/example-character/reference_sheet.md" },
     "license": { "name": "<original design + source licences>", "commercial_use": "unknown", "attribution_required": false }
+  },
+  "build": {
+    "generator": "mpfb",
+    "body": { "gender": 0.5, "age_years": 30, "muscle": 0.5, "weight": 0.5, "proportions": 0.5 },
+    "stylise": { "head_scale": 1.12, "hand_scale": 1.1, "eye_scale": 1.1, "shoulder_scale": 1.0 },
+    "face": { "eyes": "high-poly", "eyebrows": "eyebrow001", "eyelashes": "eyelashes01", "teeth": "teeth_base", "tongue": "tongue01", "keep_arkit_units": false },
+    "hair": { "style": "mass", "thickness_m": 0.012, "top_extra_m": 0.012, "sweep": "none", "sweep_m": 0.0 },
+    "wardrobes": {
+      "default": { "assets": [ { "mpfb": "male_casualsuit06", "recolour": [ { "name": "top", "parts": [0], "to": "#0F6E78" }, { "name": "trousers", "parts": [1], "to": "#1E2126" } ] } ] }
+    },
+    "clips": [ { "id": "idle", "source": "quaternius-ual1-standard", "action": "Idle_Loop", "loop": true } ]
   },
   "animations": [],
   "continuity_rules": ["<rule>"]

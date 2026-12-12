@@ -137,7 +137,9 @@ Keep the same naming and collections so standalone work can later join a product
 | Build passes library (9 passes incl. V01–V24 validation) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lib/` |
 | Scene inspector (JSON dump) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/inspect_scene.py` |
 | Environment recipes (backyard_lawn, lunar_surface tested; studio_void, gas_giant_bands, cloud_deck exist, untested in a project) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/environments/` |
-| Procedural characters (Theo, astronaut) + prop library | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`). MPFB/Mixamo import: not built | `scripts/blender/characters/`, `scripts/blender/props/` |
+| Procedural characters (Theo, astronaut) + prop library | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/characters/`, `scripts/blender/props/` |
+| Character asset builder (MPFB 2 + Rigify → library .blend) | exists, tested headless on Blender 5.2.2 (2026-12-12, Theo, `tests/test_character_pipeline.py`) | `scripts/blender/build_character.py`, `scripts/blender/charbuild/` |
+| Loading a library character .blend into a scene | not built (scene builds use the procedural Theo) | — |
 | Procedural animation recipes | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/animation/` |
 | Lighting presets | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lighting/presets.py` |
 | Blender Lab MCP extension 1.0.3 | installed, **untested** (Blender not running in Phase 1) | `~/Library/Application Support/Blender/5.2/extensions/user_default/mcp` |

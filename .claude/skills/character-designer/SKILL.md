@@ -55,7 +55,7 @@ Do not use for:
 5. **Design new characters.** Write `assets/characters/<id>/character.json` (status `concept`) following `references/design-language.md`:
    - proportions (6.5 heads), hex colours from the palette, wardrobes with ids, silhouette notes
    - expressions and poses chosen from `references/expressions-and-poses.md` (exact key names)
-   - rig plan (default: `mixamo` skeleton `mixamo_standard`, facial `shape_keys`)
+   - rig plan (default: `rigify` skeleton `rigify_human_mpfb`, facial `shape_keys`, root `torso`) and a `build` block for `scripts/blender/build_character.py` (template: `templates/stages/character.json`)
    - source tool (`mpfb_makehuman` by default) and licence (`commercial_use: "unknown"` until the built files are verified)
    Then fill `reference_sheet.md` from `templates/reference-sheet.md`, **including the originality checklist**. Validate: `uv run scripts/pipeline/studio.py validate-file assets/characters/<id>/character.json --schema character`.
 6. **Write the cast.** Create `design/cast.json` with one `characters[]` entry per matched library character (ref, library_id, role, wardrobe id, scenes) and `per_scene_state[]` for every scene where the look or expression matters for continuity (wet, frosted, helmet on, holding X, expression). Unmatched generic roles go in `requests[]`.
@@ -71,7 +71,7 @@ Do not use for:
 - **Ember Orange belongs to Theo.** Others use it as an accent of 5% at most.
 - **One saturated main colour per character**, the rest from palette neutrals. Keep at least ~20% value contrast against the environment.
 - **Exact names.** Expressions, component keys, visemes and poses use the strings in `references/expressions-and-poses.md`. Never invent a synonym (`happy` is not a key; `smile` is).
-- **One skeleton.** Humans share the Mixamo skeleton so every clip fits every character (`references/mixamo-workflow.md` §5).
+- **One rig layout.** Humans built by the MPFB pipeline share the Rigify `rigify_human_mpfb` layout, and clips (Quaternius, Mixamo) are retargeted onto it, so every clip fits every character (`references/mixamo-workflow.md` §5, docs/decisions/0008).
 - **Spend detail where the camera looks.** A character that only appears in wides needs no face rig; a close-up hero needs eye catchlights and clean blinks.
 - **Licences before use.** Every MPFB community asset and every Mixamo rig download is registered in `assets/registry.json`. `commercial_use` is `allowed` only after reading the current terms on a recorded date.
 - **Status is honest.** `concept` = spec only. `modeled` = mesh exists. `rigged` = skinned and poses tested. `production_ready` = expressions work and a test render was reviewed.
@@ -129,14 +129,16 @@ Do not use for:
 | Studio CLI: validate, validate-file, stage, status, next | Phase 1, available | `uv run scripts/pipeline/studio.py …` |
 | Character schema + library entry `theo` (status `rigged`) | available | `schemas/character.schema.json`, `assets/characters/theo/` |
 | Procedural Theo (mesh, 20-bone rig, IK hands, 17 shape keys) and generic astronaut | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/characters/` |
-| Character import scripts (MPFB/Mixamo FBX → library .blend) | not built | — |
+| Character asset builder (MPFB 2 + Rigify: stylise, 32 face keys, hair mass, wardrobe recolour, retargeted clips → `assets/characters/<id>/<id>.blend`) | exists, tested headless on Blender 5.2.2 (2026-12-12, Theo, `tests/test_character_pipeline.py`). Look is a first pass (see docs/decisions/0008 → Gaps) | `uv run scripts/blender/build_character.py --id <id>` |
+| CharMorph 0.4.0 + Vitruvian | installed 2026-12-12 as the evaluated alternative; **no studio adapter** (`generator: "charmorph"` is refused) | Blender add-on |
+| Mixamo FBX import | not built (the clip route is retargeting, see animation-director) | — |
 | Scene inspection (verify a character in a built scene) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/inspect_scene.py` |
-| MPFB (MakeHuman in Blender) | **not installed**. Install is a Phase 4 decision; ask the user | Blender Extensions |
+| MPFB 2.0.18 (MakeHuman in Blender) + CC0 asset packs + faceunits01 | installed 2026-12-12 (user approved), primary generator (docs/decisions/0008) | Blender extension `bl_ext.user_default.mpfb` |
 | MakeHuman standalone | not installed. Fallback only | — |
 | Mixamo | web service, manual browser download by the user | mixamo.com |
 | Blender FBX importer | available (verified on 5.2.2) | `bpy.ops.import_scene.fbx` |
 
-Theo is built procedurally at scene-build time (utility_jacket wardrobe only; spacesuit_white, the teeth gap and several listed poses are not built). Mixamo clips cannot drive this rig.
+Productions still use the procedural Theo, built at scene-build time (utility_jacket wardrobe only; spacesuit_white, the teeth gap and several listed poses are not built). Mixamo clips cannot drive that rig. The MPFB Theo asset (`assets/characters/theo/theo.blend`) exists, but scene builds cannot load library .blend assets yet. Switching is the user's decision.
 
 ## References
 

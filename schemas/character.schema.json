@@ -4,103 +4,594 @@
   "title": "Character library entry",
   "description": "assets/characters/<id>/character.json, owned by character-designer. One reusable character with its look, rig and source files.",
   "type": "object",
-  "required": ["meta", "id", "name", "status", "archetype", "appearance", "rig", "source"],
+  "required": [
+    "meta",
+    "id",
+    "name",
+    "status",
+    "archetype",
+    "appearance",
+    "rig",
+    "source"
+  ],
   "additionalProperties": false,
   "properties": {
-    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
-    "id": { "$ref": "common.schema.json#/$defs/asset_id" },
-    "name": { "type": "string", "minLength": 1 },
+    "meta": {
+      "$ref": "common.schema.json#/$defs/library_meta"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/asset_id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
     "status": {
       "type": "string",
-      "enum": ["concept", "modeled", "rigged", "production_ready"],
+      "enum": [
+        "concept",
+        "modeled",
+        "rigged",
+        "production_ready"
+      ],
       "description": "concept = spec only, no 3D file yet. production_ready = rigged, expressions working, tested in a render."
     },
-    "archetype": { "type": "string", "description": "Story function, e.g. 'everyman protagonist', 'expert guide'." },
-    "description": { "type": "string" },
+    "archetype": {
+      "type": "string",
+      "description": "Story function, e.g. 'everyman protagonist', 'expert guide'."
+    },
+    "description": {
+      "type": "string"
+    },
     "appearance": {
       "type": "object",
-      "required": ["age_range", "build", "height_m", "head_heights", "skin_tone", "hair", "wardrobes", "default_wardrobe"],
+      "required": [
+        "age_range",
+        "build",
+        "height_m",
+        "head_heights",
+        "skin_tone",
+        "hair",
+        "wardrobes",
+        "default_wardrobe"
+      ],
       "additionalProperties": false,
       "properties": {
-        "age_range": { "type": "string" },
-        "build": { "type": "string" },
-        "height_m": { "type": "number", "minimum": 0.1, "maximum": 50 },
-        "head_heights": { "type": "number", "minimum": 2, "maximum": 9, "description": "Body height in head units (house style: 6.5)." },
-        "skin_tone": { "$ref": "common.schema.json#/$defs/color_hex" },
-        "eye_color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "age_range": {
+          "type": "string"
+        },
+        "build": {
+          "type": "string"
+        },
+        "height_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 50
+        },
+        "head_heights": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 9,
+          "description": "Body height in head units (house style: 6.5)."
+        },
+        "skin_tone": {
+          "$ref": "common.schema.json#/$defs/color_hex"
+        },
+        "eye_color": {
+          "$ref": "common.schema.json#/$defs/color_hex"
+        },
         "hair": {
           "type": "object",
-          "required": ["style", "color"],
+          "required": [
+            "style",
+            "color"
+          ],
           "additionalProperties": false,
           "properties": {
-            "style": { "type": "string" },
-            "color": { "$ref": "common.schema.json#/$defs/color_hex" }
+            "style": {
+              "type": "string"
+            },
+            "color": {
+              "$ref": "common.schema.json#/$defs/color_hex"
+            }
           }
         },
-        "distinguishing_features": { "type": "array", "items": { "type": "string" } },
-        "silhouette_notes": { "type": "string" },
+        "distinguishing_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "silhouette_notes": {
+          "type": "string"
+        },
         "wardrobes": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["id", "items", "palette"],
+            "required": [
+              "id",
+              "items",
+              "palette"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "$ref": "common.schema.json#/$defs/asset_id" },
-              "items": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-              "palette": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/color_hex" } }
+              "id": {
+                "$ref": "common.schema.json#/$defs/asset_id"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "palette": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/color_hex"
+                }
+              }
             }
           }
         },
-        "default_wardrobe": { "$ref": "common.schema.json#/$defs/asset_id" }
+        "default_wardrobe": {
+          "$ref": "common.schema.json#/$defs/asset_id"
+        }
       }
     },
     "expressions": {
       "type": "array",
       "description": "Supported facial expressions, named from the standard set in character-designer/references/expressions-and-poses.md.",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
     },
-    "poses": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "poses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
     "rig": {
       "type": "object",
-      "required": ["type", "facial"],
+      "required": [
+        "type",
+        "facial"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": ["mixamo", "rigify", "mpfb", "custom", "none"] },
-        "skeleton": { "type": "string", "description": "e.g. 'mixamo_standard' so Mixamo clips can be shared across characters." },
-        "facial": { "type": "string", "enum": ["shape_keys", "bones", "texture_swap", "none"] },
-        "shape_keys": { "type": "array", "items": { "type": "string" } },
-        "root_bone": { "type": "string" },
-        "scale_note": { "type": "string" }
+        "type": {
+          "type": "string",
+          "enum": [
+            "mixamo",
+            "rigify",
+            "mpfb",
+            "custom",
+            "none"
+          ]
+        },
+        "skeleton": {
+          "type": "string",
+          "description": "e.g. 'mixamo_standard' so Mixamo clips can be shared across characters."
+        },
+        "facial": {
+          "type": "string",
+          "enum": [
+            "shape_keys",
+            "bones",
+            "texture_swap",
+            "none"
+          ]
+        },
+        "shape_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "root_bone": {
+          "type": "string"
+        },
+        "scale_note": {
+          "type": "string"
+        }
       }
     },
     "source": {
       "type": "object",
-      "required": ["tool", "license"],
+      "required": [
+        "tool",
+        "license"
+      ],
       "additionalProperties": false,
       "properties": {
-        "tool": { "type": "string", "enum": ["mpfb_makehuman", "makehuman_app", "mixamo_character", "blender_custom", "procedural_bpy"] },
+        "tool": {
+          "type": "string",
+          "enum": [
+            "mpfb_makehuman",
+            "makehuman_app",
+            "mixamo_character",
+            "blender_custom",
+            "procedural_bpy"
+          ]
+        },
         "files": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "blend": { "$ref": "common.schema.json#/$defs/rel_path" },
-            "fbx": { "$ref": "common.schema.json#/$defs/rel_path" },
-            "reference_sheet": { "$ref": "common.schema.json#/$defs/rel_path" },
-            "turnaround_renders": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/rel_path" } }
+            "blend": {
+              "$ref": "common.schema.json#/$defs/rel_path"
+            },
+            "fbx": {
+              "$ref": "common.schema.json#/$defs/rel_path"
+            },
+            "reference_sheet": {
+              "$ref": "common.schema.json#/$defs/rel_path"
+            },
+            "turnaround_renders": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/rel_path"
+              }
+            }
           }
         },
-        "license": { "$ref": "common.schema.json#/$defs/license" }
+        "license": {
+          "$ref": "common.schema.json#/$defs/license"
+        }
       }
     },
     "animations": {
       "type": "array",
       "description": "Animation clip ids (assets/animations) verified to work on this rig.",
-      "items": { "$ref": "common.schema.json#/$defs/asset_id" },
+      "items": {
+        "$ref": "common.schema.json#/$defs/asset_id"
+      },
       "uniqueItems": true
     },
-    "continuity_rules": { "type": "array", "items": { "type": "string" } }
+    "continuity_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "build": {
+      "type": "object",
+      "description": "Recipe for scripts/blender/build_character.py (generator MPFB 2, docs/decisions/0008). Everything not given takes the studio default in scripts/blender/charbuild/spec.py.",
+      "required": [
+        "generator",
+        "body",
+        "wardrobes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "generator": {
+          "type": "string",
+          "enum": [
+            "mpfb",
+            "charmorph"
+          ],
+          "description": "charmorph is the evaluated alternative; its adapter is not built."
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "gender",
+            "age_years"
+          ],
+          "description": "MPFB macro sliders. Height is not a slider: the mesh is scaled to appearance.height_m after stylising.",
+          "properties": {
+            "gender": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "age_years": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 90
+            },
+            "muscle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "proportions": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "stylise": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "House proportions, applied before rigging (design-language.md \u00a71).",
+          "properties": {
+            "head_scale": {
+              "type": "number",
+              "minimum": 0.9,
+              "maximum": 1.4
+            },
+            "hand_scale": {
+              "type": "number",
+              "minimum": 0.9,
+              "maximum": 1.3
+            },
+            "eye_scale": {
+              "type": "number",
+              "minimum": 0.9,
+              "maximum": 1.3
+            },
+            "shoulder_scale": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.1
+            },
+            "leg_scale": {
+              "type": "number",
+              "minimum": 0.85,
+              "maximum": 1.05,
+              "description": "Shortens thighs and shins (feet keep their size) towards the house 0.87 m hip height."
+            }
+          }
+        },
+        "face": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "MPFB CC0 body-part assets by name, and whether to keep the 52 raw ARKit unit keys next to the studio keys.",
+          "properties": {
+            "eyes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "eyebrows": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "eyelashes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "teeth": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tongue": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "keep_arkit_units": {
+              "type": "boolean"
+            }
+          }
+        },
+        "hair": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "style"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "mass",
+                "asset",
+                "none"
+              ]
+            },
+            "asset": {
+              "type": "string",
+              "description": "MPFB hair asset name when style is asset."
+            },
+            "thickness_m": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.05
+            },
+            "top_extra_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.06
+            },
+            "sweep": {
+              "type": "string",
+              "enum": [
+                "left",
+                "right",
+                "none"
+              ],
+              "description": "Character's left or right."
+            },
+            "sweep_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.06
+            },
+            "grow_rings": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "hairline_drop_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.06
+            },
+            "taper_rings": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "ridge_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.02
+            },
+            "ridge_period_m": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.1
+            },
+            "top_power": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "How fast the extra top volume fades down the sides: 1 = evenly, higher = a close crop on the sides with the volume kept on top."
+            }
+          }
+        },
+        "wardrobes": {
+          "type": "object",
+          "description": "Keyed by appearance.wardrobes[].id.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "assets"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "assets": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "mpfb"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "mpfb": {
+                      "type": "string",
+                      "description": "MPFB clothes asset name (CC0 system assets)."
+                    },
+                    "recolour": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "to"
+                        ],
+                        "additionalProperties": false,
+                        "anyOf": [
+                          {
+                            "required": [
+                              "parts"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "from"
+                            ]
+                          }
+                        ],
+                        "properties": {
+                          "name": {
+                            "$ref": "common.schema.json#/$defs/asset_id"
+                          },
+                          "parts": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "description": "Loose parts of the garment mesh, ranked by face count (0 = largest; ties left to right)."
+                          },
+                          "from": {
+                            "$ref": "common.schema.json#/$defs/color_hex",
+                            "description": "Match the parts whose mean texture colour is nearest to this."
+                          },
+                          "from_top_m": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "description": "Only faces within this distance of the part's top (collar stripe)."
+                          },
+                          "from_bottom_m": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "description": "Only faces within this distance of the part's bottom (sole)."
+                          },
+                          "to": {
+                            "$ref": "common.schema.json#/$defs/color_hex"
+                          },
+                          "roughness": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "sheen": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "detail": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "How much of the texture's fold/seam luminance to keep (default 0.6)."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "clips": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "source",
+              "action"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/asset_id"
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/asset_id",
+                "description": "assets/registry.json id of the clip pack."
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "loop": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
