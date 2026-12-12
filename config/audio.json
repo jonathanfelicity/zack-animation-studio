@@ -1,12 +1,62 @@
 {
   "version": 1,
   "description": "Mix and loudness defaults used by sound-designer and video-editor. Platform targets are the commonly cited normalisation references; platforms change them without notice, so treat as defaults.",
-  "master": { "target_lufs": -14, "true_peak_dbtp": -1.0, "lra": 11 },
-  "narration": { "target_lufs": -16, "highpass_hz": 80, "deesser": false },
-  "music": { "bed_db_under_narration": -20, "solo_db": -6 },
-  "ducking": { "enabled": true, "threshold": 0.05, "ratio": 8, "attack_ms": 20, "release_ms": 350 },
-  "sfx": { "default_gain_db": -6, "transition_whoosh_db": -10 },
+  "master": {
+    "target_lufs": -14,
+    "true_peak_dbtp": -1.0,
+    "lra": 11
+  },
+  "narration": {
+    "target_lufs": -16,
+    "highpass_hz": 80,
+    "deesser": false
+  },
+  "music": {
+    "bed_db_under_narration": -20,
+    "solo_db": -6
+  },
+  "ducking": {
+    "enabled": true,
+    "threshold": 0.05,
+    "ratio": 8,
+    "attack_ms": 20,
+    "release_ms": 350
+  },
+  "sfx": {
+    "default_gain_db": -6,
+    "transition_whoosh_db": -10
+  },
   "sample_rate": 48000,
   "channels": 2,
-  "codec": { "name": "aac", "bitrate": "192k" }
+  "codec": {
+    "name": "aac",
+    "bitrate": "192k"
+  },
+  "elevenlabs": {
+    "notes": "All audio comes from ElevenLabs (the user's instruction, 2026-12-12: narration, sound effects and music). Defaults for scripts/audio/elevenlabs_sfx.py and elevenlabs_music.py; a cue's or track's own elevenlabs block overrides them. Endpoints and prices were checked in the official docs on 2026-12-12 (see .claude/skills/elevenlabs-voice-director/references/elevenlabs-api.md).",
+    "sfx": {
+      "model_id": "eleven_text_to_sound_v3",
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.3,
+      "model_note": "eleven_text_to_sound_v2 is the API default but is deprecated (removed 1 March 2027); v3 follows multi-part prompts more closely. mp3_44100_128 is available on every plan (44.1 kHz WAV/PCM needs Pro); files are decoded to 48 kHz WAV."
+    },
+    "music": {
+      "model_id": "music_v2_5",
+      "output_format": "mp3_44100_128",
+      "force_instrumental": true,
+      "tail_s": 1.0,
+      "model_note": "music_v1 is the API default but is deprecated (removed 31 January 2027); the docs advise music_v2_5. Instrumental by default so the bed never competes with the narration. tail_s: seconds added to the timeline window when the track has no duration_s."
+    },
+    "prompt_denylist": [
+      "in the style of",
+      "style of",
+      "zack d",
+      "zack films",
+      "kurzgesagt"
+    ]
+  },
+  "procedural": {
+    "enabled": false,
+    "notes": "Studio-generated procedural SFX/music (scripts/audio/synth.py) are switched off at the user's request (2026-12-12): all audio comes from ElevenLabs. synth.py refuses to run and the mix will not auto-render procedural cues while this is false. Only the user turns it back on."
+  }
 }

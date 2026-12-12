@@ -17,7 +17,7 @@ brief → topic ⛔ → research → story (+hooks) → script → script_qc + f
 
 ⛔ = user approval gate: **topic**, **script**, **storyboard**, **style** (\*only when `design/style.json → approval_required` is true; otherwise recorded as not required) and **final**. Stop and ask at each gate. Never start the next stage in the same turn. Gate rules are in `.claude/rules/approvals-and-honesty.md`.
 
-Narration runs right after the storyboard gate, in parallel with the style stage. Characters and environments wait for the style gate. Animation, cameras, VFX, sound and captions are timed to the *measured* audio in `plans/timeline.json`. Never animate to estimated durations and stretch audio afterwards.
+Narration is **always ElevenLabs** (user's instruction, 2026-12-12), including previews and tests: never the macOS `say` draft voice (`local_tts.py` is disabled in `config/voices.json`). If ElevenLabs is blocked, stop and ask. Narration runs right after the storyboard gate, in parallel with the style stage. Characters and environments wait for the style gate. Animation, cameras, VFX, sound and captions are timed to the *measured* audio in `plans/timeline.json`. Never animate to estimated durations and stretch audio afterwards.
 
 ## Golden rules
 
@@ -59,7 +59,6 @@ Production tools (each folder has a README):
 ```bash
 Blender --background --factory-startup --python-exit-code 1 --python scripts/blender/build_scene.py -- --project <slug> --all
 uv run scripts/audio/elevenlabs_tts.py --project <slug>            # dry run: characters + credits; --check-account (free reads); --confirm-cost to bill
-uv run scripts/audio/local_tts.py --project <slug>                 # macOS `say` draft narration: never deliverable
 uv run scripts/audio/timeline.py --project <slug>                  # measured audio → plans/timeline.json
 uv run scripts/plans/retime.py --project <slug> [--dry-run]        # re-anchor plans after the timing changed
 uv run scripts/audio/synth.py --project <slug> && uv run scripts/audio/mix.py --project <slug>
@@ -90,7 +89,7 @@ tests/       unittest suite
 
 ## Machine facts (inspected 2026-12-12)
 
-Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Not installed: MakeHuman/MPFB, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set, but on 2026-12-12 it returned 401 "missing permissions" for subscription, models and voices, so the plan, commercial-use status and voices are unknown. Draft narration uses macOS `say`, which is non-commercial and never deliverable. Full report: `docs/architecture/technical-assessment.md`.
+Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Not installed: MakeHuman/MPFB, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set, but on 2026-12-12 it returned 401 "missing permissions" for subscription, models and voices, so the plan, commercial-use status and voices are unknown. The macOS `say` draft voice is disabled: narration is always ElevenLabs. Full report: `docs/architecture/technical-assessment.md`.
 
 ## Build status (plan: `docs/architecture/overview.md` §8)
 

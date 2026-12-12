@@ -372,6 +372,11 @@ def render(recipe_name: str, out: Path, duration: float | None = None, seed: int
 
 # ----- project rendering ---------------------------------------------------------------
 
+def procedural_enabled() -> bool:
+    """The user switched procedural audio off (2026-12-12): ElevenLabs makes all audio unless they turn it back on."""
+    return bool((ac.audio_config().get("procedural") or {}).get("enabled", False))
+
+
 def scene_starts(timeline: dict[str, Any]) -> dict[str, float]:
     fps = timeline["fps"]
     return {s["id"]: (s["frame_start"] - 1) / fps for s in timeline["scenes"]}
@@ -480,6 +485,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--param", action="append", default=[], help="key=value (repeatable)")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
+    if not args.list and not procedural_enabled():
+        print("error: procedural audio is disabled (config/audio.json → procedural.enabled is false): the user wants "
+              "ElevenLabs for all audio. Use scripts/audio/elevenlabs_sfx.py and elevenlabs_music.py.", file=sys.stderr)
+        return 2
     try:
         if args.list:
             for r in RECIPES.values():

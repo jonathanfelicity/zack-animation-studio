@@ -40,7 +40,7 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 | FFmpeg + ffprobe | assembly, QC | 9.1 ✓ (no libass/libfreetype, see [Captions](#captions)) |
 | yt-dlp | reference metadata and captions | ✓ |
 | ElevenLabs account + API key | final narration | key set; lacks read scopes (401 on subscription/voices/models, 2026-12-12) |
-| macOS `say` | free draft narration for previews and tests (non-commercial, never delivered) | ✓ |
+| macOS `say` | not used: narration is always ElevenLabs (the draft tool is disabled) | — |
 | MPFB (MakeHuman for Blender) | optional human characters | not installed, ask first |
 | Mixamo (free Adobe account, web) | optional rigs and motion clips | manual download |
 
@@ -88,7 +88,7 @@ Domain tools have their own CLIs and READMEs:
 | `scripts/qc/` | script checker, first-listen packet, video QC checks |
 | `scripts/storyboard/` | storyboard markdown, contact-sheet grid, style sheet |
 | `scripts/blender/` | headless scene build from the JSON plans, scene inspection, blocking renders |
-| `scripts/audio/` | ElevenLabs TTS (dry run by default), voice listing, macOS draft voice, timeline, procedural SFX/music, mix |
+| `scripts/audio/` | ElevenLabs TTS (dry run by default), voice listing, timeline, procedural SFX/music, mix (the macOS draft voice is disabled) |
 | `scripts/plans/` | re-time plans after the narration timing changes |
 | `scripts/rendering/` | resumable per-scene render runner, frame checks, benchmarks |
 | `scripts/captions/` | caption builder, Blender caption overlay |

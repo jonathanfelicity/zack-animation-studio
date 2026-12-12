@@ -293,7 +293,24 @@ def narration_checks(ctx: QCContext) -> list[dict[str, Any]]:
     out.append(mk("narration_provider", "narration", "blocker", "pass" if ok else "fail",
                   f"Narration provider is '{provider}'" + (" (marked draft)" if nar.get("draft") else "") + "." + ("" if ok else " Draft narration is for previews and tests only and is never deliverable."),
                   {"provider": provider}, fix="elevenlabs-voice-director: generate the final narration with ElevenLabs (after cost approval)."))
+    out.append(audio_source_check(ctx))
     return out
+
+
+def audio_source_check(ctx: QCContext) -> dict[str, Any]:
+    """The user wants ElevenLabs for all audio (2026-12-12) while config/audio.json → procedural.enabled is false."""
+    try:
+        elevenlabs_only = not bool((load_json(ROOT / "config" / "audio.json").get("procedural") or {}).get("enabled", False))
+    except StudioError:
+        elevenlabs_only = True
+    others = [c["id"] for c in (ctx.doc("sound") or {}).get("cues", []) if "elevenlabs" not in c]
+    others += [t["id"] for t in (ctx.doc("music") or {}).get("tracks", []) if "elevenlabs" not in t]
+    if not elevenlabs_only:
+        return mk("audio_source", "audio", "minor", "pass", "Procedural or registered audio is allowed (config/audio.json).", {"non_elevenlabs": others})
+    return mk("audio_source", "audio", "major", "fail" if others else "pass",
+              (f"Not made with ElevenLabs: {', '.join(others[:10])}. The user asked for ElevenLabs on all audio." if others
+               else "Every sound cue and music track was generated with ElevenLabs."),
+              {"non_elevenlabs": others}, fix="sound-designer / music-director: re-plan these with an elevenlabs block and generate them (after cost approval).")
 
 
 # ----- captions -------------------------------------------------------------------------------

@@ -11,6 +11,9 @@ Licence: Apple's macOS 27 Software License Agreement §2.F allows System Voices 
 content and projects for your personal, non-commercial use" and forbids their use "in a profit, non-profit, public
 sharing or commercial context". So narration.json gets provider "macos_say", draft true and commercial_use
 "not_allowed": never publish this audio. QC blocks it in a final delivery; replace it with elevenlabs_tts.py.
+
+Disabled by default: the user asked (2026-12-12) for ElevenLabs on all narration, so the command line refuses to
+run while config/voices.json → local_draft.enabled is false. The unit tests call build() directly.
 """
 from __future__ import annotations
 
@@ -206,6 +209,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--replace-elevenlabs", action="store_true", help="allow replacing ElevenLabs narration.json with a draft")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
+    if not cfg.get("enabled", False):
+        print("error: local draft narration is disabled (config/voices.json → local_draft.enabled is false): "
+              "the user wants ElevenLabs for all narration. Use scripts/audio/elevenlabs_tts.py.", file=sys.stderr)
+        return 2
     try:
         project_dir = ac.resolve_project(args.project)
         logger = get_logger(project_dir, args.verbose)

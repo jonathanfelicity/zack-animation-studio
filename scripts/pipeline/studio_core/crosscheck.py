@@ -394,8 +394,9 @@ def check_sound(d: Docs) -> list[Issue]:
             issues.append(Issue(ERROR, "sound_unknown_scene", f"cue {cue['id']} references unknown scene {cue['scene_id']}", ("sound",)))
         elif dur is not None and cue["at_s"] >= dur:
             issues.append(Issue(ERROR, "sound_overrun", f"cue {cue['id']} starts at {cue['at_s']}s, scene {cue['scene_id']} lasts {dur}s", ("sound", "timeline")))
-        # Studio-generated audio (a "generated" recipe block, scripts/audio/synth.py) has no third-party licence.
-        if registry is not None and "generated" not in cue and cue["asset_id"] not in registry:
+        # Studio-generated audio (a "generated" recipe block, scripts/audio/synth.py) has no third-party licence, and
+        # ElevenLabs audio (an "elevenlabs" block) is covered by the plan in license_check (checked by QC).
+        if registry is not None and not ({"generated", "elevenlabs"} & cue.keys()) and cue["asset_id"] not in registry:
             issues.append(Issue(WARNING, "sound_unregistered", f"cue {cue['id']} asset '{cue['asset_id']}' is not in assets/registry.json", ("sound",)))
         if not (ROOT / cue["file"]).is_file() and not (d.project_dir / cue["file"]).is_file():
             issues.append(Issue(WARNING, "sound_file_missing", f"cue {cue['id']} file {cue['file']} not found", ("sound",)))
@@ -621,7 +622,7 @@ def check_music(d: Docs) -> list[Issue]:
     registry = _registry_ids()
     for track in music["tracks"]:
         issues += _check_scene_window(d, "music", track["start_scene"], track["id"], track["start_s"], None)
-        if registry is not None and "generated" not in track and track["asset_id"] not in registry:
+        if registry is not None and not ({"generated", "elevenlabs"} & track.keys()) and track["asset_id"] not in registry:
             issues.append(Issue(ERROR if (d.get("project") or {}).get("brief", {}).get("monetized") else WARNING, "music_unregistered", f"track {track['id']} asset '{track['asset_id']}' is not in assets/registry.json", ("music",)))
         if not (ROOT / track["file"]).is_file() and not (d.project_dir / track["file"]).is_file():
             issues.append(Issue(WARNING, "music_file_missing", f"track {track['id']} file {track['file']} not found", ("music",)))

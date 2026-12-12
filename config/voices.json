@@ -48,9 +48,10 @@
     }
   },
   "local_draft": {
+    "enabled": false,
     "provider": "macos_say",
     "voice": "Samantha",
     "rate_wpm": null,
-    "notes": "scripts/audio/local_tts.py draft narration for timing and previews. rate_wpm null = the script's words_per_minute; say's rate is quantised (120-140 wpm give the same length). macOS System Voices are personal, non-commercial use only (macOS SLA 2.F): never deliverable."
+    "notes": "Disabled 2026-12-12 at the user's request: all narration, including previews and tests, uses ElevenLabs. scripts/audio/local_tts.py refuses to run while enabled is false; only the user turns it back on. scripts/audio/local_tts.py draft narration for timing and previews. rate_wpm null = the script's words_per_minute; say's rate is quantised (120-140 wpm give the same length). macOS System Voices are personal, non-commercial use only (macOS SLA 2.F): never deliverable."
   }
 }

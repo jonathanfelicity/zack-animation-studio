@@ -561,6 +561,12 @@ class LocalTTSTests(unittest.TestCase):
         with self.assertRaisesRegex(ac.StudioError, "not installed"):
             local_tts.resolve_voice("No Such Voice Zz")
 
+    def test_cli_refuses_while_disabled_by_user_preference(self):
+        self.assertFalse(ac.voices_config()["local_draft"]["enabled"], "the user asked for ElevenLabs on all narration")
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(local_tts.main(["--project", "zz-no-such-project"]), 2)
+        self.assertIn("disabled", err.getvalue())
+
     def test_estimated_alignment_shape(self):
         sents = [{"text": "Hi, you."}, {"text": "Go."}]
         al = local_tts.estimate_alignment(sents, [(0.0, 1.0), (1.3, 2.0)])
@@ -651,7 +657,7 @@ class MixIntegrationTests(unittest.TestCase):
             narr = ac.load_json(proj / "narration" / "narration.json")
             for seg in narr["segments"]:
                 make_audio(proj / seg["file"], float(seg["duration_s"]), speechy=True, codec="libmp3lame")
-            result = mix.mix(proj, logger=QUIET)
+            result = mix.mix(proj, logger=QUIET, allow_procedural=True)
             r = result["report"]
             self.assertTrue(r["pass"], r["problems"])
             self.assertAlmostEqual(r["master"]["integrated_lufs"], -14.0, delta=1.0)
@@ -670,11 +676,11 @@ class MixIntegrationTests(unittest.TestCase):
             self.assertEqual(schemas.validate(sound, "sound"), [])
             self.assertEqual(sound["mix_report"]["inputs_hash"], r["inputs_hash"])
             before = ac.sha256_file(proj / "sound" / "sound.json")
-            again = mix.mix(proj, logger=QUIET)["report"]
+            again = mix.mix(proj, logger=QUIET, allow_procedural=True)["report"]
             self.assertEqual(again["master"], r["master"])
             self.assertEqual(again["stems"], r["stems"])
             self.assertEqual(ac.sha256_file(proj / "sound" / "sound.json"), before)  # unchanged measurements → no rewrite
-            preview = mix.mix(proj, preview=True, logger=QUIET)["report"]
+            preview = mix.mix(proj, preview=True, logger=QUIET, allow_procedural=True)["report"]
             self.assertTrue(preview["master"]["file"].startswith("sound/stems/preview/"))
             self.assertEqual(ac.sha256_file(proj / "sound" / "sound.json"), before)
 

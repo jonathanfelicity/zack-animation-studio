@@ -142,7 +142,8 @@ def plan_mix(project_dir: Path, logger=None) -> dict[str, Any]:
             "mixcfg": mixcfg}
 
 
-def mix(project_dir: Path, preview: bool = False, record: bool = True, logger=None) -> dict[str, Any]:
+def mix(project_dir: Path, preview: bool = False, record: bool = True, logger=None,
+        allow_procedural: bool | None = None) -> dict[str, Any]:
     plan = plan_mix(project_dir, logger)
     cfg, timeline, narr, sound, music = plan["cfg"], plan["timeline"], plan["narr"], plan["sound"], plan["music"]
     total, starts, mixcfg = plan["total"], plan["starts"], plan["mixcfg"]
@@ -157,6 +158,10 @@ def mix(project_dir: Path, preview: bool = False, record: bool = True, logger=No
     # render missing generated files first (deterministic, free)
     missing = [i["id"] for i in synth.project_items(project_dir) if not (project_dir / i["file"]).is_file()]
     if missing:
+        if not (synth.procedural_enabled() if allow_procedural is None else allow_procedural):
+            raise ac.StudioError(f"procedural cues/tracks {missing} have no audio file, and procedural audio is disabled "
+                                 "(the user wants ElevenLabs for all audio): re-plan them with an \"elevenlabs\" block and run "
+                                 "elevenlabs_sfx.py / elevenlabs_music.py")
         synth.render_project(project_dir, only=set(missing), logger=logger)
 
     used_files: list[Path] = []
@@ -185,7 +190,8 @@ def mix(project_dir: Path, preview: bool = False, record: bool = True, logger=No
     for cue in (sound or {}).get("cues", []):
         path = ac.resolve_media(project_dir, cue["file"])
         if not path.is_file():
-            raise ac.StudioError(f"cue {cue['id']}: file {cue['file']} not found")
+            hint = " (ElevenLabs audio not generated yet: run scripts/audio/elevenlabs_sfx.py)" if "elevenlabs" in cue else ""
+            raise ac.StudioError(f"cue {cue['id']}: file {cue['file']} not found{hint}")
         used_files.append(path)
         start, window = synth.cue_window(cue, timeline)
         trim = float(cue.get("trim_in_s") or 0)
@@ -215,7 +221,8 @@ def mix(project_dir: Path, preview: bool = False, record: bool = True, logger=No
     for track in (music or {}).get("tracks", []):
         path = ac.resolve_media(project_dir, track["file"])
         if not path.is_file():
-            raise ac.StudioError(f"track {track['id']}: file {track['file']} not found")
+            hint = " (ElevenLabs audio not generated yet: run scripts/audio/elevenlabs_music.py)" if "elevenlabs" in track else ""
+            raise ac.StudioError(f"track {track['id']}: file {track['file']} not found{hint}")
         used_files.append(path)
         start, dur = synth.track_window(track, timeline)
         trim = float(track.get("trim_in_s") or 0)

@@ -336,6 +336,30 @@
           "description": "The relevant evidence, quoted or closely paraphrased."
         }
       }
+    },
+    "provider_license_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Commercial terms of the paid service that generated the audio (ElevenLabs), read from the account plan and the provider's terms.",
+      "properties": {
+        "plan": {
+          "type": "string",
+          "description": "Plan tier the audio was generated on."
+        },
+        "commercial_use": {
+          "$ref": "#/$defs/commercial_use"
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
     }
   }
 }

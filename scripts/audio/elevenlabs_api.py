@@ -5,8 +5,16 @@ Endpoints, parameters and pricing were checked against the official docs on 2026
 only in the `xi-api-key` header. It never appears in URLs, logs, exceptions or files: every error message
 goes through studio_core.log.redact.
 
-Billed vs free: text-to-speech calls consume credits. GET /v1/user/subscription, /v1/models, /v2/voices and
-/v1/voices/{id} do not.
+Billed vs free: text-to-speech, sound-generation and music calls consume credits. GET /v1/user/subscription,
+/v1/models, /v2/voices and /v1/voices/{id} do not.
+
+Sound effects and music (official docs read 2026-12-12; URLs in the voice-director references):
+- POST /v1/sound-generation?output_format=…  body {text, duration_seconds 0.5–30, loop, prompt_influence 0–1, model_id}
+  → raw audio bytes. Pricing FAQ: 40 credits per second with a set duration (200 per generation when automatic).
+- POST /v1/music?output_format=…  body {prompt, music_length_ms 3000–600000, force_instrumental, model_id} → raw audio
+  bytes. "The Music API is available for paid subscribers." Pricing FAQ: "about 900 [credits] per minute, and the exact
+  cost varies by plan". Music Terms (09 Oct 2026) §2.1: prompts must not contain an artist's name, a song or album title
+  or lyrics.
 """
 from __future__ import annotations
 
@@ -49,6 +57,23 @@ STITCH_MAX_AGE_S = 2 * 3600
 # Terms of Service (Non-EEA), last updated 09 October 2026, §1(c): Free Users "may only use the Services for
 # non-commercial purposes"; Paid Users "may use the Services for commercial purposes". Pricing lists
 # "Commercial License" from Starter up. Read 2026-12-12.
+SFX_CREDITS_PER_S = 40          # pricing FAQ, 2026-12-12: "40 per second with manual duration"
+SFX_AUTO_CREDITS = 200          # "200 per generation" when the duration is left to the model
+MUSIC_CREDITS_PER_MIN = 900     # "about 900 per minute ... varies by plan and is shown before you generate"
+SFX_MIN_S, SFX_MAX_S = 0.5, 30.0
+MUSIC_MIN_S, MUSIC_MAX_S = 3.0, 300.0   # API accepts 3000–600000 ms; the capability page states a 5-minute maximum
+
+PRODUCT_NOTES = {
+    "tts": "",
+    "sfx": (" Sound effects: the Sound Effects page lists Free 'Personal use only' and Starter+ 'Commercial'; its FAQ says paid "
+            "accounts may use them royalty-free in commercial projects, YouTube videos included (read 2026-12-12)."),
+    "music": (" Music: Music Terms (last updated 09 Oct 2026) Exhibit A: API access from Starter up; Starter+ media rights 'All online "
+              "and offline commercial use permitted, except film, TV, radio, and Studio Games' (Business+: all); no attribution "
+              "from Starter up (Free: 'denote Eleven Music'); Free-Pro are 'For Individual Use Only' (companies need Scale+); "
+              "music-streaming distribution of the track itself is prohibited on Free and Starter; §4.4: follow the platform's "
+              "AI-content disclosure rules; §2.1: no artist names, song or album titles or lyrics in prompts."),
+}
+
 TERMS_NOTE = ("ElevenLabs Terms of Service (Non-EEA, last updated 09 Oct 2026) §1(c): free users non-commercial only, paid "
               "subscribers may use the Services commercially; pricing page lists 'Commercial License' from Starter up. "
               "Checked 2026-12-12. EEA accounts are under the EEA terms: re-check if the account is in the EEA.")
@@ -71,6 +96,16 @@ class Response:
 
 
 @dataclass
+class MediaResult:
+    audio: bytes
+    request_id: str | None
+    song_id: str | None
+    cost: float | None
+    content_type: str | None
+    attempts: int
+
+
+@dataclass
 class TTSResult:
     audio: bytes
     alignment: dict[str, Any]
@@ -88,11 +123,12 @@ def credits_per_char(model_id: str, models: list[dict[str, Any]] | None = None) 
     return CREDITS_PER_CHAR.get(model_id, 1.0)
 
 
-def commercial_terms(subscription: dict[str, Any] | None, today: str) -> dict[str, Any]:
-    """license_check block from the subscription tier and the terms read on 2026-12-12."""
+def commercial_terms(subscription: dict[str, Any] | None, today: str, product: str = "tts") -> dict[str, Any]:
+    """license_check block from the subscription tier and the terms read on 2026-12-12 (product: tts | sfx | music)."""
+    extra = PRODUCT_NOTES.get(product, "")
     if not subscription:
         return {"plan": "unknown", "commercial_use": "unknown", "attribution_required": True, "checked_at": today,
-                "notes": "Subscription not read. " + TERMS_NOTE}
+                "notes": "Subscription not read. " + TERMS_NOTE + extra}
     tier = str(subscription.get("tier") or "unknown")
     status = str(subscription.get("status") or "unknown")
     if tier.lower() == "free" or status in ("free", "free_disabled"):
@@ -105,7 +141,8 @@ def commercial_terms(subscription: dict[str, Any] | None, today: str) -> dict[st
     else:
         use, attribution = "unknown", True
         note = f"Plan '{tier}' has status '{status}': commercial rights unclear until the subscription is active. "
-    return {"plan": tier, "commercial_use": use, "attribution_required": attribution, "checked_at": today, "notes": note + TERMS_NOTE}
+    return {"plan": tier, "commercial_use": use, "attribution_required": attribution, "checked_at": today,
+            "notes": note + TERMS_NOTE + extra}
 
 
 def _error_detail(body: bytes) -> tuple[str, bool]:
@@ -142,12 +179,13 @@ class ElevenLabsClient:
     def __repr__(self) -> str:  # never show the key
         return f"ElevenLabsClient(base_url={self.base_url!r})"
 
-    def request(self, method: str, path: str, query: dict[str, Any] | None = None, body: dict[str, Any] | None = None) -> Response:
+    def request(self, method: str, path: str, query: dict[str, Any] | None = None, body: dict[str, Any] | None = None,
+                accept: str = "application/json") -> Response:
         url = self.base_url + path
         if query:
             url += "?" + urllib.parse.urlencode({k: v for k, v in query.items() if v is not None}, doseq=True)
         data = json.dumps(body).encode("utf-8") if body is not None else None
-        headers = {"xi-api-key": self._key, "Accept": "application/json"}
+        headers = {"xi-api-key": self._key, "Accept": accept}
         if data is not None:
             headers["Content-Type"] = "application/json"
         waits = [0.0, *self.backoff]
@@ -213,6 +251,31 @@ class ElevenLabsClient:
         return out
 
     # ----- billed -----
+    def _media(self, path: str, body: dict[str, Any], output_format: str) -> MediaResult:
+        resp = self.request("POST", path, {"output_format": output_format}, body, accept="*/*")
+        ctype = resp.headers.get("content-type")
+        if not resp.body or (ctype or "").startswith("application/json"):
+            detail, _ = _error_detail(resp.body or b"")
+            raise ElevenLabsError(f"POST {path} returned no audio ({ctype}): {detail}", attempts=resp.attempts)
+        cost = None
+        for name in ("character-cost", "x-character-cost", "credit-cost", "x-credit-cost"):
+            raw = (resp.headers.get(name) or "").strip()
+            try:
+                cost = float(raw) if raw else None
+            except ValueError:
+                cost = None
+            if cost is not None:
+                break
+        song = resp.headers.get("song-id") or resp.headers.get("x-song-id")
+        return MediaResult(audio=resp.body, request_id=resp.headers.get("request-id"), song_id=song, cost=cost,
+                           content_type=ctype, attempts=resp.attempts)
+
+    def sound_generation(self, body: dict[str, Any], output_format: str) -> MediaResult:
+        return self._media("/v1/sound-generation", body, output_format)
+
+    def compose_music(self, body: dict[str, Any], output_format: str) -> MediaResult:
+        return self._media("/v1/music", body, output_format)
+
     def tts_with_timestamps(self, voice_id: str, body: dict[str, Any], output_format: str) -> TTSResult:
         path = f"/v1/text-to-speech/{urllib.parse.quote(voice_id, safe='')}/with-timestamps"
         resp = self.request("POST", path, {"output_format": output_format}, body)

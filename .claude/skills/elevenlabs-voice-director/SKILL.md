@@ -60,7 +60,7 @@ Turns the approved script into finished narration and locks the film's timing. Y
 9. **Listen-through QC** (`templates/narration-review.md`): mispronunciations, clipped first syllable, breaths or clicks, tone drift between scenes, dead air over 0.6 s inside a segment (`silencedetect`, see quality-control-director `references/automated-checks.md`), and duration within ±25 % of `script.json → segments[].estimated_duration_s`. Regenerate only the failing segments. Re-stitching with the same neighbours keeps continuity.
 10. **Write `narration/narration.json`** with `script_hash` = sha256 of `script/script.json`, `total_duration_s`, `total_characters` and the `license_check` block.
 11. **Compute the timing lock** with `uv run scripts/audio/timeline.py --project <slug>`. It applies the rules in `references/voice-direction.md` §Timing lock (frames = ceil((pre + audio + post) × fps), post-roll absorbs the rounding, scenes contiguous from frame 1, sentence times from the alignment plus pre-roll) and sets `narration_hash`.
-    *Draft timing before the real narration:* `uv run scripts/audio/local_tts.py --project <slug>` voices the script with macOS `say` (free, offline). It writes `provider: "macos_say"`, `draft: true`, `commercial_use: "not_allowed"` (Apple SLA: personal, non-commercial use only). Use it for previews and pipeline tests only, never deliverable. Its per-character timing is estimated. Re-run `timeline.py` and re-time downstream plans once the ElevenLabs narration exists.
+    *Always ElevenLabs:* the user asked (2026-12-12) for ElevenLabs on all narration, including previews and tests. Do not propose or run the macOS `say` draft voice. `scripts/audio/local_tts.py` refuses while `config/voices.json → local_draft.enabled` is false, and only the user turns it back on. If ElevenLabs is blocked (key scopes, no voice chosen, no cost approval), stop and ask; don't fall back to a local voice.
 12. **Validate and hand off.**
     `uv run scripts/pipeline/studio.py validate <slug> --stage narration` and fix everything it reports, then mark the stage done (see Handoff).
 
@@ -111,7 +111,7 @@ Without a project: give a script (plain text or a `script.json`), pick a profile
 | ElevenLabs TTS client (stdlib urllib, retries, timestamps, stitching, dry run, cost log) | exists, tested with mocked HTTP (`tests/test_audio.py`); **live billed path untested** | `scripts/audio/elevenlabs_tts.py`, `scripts/audio/elevenlabs_api.py` |
 | Audition (`--audition VOICE_ID`, billed) | exists, untested live | `scripts/audio/elevenlabs_tts.py` |
 | Voice lister / proposer / profile recorder | exists, tested with mocks; the live listing was refused by the key (no `voices_read`) | `scripts/audio/list_voices.py` |
-| Local draft narration (macOS `say`) | exists, tested | `scripts/audio/local_tts.py` |
+| Local draft narration (macOS `say`) | exists, tested; **disabled by the user's preference** (ElevenLabs only) | `scripts/audio/local_tts.py` |
 | Timeline builder | exists, tested | `scripts/audio/timeline.py` |
 | Duration and loudness measurement | exists, tested (ffmpeg 9.1) | `scripts/audio/audio_common.py` |
 | API key | set and accepted, but **scoped**: free reads of subscription, models and voices return `401 missing_permissions` (checked 2026-12-12) | `ELEVENLABS_API_KEY` (environment or the git-ignored env file) |

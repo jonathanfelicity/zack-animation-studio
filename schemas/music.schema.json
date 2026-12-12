@@ -129,6 +129,9 @@
           },
           "generated": {
             "$ref": "sound.schema.json#/$defs/generated_audio"
+          },
+          "elevenlabs": {
+            "$ref": "sound.schema.json#/$defs/elevenlabs_audio"
           }
         }
       }
@@ -162,6 +165,9 @@
     },
     "rationale": {
       "type": "string"
+    },
+    "license_check": {
+      "$ref": "common.schema.json#/$defs/provider_license_check"
     }
   },
   "if": {
