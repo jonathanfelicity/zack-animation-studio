@@ -16,8 +16,8 @@
   "profiles": {
     "narrator_default": {
       "description": "Warm, curious documentary narrator. Clear diction, conversational, slight smile in the voice.",
-      "voice_id": "REPLACE_WITH_VOICE_ID",
-      "voice_name": "",
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice_name": "George - Warm, Captivating Storyteller",
       "model_id": "eleven_multilingual_v2",
       "output_format": "mp3_44100_128",
       "settings": {
@@ -28,7 +28,14 @@
         "speed": 1.0
       },
       "use_timestamps": true,
-      "use_request_stitching": true
+      "use_request_stitching": true,
+      "voice_choice": {
+        "status": "confirmed",
+        "recorded_at": "2026-12-12T11:55:19Z",
+        "category": "premade",
+        "usage": "ElevenLabs default voice: usable under your plan's terms",
+        "note": "User chose 'George (Recommended)' in chat on 2026-12-12 from George, Chris, Jessica, Alice for the demo-hammer-feather narration"
+      }
     },
     "narrator_intense": {
       "description": "Tighter, more dramatic read for countdown/danger stories.",

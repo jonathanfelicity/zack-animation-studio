@@ -108,7 +108,7 @@ Without a project: give a script (plain text or a `script.json`), pick a profile
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI: `validate`, `stage`, `status` | available (Phase 1) | `scripts/pipeline/studio.py` |
-| ElevenLabs TTS client (stdlib urllib, retries, timestamps, stitching, dry run, cost log) | exists, tested with mocked HTTP (`tests/test_audio.py`); **live billed path untested** | `scripts/audio/elevenlabs_tts.py`, `scripts/audio/elevenlabs_api.py` |
+| ElevenLabs TTS client (stdlib urllib, retries, timestamps, stitching, dry run, cost log) | exists, tested (mocked HTTP in `tests/test_audio.py`; first live billed run 2026-12-12: demo, 4 scenes, 379 credits, alignment used for captions) | `scripts/audio/elevenlabs_tts.py`, `scripts/audio/elevenlabs_api.py` |
 | Audition (`--audition VOICE_ID`, billed) | exists, untested live | `scripts/audio/elevenlabs_tts.py` |
 | Voice lister / proposer / profile recorder | exists, tested with mocks; the live listing was refused by the key (no `voices_read`) | `scripts/audio/list_voices.py` |
 | Local draft narration (macOS `say`) | exists, tested; **disabled by the user's preference** (ElevenLabs only) | `scripts/audio/local_tts.py` |
@@ -116,7 +116,7 @@ Without a project: give a script (plain text or a `script.json`), pick a profile
 | Duration and loudness measurement | exists, tested (ffmpeg 9.1) | `scripts/audio/audio_common.py` |
 | API key | set and accepted. Restricted key; since 2026-12-12 it allows Text to Speech, Sound Effects, Music Generation, Voices (read), Models and User, so the free reads work. Plan `grant`: commercial use `unknown` until its terms are read | `ELEVENLABS_API_KEY` (environment or the git-ignored env file) |
 
-Endpoints, limits, prices and terms were verified on 2026-12-12 (sources in `references/elevenlabs-api.md`). Live calls made so far: five free GETs (subscription ×2, models ×2, voices ×1), all refused by the key's scope, and **no billed call**. The voice for `narrator_default` is not chosen yet.
+Endpoints, limits, prices and terms were verified on 2026-12-12 (sources in `references/elevenlabs-api.md`). Live calls so far: free GETs (refused until the user widened the key's permissions on 2026-12-12, then accepted), and the first billed runs on 2026-12-12 for the demo (narration, sound effects, music). `narrator_default` is George (`JBFqnCBsd6RMkjVDRZzb`, ElevenLabs premade), chosen by the user on 2026-12-12.
 
 ## References
 

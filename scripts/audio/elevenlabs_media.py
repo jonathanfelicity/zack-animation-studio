@@ -5,7 +5,7 @@
 
 Every cue in sound/sound.json (or track in sound/music.json) with an "elevenlabs" block is generated into its "file"
 (project-relative, sound/elevenlabs/<name>.wav, decoded to 48 kHz stereo PCM). The default is a DRY RUN: it prints
-each request and the credit estimate (sound effects: 40 credits per second, duration always set; music: about 900
+each request and the credit estimate (sound effects: 40 credits per second, duration always set; music: quoted at 2,300
 credits per minute, varies by plan). --check-account adds free reads (plan, remaining credits). --confirm-cost makes
 the billed calls, and only after the user approved the estimate. It also needs the storyboard gate approved (or a
 logged --allow-without-gate reason for a tooling test), and for a monetized project a plan cleared for commercial use.

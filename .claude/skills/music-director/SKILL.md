@@ -59,7 +59,7 @@ Schema rules: `approach: "none"` means `tracks` must be empty; any other approac
    - `force_instrumental` stays true (the default), so the bed never competes with the narration.
    - `duration_s` 3–300. Omit it to size the track from its timeline window plus 1 s.
    - Model `music_v2_5` (v1 is deprecated).
-   - Cost: about 900 credits per minute (varies by plan). A dry run prices it: `uv run scripts/audio/elevenlabs_music.py --project <slug>`. Give the user the estimate and run `--confirm-cost` only after their yes (and only after the storyboard gate).
+   - Cost: the FAQ says about 900 credits per minute (varies by plan), but this account was charged about 2,290 per minute (1,069 credits for 28 s, 2026-12-12); the dry run quotes 2,300 per minute. A dry run prices it: `uv run scripts/audio/elevenlabs_music.py --project <slug>`. Give the user the estimate and run `--confirm-cost` only after their yes (and only after the storyboard gate).
 6. **Licence.** No registry entry: `music.json → license_check` records the plan, which the tool fills from the account. Music Terms (09 Oct 2026):
    - The API needs a paid plan (Starter+).
    - Starter+ may use the music commercially online and offline, except film, TV, radio and Studio Games.
@@ -110,7 +110,7 @@ Tell the production manager: the approach, the tracks with their licences and sc
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI validate / stage / status (incl. music cross-checks) | available | `scripts/pipeline/studio.py` |
-| ElevenLabs Music (dry run by default; `--check-account`; `--confirm-cost` bills; storyboard gate; costs.jsonl; prepared to −23 LUFS) | exists, tested with a scripted HTTP stand-in (`tests/test_elevenlabs_media.py`); **no live call yet**: the key cannot read the plan, and no cost is approved | `scripts/audio/elevenlabs_music.py --project <slug> [--confirm-cost]` |
+| ElevenLabs Music (dry run by default; `--check-account`; `--confirm-cost` bills; storyboard gate; costs.jsonl; prepared to −23 LUFS) | exists, tested (scripted HTTP stand-in in `tests/test_elevenlabs_media.py`; first live run 2026-12-12 on the demo: one 28 s instrumental bed, prepared to −23 LUFS; no cost header returned, so the log holds the estimate) | `scripts/audio/elevenlabs_music.py --project <slug> [--confirm-cost]` |
 | Procedural music beds (`pad`, `pulse`) | exists, tested; **disabled at the user's request** (ElevenLabs only) | `scripts/audio/synth.py` |
 | Music stem in the mix: bed level `mix.music_bed_db` under narration, sidechain ducking, `silences` drop-outs with short ramps, looping of short tracks | exists, tested (example mix: narration 26 LU over music) | `scripts/audio/mix.py` |
 | Licence audit + ElevenLabs-only check (`licensing_assets`, `audio_source`) | exists, tested | `scripts/qc/` |

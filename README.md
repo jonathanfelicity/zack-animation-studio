@@ -19,10 +19,10 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 
 > **Status (2026-12-12): Phases 1–8 built and tested on this machine; Phase 9 (the Jupiter video) is waiting at its first approval gate.**
 >
-> **Proven end to end** on a 4-scene demo (with the earlier draft voice and procedural sound, both now switched off): draft narration → measured timeline → headless Blender build from JSON → preview and final EEVEE renders (resumable, recovered from a hard kill) → procedural SFX/music and mix (−14 LUFS) → caption overlay + SRT → 1080×1920 H.264 MP4 → automated QC. 257 unit tests pass.
+> **Proven end to end** on a 4-scene demo with real ElevenLabs audio (2026-12-12: narration in the voice George, 10 sound effects, a music bed; 1,704 credits): measured timeline → retimed plans → headless Blender build from JSON → preview and final EEVEE renders (resumable, recovered from a hard kill in an earlier run) → mix (−14 LUFS) → caption overlay + SRT from ElevenLabs word timings → 1080×1920 H.264 MP4 → automated QC. 257 unit tests pass.
 >
 > **Not done yet:**
-> - Real ElevenLabs audio. All audio is ElevenLabs by your instruction, and the narration, sound-effect and music tools are built and tested offline. The key now reads the plan (`grant`), models and voices, but no voice is chosen, the grant plan's commercial terms are unverified, and no credits have been spent.
+> - Commercial terms of the ElevenLabs `grant` plan are unverified, so monetized delivery stays blocked.
 > - MPFB/Mixamo character import. Characters are procedural for now.
 > - The Jupiter production itself.
 >
@@ -192,7 +192,7 @@ See [decisions/0007](docs/decisions/0007-captions-without-libass.md).
 | 3 | Research & storytelling: reference analysis on real Shorts, topic shortlist, ledger, script checks | ✅ tooling; 3 Shorts analysed, Jupiter shortlist made. Ledger + script wait for the topic gate |
 | 4 | Storyboard & visual design: boards, style sheets, contact sheets | ✅ done |
 | 5 | Blender automation: build framework, cameras, environments, characters, animation, VFX, lighting, resumable renders | ✅ done (procedural characters; MPFB/Mixamo import not built) |
-| 6 | ElevenLabs & sound: TTS with timestamps, ElevenLabs SFX and music, timeline lock, cost tracking, mixing | ◐ tooling tested offline; live ElevenLabs runs wait for key scopes, a voice and cost approval |
+| 6 | ElevenLabs & sound: TTS with timestamps, ElevenLabs SFX and music, timeline lock, cost tracking, mixing | ✅ live-tested on the demo 2026-12-12 (1,704 credits); grant plan's commercial terms unverified |
 | 7 | Video editing: FFmpeg assembly, transitions, caption overlay, exports | ✅ done |
 | 8 | Quality control: automated checks, preview review, resume, delivery, time/cost report | ✅ done |
 | 9 | First complete video: "What Happens If You Fall Into Jupiter?" (30–45 s) | ⏸ on hold at your request; parked at the topic gate |

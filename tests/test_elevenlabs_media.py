@@ -68,7 +68,7 @@ class PlanTests(unittest.TestCase):
         window = synth.track_window(ac.load_json(self.proj / "sound" / "music.json")["tracks"][0], timeline)[1]
         self.assertEqual(row["body"]["music_length_ms"], int(round((int(window + 1.0 + 0.999999)) * 1000)))
         self.assertTrue(row["body"]["force_instrumental"])
-        self.assertEqual(row["credits"], -(-900 * row["seconds"] // 60))
+        self.assertEqual(row["credits"], -(-api.MUSIC_CREDITS_PER_MIN * row["seconds"] // 60))
 
     def test_refusals(self):
         sound = ac.load_json(self.proj / "sound" / "sound.json")
@@ -186,6 +186,8 @@ class PolicyTests(unittest.TestCase):
             sfx01 = next(c for c in sound["cues"] if c["id"] == "sfx01")
             origin, lic, _ = asset_usage.asset_licence(used[sfx01["asset_id"]], {})
             self.assertEqual((origin, lic["commercial_use"]), ("elevenlabs", "unknown"))  # no plan read for the sfx doc
+            self.assertEqual(lic["attribution_text"], "Sound effects generated with ElevenLabs")  # unverified → credit the tool
+            self.assertNotIn("attribution_text", asset_usage.asset_licence(used[music["tracks"][0]["asset_id"]], {})[1])
 
     def test_procedural_audio_is_switched_off(self):
         self.assertFalse(synth.procedural_enabled(), "the user asked for ElevenLabs on all audio")

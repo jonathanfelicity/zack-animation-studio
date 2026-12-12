@@ -42,7 +42,7 @@ A background bed in a YouTube Short is online use, so Starter+ covers it. The st
 
 `sound.json → license_check` and `music.json → license_check` hold the plan check made by the tool (`commercial_terms(..., product="sfx"|"music")`). QC reads them for `licensing_assets`, and `audio_source` fails any cue or track not made with ElevenLabs.
 
-**Cost:** sound effects cost 40 credits per second (the studio always sets the duration). Music costs about 900 credits per minute and varies by plan. Dry runs print the estimate; nothing is billed without `--confirm-cost` after the user's yes.
+**Cost:** sound effects cost 40 credits per second (the studio always sets the duration). Music costs about 900 credits per minute by the FAQ and varies by plan. Observed on this account (grant plan, 2026-12-12): sound effects 10 credits/s (response header and account counter agree), music 1,069 credits for 28 s (~2,290/min, from the account counter; no cost header). The dry run quotes 40/s for sound effects and 2,300/min for music so it never under-quotes. Dry runs print the estimate; nothing is billed without `--confirm-cost` after the user's yes.
 
 ## 2. The `license_check` block in `narration.json`
 

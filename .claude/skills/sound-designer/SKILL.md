@@ -113,7 +113,7 @@ Tell the production manager: the cue count, anything still in `missing[]`, any n
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI: `validate`, `stage`, `status` | available (Phase 1) | `scripts/pipeline/studio.py` |
-| ElevenLabs sound effects (dry run by default; `--check-account` free reads; `--confirm-cost` bills; storyboard gate; costs.jsonl; resumes; decodes to 48 kHz WAV) | exists, tested with a scripted HTTP stand-in (`tests/test_elevenlabs_media.py`); **no live call yet**: the key cannot read the plan, and no cost is approved | `scripts/audio/elevenlabs_sfx.py --project <slug> [--only sfx01] [--confirm-cost]` |
+| ElevenLabs sound effects (dry run by default; `--check-account` free reads; `--confirm-cost` bills; storyboard gate; costs.jsonl; resumes; decodes to 48 kHz WAV) | exists, tested (scripted HTTP stand-in in `tests/test_elevenlabs_media.py`; first live run 2026-12-12 on the demo: 10 generations, 256 credits by the response header and the account counter, 10 credits/s on the grant plan) | `scripts/audio/elevenlabs_sfx.py --project <slug> [--only sfx01] [--confirm-cost]` |
 | Procedural SFX and beds (whoosh, tick, subswell, …) | exists, tested; **disabled at the user's request** (ElevenLabs only) | `scripts/audio/synth.py` |
 | Mixer: narration + SFX + ambience + music stems, ducking, master to −14 LUFS / −1 dBTP, measurements into `sound.json → mix_report` | exists, tested | `scripts/audio/mix.py` |
 | Final mux of the master with picture | Phase 7 (video-editor) | `scripts/editing/` |

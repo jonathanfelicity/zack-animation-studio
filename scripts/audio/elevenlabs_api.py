@@ -59,7 +59,9 @@ STITCH_MAX_AGE_S = 2 * 3600
 # "Commercial License" from Starter up. Read 2026-12-12.
 SFX_CREDITS_PER_S = 40          # pricing FAQ, 2026-12-12: "40 per second with manual duration"
 SFX_AUTO_CREDITS = 200          # "200 per generation" when the duration is left to the model
-MUSIC_CREDITS_PER_MIN = 900     # "about 900 per minute ... varies by plan and is shown before you generate"
+MUSIC_CREDITS_PER_MIN = 2300    # FAQ says "about 900 per minute ... varies by plan", but the first live track (2026-12-12,
+                                # grant plan) cost 1,069 credits for 28 s (~2,290/min): quote the observed rate so the
+                                # dry run never under-quotes. SFX stays at the documented 40/s (observed 10/s: over-quotes).
 SFX_MIN_S, SFX_MAX_S = 0.5, 30.0
 MUSIC_MIN_S, MUSIC_MAX_S = 3.0, 300.0   # API accepts 3000–600000 ms; the capability page states a 5-minute maximum
 

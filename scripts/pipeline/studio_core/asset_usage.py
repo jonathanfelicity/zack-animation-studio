@@ -71,8 +71,11 @@ def asset_licence(asset: dict[str, Any], reg: dict[str, dict[str, Any]]) -> tupl
         lic = {"name": f"ElevenLabs {lc.get('plan', 'unknown')} plan ({'sound effects' if asset['kind'] == 'sfx' else 'music'})",
                "commercial_use": lc.get("commercial_use", "unknown"), "attribution_required": bool(lc.get("attribution_required", True)),
                "checked_at": lc.get("checked_at")}
-        if lic["attribution_required"] and asset["kind"] == "music":
-            lic["attribution_text"] = "Music generated with Eleven Music"
+        if lic["attribution_required"]:
+            # Free plans (and plans whose terms are unverified) credit the tool: Music Terms Exhibit A asks Free
+            # users to "denote Eleven Music"; no wording was found for sound effects, so name the product plainly.
+            lic["attribution_text"] = ("Music generated with Eleven Music" if asset["kind"] == "music"
+                                       else "Sound effects generated with ElevenLabs")
         return "elevenlabs", lic, {"id": asset["id"], "source": {"name": "ElevenLabs"}, "license": lic}
     if asset["id"] in reg:
         return "registry", reg[asset["id"]]["license"], reg[asset["id"]]

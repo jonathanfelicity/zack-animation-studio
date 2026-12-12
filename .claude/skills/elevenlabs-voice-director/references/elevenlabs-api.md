@@ -96,7 +96,7 @@ Checked in the official docs on 2026-12-12. No page showed a date.
 | Not used | `enable_logging=false` (enterprise only) | `composition_plan` (can't be combined with `prompt`), `seed` (can't be combined with `prompt`), `finetune_id`, `sign_with_c2pa`, `store_for_inpainting` |
 | Response | raw audio bytes in `output_format` (MP3 for all effects; WAV 48 kHz for non-looping) | raw audio bytes; a song id is "in the response headers" (header name not documented) |
 | Format the studio asks for | `mp3_44100_128` (every plan; 192 kbps MP3 needs Creator+, 44.1 kHz PCM/WAV needs Pro), decoded to 48 kHz WAV | `mp3_44100_128`, decoded to 48 kHz WAV |
-| Cost | Pricing FAQ: 40 credits per second with a set duration (200 per generation when automatic) | Pricing FAQ: "about 900 per minute, and the exact cost varies by plan"; API price $0.15/min |
+| Cost | Pricing FAQ: 40 credits per second with a set duration (200 per generation when automatic) | Pricing FAQ: "about 900 per minute, and the exact cost varies by plan"; API price $0.15/min. Observed on this account (grant plan, 2026-12-12): sound effects 10 credits/s (response header and account counter agree), music 1,069 credits for 28 s (~2,290/min, from the account counter; no cost header). The dry run quotes 40/s for sound effects and 2,300/min for music so it never under-quotes. |
 | Plan | any (Free = personal use only) | "The Music API is available for paid subscribers" |
 | Deprecations | `eleven_text_to_sound_v2` (API default) is removed on 1 March 2027 | `music_v1` (API default) is removed on 31 January 2027; migrate to `music_v2_5` |
 
