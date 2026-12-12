@@ -1,7 +1,7 @@
 ---
 name: analytics-improvement-director
-description: Learns from the studio's published videos using real numbers only. Imports YouTube Studio exports (or numbers the user reads off Studio) into analytics/videos/<slug>.json, links them to how each video was made (topic category, hook category and device, duration, words, devices, music), compares videos, finds drop-off points in retention curves, and proposes one controlled experiment at a time for the next productions. Never invents private analytics, never treats public view counts as retention, never claims causes that small samples cannot show.
-when_to_use: Trigger on "how did the video do", "import my YouTube Studio export", "what should we change next time", "compare our last videos", "why did people swipe away", "set up an experiment", or after a video has been published for a few days. Studio-level, after the pipeline's final gate (publishing itself is always done by the user). Its proposals feed viral-topic-researcher, hook-architect, script-writer and production-manager.
+description: Learns from the studio's published videos using real numbers only. Imports YouTube Studio exports (or numbers the user reads off Studio) into analytics/videos/<slug>.json, links them to how each video was made (topic category, hook category and device, duration, words, devices, music), compares videos, finds drop-off points in retention curves, and proposes one controlled experiment at a time for the next productions. Never invents private analytics, never treats public view counts as retention, never claims causes that small samples cannot show. Also owns the studio's improvement loop: the experiment registry for production, tooling and story experiments (`studio.py experiment`), and the daily, weekly, after-video and monthly reviews built on `studio.py review`.
+when_to_use: Trigger on "how did the video do", "import my YouTube Studio export", "what should we change next time", "compare our last videos", "why did people swipe away", "set up an experiment", "log this experiment", "daily/weekly/monthly review", "what slowed production down", "review the pipeline", or after a video has been published for a few days. Studio-level, after the pipeline's final gate (publishing itself is always done by the user). Its proposals feed viral-topic-researcher, hook-architect, script-writer and production-manager.
 ---
 
 # Analytics & Improvement Director
@@ -86,9 +86,13 @@ Do not use for:
 | Retention-curve import | synthetic-tested only | Positions in % are converted to seconds using the video's measured duration |
 | YouTube Analytics API | not used | Would need OAuth and the user's consent; not planned without approval |
 | Third-party analytics MCP tools (paid credits) | not used | Only with the user's explicit approval, and their numbers keep their source label |
+| Experiment registry: `schemas/experiment.schema.json`, `studio.py experiment new / list / check / approve / reject` | exists, tested (`tests/test_experiments_review.py`, 2026-12-12) | `experiments/<EXP-NNNN>-<slug>/experiment.json`. Holds production, tooling and story experiments, not only YouTube ones. EXP-0001 and EXP-0002 were backfilled from real runs |
+| Studio review: `studio.py review --period day/week/month [--json] [--write]` | exists, tested (same file; run on the real studio 2026-12-12) | Read-only feed for the scheduled reviews in `references/improvement-loop.md` |
+| Hermes Agent (scheduled reviews, Telegram reports) | not installed; proposed in `docs/decisions/0009-hermes-agent.md` | Needs the user's approval to install, a model provider and a Telegram bot |
 
 ## References
 
 - `references/metrics-glossary.md`: what each metric means, where it comes from, and what it cannot tell you.
 - `references/experiment-design.md`: one-variable experiments, sample-size caution, recording results.
+- `references/improvement-loop.md`: the 10-step improvement loop, the experiment registry, and the daily, weekly, after-video and monthly reviews.
 - `templates/performance-review.md`: the review layout.

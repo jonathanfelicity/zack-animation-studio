@@ -51,6 +51,8 @@ uv run scripts/pipeline/studio.py qc <slug> [--preview]  # automated video QC
 uv run scripts/pipeline/studio.py resume <slug>          # diagnose interrupted work (changes nothing)
 uv run scripts/pipeline/studio.py deliver <slug>         # copy deliverables to output/final/<slug>/ (final gate first)
 uv run scripts/pipeline/studio.py log <slug> "message"
+uv run scripts/pipeline/studio.py review --period day|week|month [--json] [--write]   # studio-wide failures, bottlenecks, costs, open experiments (read-only)
+uv run scripts/pipeline/studio.py experiment new|list|check|approve|reject …        # experiment registry: experiments/<EXP-NNNN>-<slug>/
 uv run python -m unittest discover -s tests             # test suite
 ```
 
@@ -59,6 +61,7 @@ Production tools (each folder has a README):
 ```bash
 Blender --background --factory-startup --python-exit-code 1 --python scripts/blender/build_scene.py -- --project <slug> --all
 uv run scripts/blender/build_character.py --id <id> [--no-renders]   # reusable character asset from character.json → build (MPFB 2 + Rigify)
+uv run scripts/research/rea_breakdown.py --ref <refNNNN> --video <file>          # rea-video shot breakdown, offline (then visual review + apply-review)
 uv run scripts/audio/elevenlabs_tts.py --project <slug>            # dry run: characters + credits; --check-account (free reads); --confirm-cost to bill
 uv run scripts/audio/timeline.py --project <slug>                  # measured audio → plans/timeline.json
 uv run scripts/plans/retime.py --project <slug> [--dry-run]        # re-anchor plans after the timing changed
@@ -82,6 +85,7 @@ schemas/     JSON Schemas (2020-12) for every stage document and library entry
 templates/   stages/ (skeletons) library/ (studio-level docs) examples/demo-hammer-feather/ (validated sample)
 research/    references/ transcripts/ analyses/ topic-backlog/ source-library/ (studio level)
 analytics/   videos/ imports/ (manual YouTube Studio exports only)
+experiments/ <EXP-NNNN>-<slug>/experiment.json + evidence (improvement loop: analytics-improvement-director/references/improvement-loop.md)
 assets/      characters/ environments/ objects/ animations/ textures/ sounds/ music/ fonts/ + registry.json
 projects/    one folder per production: projects/<slug>/
 scripts/     pipeline/ research/ qc/ captions/ blender/ audio/ rendering/ editing/
@@ -92,7 +96,7 @@ tests/       unittest suite
 
 ## Machine facts (inspected 2026-12-12)
 
-Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Character tools installed 2026-12-12 with the user's approval: MPFB 2.0.18 + CC0 asset packs (primary generator), CharMorph 0.4.0 + Vitruvian (alternative, 1.2 GB, no adapter), and the Quaternius UAL1 Standard clips (CC0). Rigify 0.6.10 is bundled; enable it explicitly under `--factory-startup` (`docs/decisions/0008`). Not installed: MakeHuman standalone, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set; the user widened its permissions in the ElevenLabs dashboard on 2026-12-12 (Voices: Read, Models: Access, User: Access; Text to Speech, Sound Effects and Music Generation were already allowed). Free reads now work: plan `grant` (active, annual, 33,010,000 credits per period), 12 models, 23 voices. `grant` is not a published plan, so commercial use stays `unknown` until its own terms are read. The macOS `say` draft voice is disabled: narration is always ElevenLabs. Full report: `docs/architecture/technical-assessment.md`.
+Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Character tools installed 2026-12-12 with the user's approval: MPFB 2.0.18 + CC0 asset packs (primary generator), CharMorph 0.4.0 + Vitruvian (alternative, 1.2 GB, no adapter), and the Quaternius UAL1 Standard clips (CC0). Rigify 0.6.10 is bundled; enable it explicitly under `--factory-startup` (`docs/decisions/0008`). rea-video 0.1.0 (uv tool + Claude Code plugin) is installed and used for analysis only, offline (`docs/decisions/0010`). Not installed: MakeHuman standalone, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set; the user widened its permissions in the ElevenLabs dashboard on 2026-12-12 (Voices: Read, Models: Access, User: Access; Text to Speech, Sound Effects and Music Generation were already allowed). Free reads now work: plan `grant` (active, annual, 33,010,000 credits per period), 12 models, 23 voices. `grant` is not a published plan, so commercial use stays `unknown` until its own terms are read. The macOS `say` draft voice is disabled: narration is always ElevenLabs. Full report: `docs/architecture/technical-assessment.md`.
 
 ## Build status (plan: `docs/architecture/overview.md` §8)
 
@@ -106,4 +110,5 @@ Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applicatio
 | 6 | ElevenLabs & sound | done: ElevenLabs narration, sound effects and music ran live on the demo (2026-12-12, voice George, 1,704 credits), then timeline, retime, mix, captions, render and assembly. The `grant` plan's commercial terms are unverified, so monetized delivery is blocked |
 | 7 | Video editing | done: 1080×1920 H.264 MP4 assembled from real EEVEE renders of the demo (24.6 s, −14.0 LUFS, caption overlay + mov_text + SRT) |
 | 8 | Quality control | done: seeded defects caught (tests); a hard-killed final render diagnosed by `resume` and finished; final QC and `deliver` correctly refuse the draft-voice demo |
+| 10 | Improvement loop (Hermes Agent request, 2026-12-12) | experiment registry + `studio.py review` built and tested; Hermes Agent **proposed, not installed** (`docs/decisions/0009-hermes-agent.md`): needs the user's yes to install, a model provider and a Telegram bot. The GitHub repo is public |
 | 9 | First complete video ("What Happens If You Fall Into Jupiter?") | on hold at the user's request (2026-12-12): no new video until they ask. `projects/jupiter-fall` is parked at the topic gate |

@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "schema": "experiment",
+    "version": 1,
+    "created_by": "studio.py experiment new",
+    "created_at": "2026-12-12T19:36:09Z",
+    "updated_at": "2026-12-12T19:40:00Z",
+    "revision": 2,
+    "notes": "Backfilled from the demo remake run on 2026-12-12 at the user's request ('remake the video please let's see how it looks now')."
+  },
+  "id": "EXP-0002",
+  "title": "Demo remake with the MPFB library Theo",
+  "date": "2026-12-12",
+  "area": "visual",
+  "status": "measured",
+  "created_by": "claude_code",
+  "hypothesis": "Swapping the procedural Theo for the MPFB library asset in demo s01-s02 makes Theo read better on screen without raising final render time by more than 25 percent per frame or breaking the scene build.",
+  "variable": "Theo's model and rig in s01-s02; plans, audio, captions and s03-s04 unchanged",
+  "existing_workflow": "Procedural Theo (20-bone rig) built at scene-build time",
+  "proposed_alternative": "MPFB library Theo (theo.blend, Rigify 930 bones) loaded by library_asset.py",
+  "tools": [
+    {"name": "Blender (EEVEE)", "version": "5.2.2 LTS"},
+    {"name": "MPFB", "version": "2.0.18"},
+    {"name": "Rigify", "version": "0.6.10"}
+  ],
+  "test_project": "demo-hammer-feather",
+  "runs": 1,
+  "production_time": {
+    "unit": "min",
+    "baseline": null,
+    "candidate": null,
+    "basis": "not_measured",
+    "note": "The session also built the loader itself, so its wall time is not a fair production time. Measure on the next video that uses Theo."
+  },
+  "render_time": {
+    "unit": "s/frame (final EEVEE 1080x1920, s01+s02 frame-weighted)",
+    "baseline": 2.856,
+    "candidate": 3.027,
+    "basis": "measured",
+    "note": "+6.0 %. From projects/demo-hammer-feather/logs/production.log: procedural runs 13:10 and 13:18 (2.63 and 3.09 s/frame), library runs 17:49 and 17:58 (2.83 and 3.23 s/frame), same preset eevee_final, 166 + 161 frames."
+  },
+  "costs": {
+    "unit": "ElevenLabs credits",
+    "baseline": 0,
+    "candidate": 0,
+    "basis": "measured",
+    "note": "Existing narration, sound effects and music reused; no billed calls."
+  },
+  "metrics": [
+    {"name": "s01 final render", "unit": "s/frame", "baseline": 2.63, "candidate": 2.83, "basis": "measured", "how": "render_scene.py log lines in projects/demo-hammer-feather/logs/production.log"},
+    {"name": "s02 final render", "unit": "s/frame", "baseline": 3.09, "candidate": 3.23, "basis": "measured", "how": "render_scene.py log lines in projects/demo-hammer-feather/logs/production.log"},
+    {"name": "Characters pass of the s01 scene build", "unit": "s", "baseline": null, "candidate": 0.271, "basis": "measured", "how": "projects/demo-hammer-feather/scenes/build_report.json"},
+    {"name": "Video length", "unit": "s", "baseline": 26.833, "candidate": 26.833, "basis": "measured", "how": "ffprobe on both MP4s"},
+    {"name": "Integrated loudness", "unit": "LUFS", "baseline": -14.0, "candidate": -13.9, "basis": "measured", "how": "assemble.py report"}
+  ],
+  "quality": [
+    {"aspect": "Scene build", "observation": "s01-s02 build with status ok and no warnings; tests/test_blender_build.py checks that both load the library asset (7 tests pass).", "kind": "measured", "by": "claude_code"},
+    {"aspect": "Automated QC", "observation": "Verdict fail on one blocker only, approvals_valid (the demo never went through the gates); other checks pass or warn as before.", "kind": "measured", "by": "studio.py qc"},
+    {"aspect": "Hands and props", "observation": "Fists close around the hammer handle, the feather sits between the fingers, both hands open on release.", "kind": "subjective", "by": "claude_code"},
+    {"aspect": "Weak spots", "observation": "Hair reads as a smooth dark cap; eyes read pale grey-blue in daylight though the studio close-up showed brown (cause not checked); jacket sleeves show faceted shading.", "kind": "subjective", "by": "claude_code"}
+  ],
+  "results": "The remake works end to end with the same audio and timing: s01-s02 rebuilt and re-rendered, s03-s04 untouched, 805 frames, 26.8 s. Final render time rose 6.0 % per frame, well inside the 25 % limit. Whether Theo reads better is waiting for the user's review.",
+  "limitations": [
+    "One run on one project.",
+    "Only Claude Code has judged the look; the user's review is pending.",
+    "Pose recipes are not mapped to the Rigify rig, so the demo only exercises IK hands, fingers, breathing, head aim and shape keys."
+  ],
+  "recommendation": {
+    "decision": "none_yet",
+    "rationale": "Waiting for the user's review of the remade video before recommending anything."
+  },
+  "approval": {
+    "required": true,
+    "status": "pending"
+  },
+  "evidence": [
+    "experiments/EXP-0002-demo-remake-with-the-mpfb-library-theo/old_vs_new_theo.jpg",
+    "experiments/EXP-0002-demo-remake-with-the-mpfb-library-theo/new_video_contact_sheet.jpg",
+    "projects/demo-hammer-feather/logs/production.log",
+    "projects/demo-hammer-feather/edit/demo-hammer-feather_vertical_1080.mp4",
+    "projects/demo-hammer-feather/edit/previous/demo-hammer-feather_vertical_1080__procedural_theo.mp4"
+  ],
+  "related": [
+    "scripts/blender/characters/library_asset.py",
+    "tests/test_blender_build.py",
+    "experiments/EXP-0001-character-generator-mpfb-2-vs-charmorph/experiment.json"
+  ]
+}

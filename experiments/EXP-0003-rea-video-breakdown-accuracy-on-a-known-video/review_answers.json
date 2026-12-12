@@ -1,0 +1,272 @@
+{
+ "by": "claude_code",
+ "shots": [
+  {
+   "id": "shot_001",
+   "time": "0.00-5.53",
+   "label_probs": {
+    "cg_3d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Same character model, cloth folds and grass as shots 2-3, stable geometry, no texture boiling",
+    "Character pose changes (arms lower, then raise) while the camera pushes in, so it is not a still image with a pan/zoom; the background fence and lawn dominate the tracked features"
+   ],
+   "description": "Medium shot, eye level: a young man in an orange jacket stands on a backyard lawn holding a hammer and a feather; slow push-in.",
+   "narrative": {
+    "role": "hook",
+    "point": "Opens on a simple question the viewer can answer in their head"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "C1",
+    "emotion": "curious",
+    "intensity": "low",
+    "face": "neutral, eyes forward",
+    "body": "arms lower then raise holding the objects",
+    "arc": [],
+    "voice": "",
+    "key": false,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "arms lower then raise both objects to head height"
+   }
+  },
+  {
+   "id": "shot_002",
+   "time": "5.53-7.40",
+   "label_probs": {
+    "cg_3d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Ray-traced-looking soft shadows, consistent PBR materials on jacket, hammer and grass; low camera with a tilt",
+    "No flat gradients, UI or vector shapes, so not a code/template render"
+   ],
+   "description": "Low full shot: the man raises both hands and lets go; the hammer starts to fall.",
+   "narrative": {
+    "role": "proof",
+    "point": "Shows the experiment happening instead of describing it"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_003",
+   "time": "7.40-10.90",
+   "label_probs": {
+    "cg_3d": 0.85,
+    "ai_video": 0.15
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Same rig and face as shots 1-2 with a shape-key expression (surprise); feather and streaks move precisely without deformation"
+   ],
+   "description": "Close-up tracking down with the falling feather past the man's surprised face, air streaks around the feather.",
+   "narrative": {
+    "role": "info",
+    "point": "Explains the cause with a visible force cue"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": {
+    "who": "C1",
+    "emotion": "surprised",
+    "intensity": "mid",
+    "face": "eyebrows up, mouth open",
+    "body": "hand near the face",
+    "arc": [],
+    "voice": "",
+    "key": true,
+    "move": "",
+    "movers": 0,
+    "full_body": null,
+    "backdrop": "",
+    "en": "eyebrows raised, mouth open, hand near the face"
+   }
+  },
+  {
+   "id": "shot_004",
+   "time": "10.90-16.03",
+   "label_probs": {
+    "cg_3d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Procedural lunar regolith and craters, hard sun shadows, black sky; tiny suited figure; crane move with parallax"
+   ],
+   "description": "Extreme wide crane shot over a grey lunar plain down toward a small astronaut.",
+   "narrative": {
+    "role": "turn",
+    "point": "Moves the same test to a place with no air"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_005",
+   "time": "16.03-20.57",
+   "label_probs": {
+    "cg_3d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Simple primitive-built suit with clean hard surfaces, no deformation, consistent lighting"
+   ],
+   "description": "Medium close push-in on the astronaut holding a hammer and a feather side by side.",
+   "narrative": {
+    "role": "info",
+    "point": "States the one difference that matters"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  },
+  {
+   "id": "shot_006",
+   "time": "20.57-26.83",
+   "label_probs": {
+    "cg_3d": 0.9,
+    "ai_video": 0.1
+   },
+   "image_source": "unknown",
+   "evidence": [
+    "Earth in a black sky, measure line overlay, hammer and feather landing together; pull-out"
+   ],
+   "description": "Wide pull-out from the astronaut as both objects land together; Earth in the sky.",
+   "narrative": {
+    "role": "payoff",
+    "point": "Answers the opening question with a clean visual result"
+   },
+   "embedded_assets": [],
+   "ai_edits": [],
+   "same_clip_as": null,
+   "replication": {
+    "image_prompt": "",
+    "video_prompt": "",
+    "video_prompt_en": "",
+    "motion_prompt": "",
+    "motion_prompt_en": ""
+   },
+   "performance": null
+  }
+ ],
+ "aspects": {
+  "camera": {
+   "setups": "",
+   "gear_guess": ""
+  },
+  "lighting": {
+   "lighting_overall": ""
+  },
+  "grade": {
+   "grade_overall": ""
+  },
+  "editing": {
+   "editing": ""
+  },
+  "format": {
+   "format": ""
+  }
+ },
+ "story": {
+  "summary": "",
+  "hook": "",
+  "highlights": [
+   ""
+  ]
+ },
+ "cast": {
+  "style": "",
+  "characters": [
+   {
+    "id": "A",
+    "name": "",
+    "kind": "",
+    "look": "",
+    "role": "",
+    "voice": "",
+    "shots": []
+   }
+  ],
+  "scenes": [
+   {
+    "id": "S1",
+    "where": "",
+    "when": "",
+    "look": "",
+    "shots": []
+   }
+  ],
+  "props": [
+   {
+    "name": "",
+    "note": "",
+    "shots": []
+   }
+  ]
+ },
+ "packaging": {
+  "stickers": [],
+  "text": [
+   {
+    "id": "text_021",
+    "kind": ""
+   },
+   {
+    "id": "text_026",
+    "kind": ""
+   }
+  ],
+  "missed": []
+ }
+}

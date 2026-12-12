@@ -28,6 +28,7 @@ STATIC_MAP = [
     ("research/topic-backlog/backlog.json", "topic_backlog"),
     ("research/analyses/*.json", "reference_analysis"),
     ("analytics/videos/*.json", "analytics"),
+    ("experiments/*/experiment.json", "experiment"),
     ("templates/stages/*.json", "<stem>"),
     ("templates/library/*.json", "<stem>"),
 ]

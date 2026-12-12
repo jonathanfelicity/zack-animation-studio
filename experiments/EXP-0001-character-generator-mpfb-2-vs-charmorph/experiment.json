@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "schema": "experiment",
+    "version": 1,
+    "created_by": "studio.py experiment new",
+    "created_at": "2026-12-12T19:36:08Z",
+    "updated_at": "2026-12-12T19:40:00Z",
+    "revision": 2,
+    "notes": "Backfilled from the character tool evaluation run earlier on 2026-12-12 (docs/decisions/0008)."
+  },
+  "id": "EXP-0001",
+  "title": "Character generator: MPFB 2 vs CharMorph",
+  "date": "2026-12-12",
+  "area": "animation_tools",
+  "status": "concluded",
+  "created_by": "claude_code",
+  "hypothesis": "A generator-built, Rigify-rigged human can replace the procedural Theo as a reusable library asset that builds headless in under a minute and renders at EEVEE speeds usable for Shorts.",
+  "variable": "Character generator (MPFB 2.0.18 vs CharMorph 0.4.0), same sample spec",
+  "existing_workflow": "Procedural Theo built from bpy primitives at scene-build time (20-bone rig)",
+  "proposed_alternative": "Generator human + CC0 parts + Rigify, built once into assets/characters/theo/theo.blend",
+  "tools": [
+    {"name": "Blender", "version": "5.2.2 LTS", "license": "GPL-2.0-or-later"},
+    {"name": "MPFB", "version": "2.0.18", "license": "code GPL-3.0-or-later, MakeHuman assets CC0"},
+    {"name": "CharMorph", "version": "0.4.0 (downloader 1df2cc5)", "license": "GPL-3.0"},
+    {"name": "CharMorph Vitruvian base", "version": "1.6.1", "license": "CC0"},
+    {"name": "Rigify", "version": "0.6.10", "license": "GPL-2.0-or-later (bundled with Blender)"}
+  ],
+  "test_project": "sample spec: assets/characters/theo/character.json",
+  "runs": 1,
+  "production_time": {
+    "unit": "s per full character build",
+    "baseline": null,
+    "candidate": 49.4,
+    "basis": "measured",
+    "note": "Candidate = MPFB build_character.py, final Theo build including contact-sheet renders. The procedural Theo has no separate build step (it is rebuilt inside every scene build)."
+  },
+  "render_time": {
+    "unit": "s/frame (EEVEE 720x1280 sample still)",
+    "baseline": null,
+    "candidate": 0.7,
+    "basis": "measured",
+    "note": "MPFB sample. CharMorph as built: 22-65 s/frame (15.2 s without particle hair, 1.9 s without hair and subdivision). See metrics."
+  },
+  "costs": {
+    "unit": "USD",
+    "baseline": 0,
+    "candidate": 0,
+    "basis": "measured",
+    "note": "No billed services. Both generators and their assets are free downloads."
+  },
+  "metrics": [
+    {"name": "Base + parts + face + rig build time (baseline = CharMorph, candidate = MPFB)", "unit": "s", "baseline": 13.2, "candidate": 8.85, "basis": "measured", "how": "docs/decisions/0008-evidence/mpfb_sample.py and charmorph_sample.py, headless, Apple M5"},
+    {"name": "Peak RSS during build (baseline = CharMorph, candidate = MPFB)", "unit": "MB", "baseline": 3076, "candidate": 360, "basis": "measured", "how": "docs/decisions/0008-evidence/cm_perf.py and the MPFB sample run"},
+    {"name": "Scene vertices (baseline = CharMorph, candidate = MPFB)", "unit": "vertices", "baseline": 79338, "candidate": 33991, "basis": "measured", "how": "docs/decisions/0008-evidence/measurements.md"},
+    {"name": "Decision score, 11 weighted criteria (baseline = CharMorph, candidate = MPFB)", "unit": "points", "baseline": 33, "candidate": 48, "basis": "estimated", "how": "Scoring table in docs/decisions/0008-character-generator.md; weights and scores chosen by Claude Code from the measurements"}
+  ],
+  "quality": [
+    {"aspect": "Rig", "observation": "MPFB: Rigify 930 bones, FK/IK switch works (FK mode ignores the IK hand: 0 vertices move). CharMorph: 1,075 bones, switch works, 199 driver import errors on Blender 5.2.", "kind": "measured", "by": "claude_code"},
+    {"aspect": "Face", "observation": "MPFB: 52 ARKit face units (CC0) baked into the studio's 32 keys; smile moves the face more than 2 mm (test). CharMorph: Exp_Happy at 1.0 barely visible.", "kind": "measured", "by": "claude_code"},
+    {"aspect": "Proportions", "observation": "Final MPFB Theo: head 0.274 m (6.49 heads), hand and eye checks pass; shoulder width 0.471 m warns against the 0.47 m limit.", "kind": "measured", "by": "build_character.py report"},
+    {"aspect": "Look", "observation": "MPFB Theo reads as a realistic young man; the hair crop reads as a glossy cap. CharMorph particle hair hangs strands across the face on this morph.", "kind": "subjective", "by": "claude_code"}
+  ],
+  "results": "MPFB 2 was faster (8.85 s vs 13.2 s build), lighter (360 MB vs 3,076 MB peak) and far quicker to render (0.7 s vs 22-65 s per sample frame), with standard face-unit names and an active release. It became the primary generator; CharMorph is kept as the documented alternative with no adapter. build_character.py produced a reusable Theo asset (theo.blend) and passes its tests.",
+  "limitations": [
+    "One build per generator for the comparison; Theo was then rebuilt five times with MPFB only.",
+    "CharMorph was not tuned (4K UDIM textures, particle hair) beyond turning features off to time them.",
+    "Scores and weights were set by Claude Code; the look was judged by Claude Code only.",
+    "The user has not formally approved MPFB as the standard; they chose 'MPFB 2 + assets' at the install question and asked to remake the demo with the new Theo."
+  ],
+  "recommendation": {
+    "decision": "adopt",
+    "rationale": "Measured build, memory and render advantages plus licence and maintenance. Already used for Theo; repeat on a second character before calling it settled."
+  },
+  "approval": {
+    "required": true,
+    "status": "pending"
+  },
+  "evidence": [
+    "docs/decisions/0008-evidence/measurements.md",
+    "docs/decisions/0008-evidence/charmorph_metrics.json",
+    "docs/decisions/0008-evidence/generator_comparison.jpg"
+  ],
+  "related": [
+    "docs/decisions/0008-character-generator.md",
+    "scripts/blender/build_character.py",
+    "assets/characters/theo/character.json",
+    "tests/test_character_pipeline.py"
+  ]
+}

@@ -18,7 +18,7 @@ def load(path):
 class SchemaTests(unittest.TestCase):
     def test_all_schemas_compile_and_resolve(self):
         names = schemas.schema_names()
-        self.assertEqual(len(names), 33, names)
+        self.assertEqual(len(names), 34, names)
         for name in names:
             with self.subTest(schema=name):
                 schemas.validator(name).check_schema(schemas.validator(name).schema)
@@ -63,7 +63,7 @@ class SchemaTests(unittest.TestCase):
 
     def test_library_templates_validate(self):
         files = sorted((ROOT / "templates" / "library").glob("*.json"))
-        self.assertEqual({f.stem for f in files}, {"topic_backlog", "reference_analysis", "analytics"})
+        self.assertEqual({f.stem for f in files}, {"topic_backlog", "reference_analysis", "analytics", "experiment"})
         for path in files:
             with self.subTest(template=path.name):
                 self.assertEqual(schemas.validate_file(path, path.stem), [])

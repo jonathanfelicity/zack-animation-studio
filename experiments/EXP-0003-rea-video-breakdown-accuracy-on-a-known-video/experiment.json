@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "schema": "experiment",
+    "version": 1,
+    "created_by": "studio.py experiment new",
+    "created_at": "2026-12-12T19:46:59Z",
+    "updated_at": "2026-12-12T19:55:00Z",
+    "revision": 2,
+    "notes": "Run at the user's request to integrate rea-video (2026-12-12)."
+  },
+  "id": "EXP-0003",
+  "title": "rea-video breakdown accuracy on a known video",
+  "date": "2026-12-12",
+  "area": "tooling",
+  "status": "concluded",
+  "created_by": "claude_code",
+  "hypothesis": "rea-video's offline mode finds every cut within one frame and the caption timeline of a video whose making is known, and labels the production method well enough that a visual review only needs to fix a minority of shots.",
+  "variable": "Shot breakdown tool: rea-video 0.1.0 offline vs the studio's manual frame-grab method",
+  "existing_workflow": "Manual frame grabs and viewing (reference-video-analyst breakdown-method.md)",
+  "proposed_alternative": "rea-video decompose offline + agent visual review (rea_breakdown.py)",
+  "tools": [
+    {
+      "name": "rea-video",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "FFmpeg / ffprobe",
+      "version": "9.1"
+    }
+  ],
+  "test_project": "demo-hammer-feather",
+  "runs": 2,
+  "production_time": {
+    "unit": "s per 26.8 s video (automated part)",
+    "baseline": null,
+    "candidate": 17.05,
+    "basis": "measured",
+    "note": "Wrapper run; first manual run 21.9 s. The agent review took a few minutes of reading frames (not timed). The manual method was not timed on this video."
+  },
+  "render_time": {
+    "unit": "s/frame",
+    "baseline": null,
+    "candidate": null,
+    "basis": "not_measured",
+    "note": "Not a rendering experiment."
+  },
+  "costs": {
+    "unit": "USD",
+    "baseline": 0,
+    "candidate": 0,
+    "basis": "measured",
+    "note": "Offline mode: no vision model, no downloads (network blocked; models folder stayed empty)."
+  },
+  "metrics": [
+    {
+      "name": "Cuts found (true cuts from plans/shots.json)",
+      "unit": "shots",
+      "baseline": 6,
+      "candidate": 6,
+      "basis": "measured",
+      "how": "breakdown.json vs projects/demo-hammer-feather/plans/shots.json"
+    },
+    {
+      "name": "Worst cut-time error",
+      "unit": "frames",
+      "baseline": 0,
+      "candidate": 0,
+      "basis": "measured",
+      "how": "7.386 s and 16.026 s planned, reported 7.400 s and 16.033 s = the same frames at 30 fps"
+    },
+    {
+      "name": "Caption lines found (true: edit/captions.json chunks)",
+      "unit": "lines",
+      "baseline": 24,
+      "candidate": 24,
+      "basis": "measured",
+      "how": "rea-video packaging layer"
+    },
+    {
+      "name": "Shots with the right production method, before review",
+      "unit": "shots of 6",
+      "baseline": 6,
+      "candidate": 4,
+      "basis": "measured",
+      "how": "all shots are Blender EEVEE renders; rea-video said still_motion (shot 1) and code_render (shot 2)"
+    },
+    {
+      "name": "Shots with the right production method, after agent review",
+      "unit": "shots of 6",
+      "baseline": 6,
+      "candidate": 6,
+      "basis": "measured",
+      "how": "rea-video apply-review --by claude_code"
+    },
+    {
+      "name": "Sound-effect candidates (true: 9 effect cues + 2 ambience)",
+      "unit": "events",
+      "baseline": 9,
+      "candidate": 8,
+      "basis": "measured",
+      "how": "offline, without stems; reported as unconfirmed"
+    }
+  ],
+  "quality": [
+    {
+      "aspect": "Music source",
+      "observation": "Guessed 'leaning stock library music'; it is ElevenLabs-generated. Wrong even after review (the review covers pictures only).",
+      "kind": "measured",
+      "by": "claude_code"
+    },
+    {
+      "aspect": "Overall label",
+      "observation": "Says 'Mixed production' because of the caption overlay, although every shot is 3D.",
+      "kind": "measured",
+      "by": "claude_code"
+    },
+    {
+      "aspect": "Usefulness",
+      "observation": "Shot list, timing, narrative roles and the VIDEO.md card are a fast, structured start; method labels need checking by eye every time.",
+      "kind": "subjective",
+      "by": "claude_code"
+    }
+  ],
+  "results": "On a video whose making is known, offline rea-video found all 6 cuts on the right frame and all 24 caption lines in 17-22 s at no cost and with nothing downloaded. It labelled 4 of 6 shots correctly as 3D; the agent review fixed the other 2. Audio-source guesses were wrong. Adopted for the reference-analysis stage as the shot-list and timing tool, with a mandatory visual review and its remake features unused.",
+  "limitations": [
+    "One known video, which is an original render file, not a platform-recompressed download (the README reports lower offline accuracy on those).",
+    "The reviewer (Claude Code) knew the true answer for this video.",
+    "VLM, stems, speech and speakers were not tested."
+  ],
+  "recommendation": {
+    "decision": "adopt_with_changes",
+    "rationale": "Use offline through rea_breakdown.py with a visual review every time; never use its remake or paid routes. Re-check on the first real third-party reference."
+  },
+  "approval": {
+    "required": false,
+    "status": "not_required"
+  },
+  "evidence": [
+    "experiments/EXP-0003-rea-video-breakdown-accuracy-on-a-known-video/demo_VIDEO.md",
+    "experiments/EXP-0003-rea-video-breakdown-accuracy-on-a-known-video/demo_report_after_review.md",
+    "experiments/EXP-0003-rea-video-breakdown-accuracy-on-a-known-video/demo_storyboard.jpg",
+    "experiments/EXP-0003-rea-video-breakdown-accuracy-on-a-known-video/studio_run.json",
+    "experiments/EXP-0003-rea-video-breakdown-accuracy-on-a-known-video/review_answers.json"
+  ],
+  "related": [
+    "docs/decisions/0010-rea-video.md",
+    "scripts/research/rea_breakdown.py",
+    "tests/test_rea_breakdown.py",
+    ".claude/skills/reference-video-analyst/SKILL.md"
+  ]
+}

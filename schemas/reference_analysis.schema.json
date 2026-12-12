@@ -4,119 +4,489 @@
   "title": "Reference video analysis",
   "description": "research/analyses/<id>.json (studio level), written by reference-video-analyst. Every section states its basis: measured (from transcript timing, frame grabs or metadata), estimated (approximate from viewing) or assumed. Public view counts are not retention data.",
   "type": "object",
-  "required": ["meta", "id", "url", "title", "channel", "captured_at", "hook", "script", "shots", "editing", "sound", "lessons", "confidence"],
+  "required": [
+    "meta",
+    "id",
+    "url",
+    "title",
+    "channel",
+    "captured_at",
+    "hook",
+    "script",
+    "shots",
+    "editing",
+    "sound",
+    "lessons",
+    "confidence"
+  ],
   "additionalProperties": false,
   "properties": {
-    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
-    "id": { "type": "string", "pattern": "^ref[0-9]{3,4}$" },
-    "url": { "type": "string", "minLength": 8 },
-    "title": { "type": "string" },
-    "channel": { "type": "string" },
-    "published_at": { "type": "string", "format": "date" },
-    "captured_at": { "type": "string", "format": "date" },
-    "public_views": { "type": "integer", "minimum": 0 },
-    "duration_s": { "type": "number", "exclusiveMinimum": 0 },
-    "transcript_file": { "$ref": "common.schema.json#/$defs/rel_path", "description": "research/transcripts/<id>.txt (with timing when available)." },
-    "transcript_source": { "type": "string", "enum": ["platform_captions", "auto_captions", "manual", "none"] },
+    "meta": {
+      "$ref": "common.schema.json#/$defs/library_meta"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ref[0-9]{3,4}$"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 8
+    },
+    "title": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "public_views": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "transcript_file": {
+      "$ref": "common.schema.json#/$defs/rel_path",
+      "description": "research/transcripts/<id>.txt (with timing when available)."
+    },
+    "transcript_source": {
+      "type": "string",
+      "enum": [
+        "platform_captions",
+        "auto_captions",
+        "manual",
+        "none"
+      ]
+    },
     "hook": {
       "type": "object",
-      "required": ["basis", "first_sentence", "first_frame", "first_second", "categories", "curiosity_gap", "why_it_works"],
+      "required": [
+        "basis",
+        "first_sentence",
+        "first_frame",
+        "first_second",
+        "categories",
+        "curiosity_gap",
+        "why_it_works"
+      ],
       "additionalProperties": false,
       "properties": {
-        "basis": { "$ref": "#/$defs/basis" },
-        "first_sentence": { "type": "string" },
-        "first_sentence_duration_s": { "type": "number", "minimum": 0 },
-        "first_frame": { "type": "string" },
-        "first_second": { "type": "string" },
-        "places_viewer_in_situation": { "type": "boolean" },
-        "subject_named_immediately": { "type": "boolean" },
-        "surprising_scenario": { "type": "boolean" },
-        "unresolved_problem": { "type": "boolean" },
-        "categories": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/hook_category" } },
-        "curiosity_gap": { "type": "string" },
-        "why_it_works": { "type": "string" }
+        "basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "first_sentence": {
+          "type": "string"
+        },
+        "first_sentence_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "first_frame": {
+          "type": "string"
+        },
+        "first_second": {
+          "type": "string"
+        },
+        "places_viewer_in_situation": {
+          "type": "boolean"
+        },
+        "subject_named_immediately": {
+          "type": "boolean"
+        },
+        "surprising_scenario": {
+          "type": "boolean"
+        },
+        "unresolved_problem": {
+          "type": "boolean"
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/hook_category"
+          }
+        },
+        "curiosity_gap": {
+          "type": "string"
+        },
+        "why_it_works": {
+          "type": "string"
+        }
       }
     },
     "script": {
       "type": "object",
-      "required": ["basis", "words", "sentences", "spoken_duration_s", "words_per_second", "central_ideas", "progression", "payoff", "ending"],
+      "required": [
+        "basis",
+        "words",
+        "sentences",
+        "spoken_duration_s",
+        "words_per_second",
+        "central_ideas",
+        "progression",
+        "payoff",
+        "ending"
+      ],
       "additionalProperties": false,
       "properties": {
-        "basis": { "$ref": "#/$defs/basis" },
-        "words": { "type": "integer", "minimum": 0 },
-        "sentences": { "type": "integer", "minimum": 0 },
-        "spoken_duration_s": { "type": "number", "minimum": 0 },
-        "words_per_second": { "type": "number", "minimum": 0 },
-        "central_ideas": { "type": "integer", "minimum": 1, "description": "1 = one central idea; more = competing ideas." },
-        "progression": { "type": "array", "items": { "type": "string" }, "description": "Beat-by-beat story steps." },
-        "transitions": { "type": "array", "items": { "type": "string" } },
-        "curiosity_gaps": { "type": "array", "items": { "type": "string" } },
-        "reversals": { "type": "array", "items": { "type": "string" } },
-        "payoff": { "type": "string" },
-        "payoff_at_s": { "type": "number", "minimum": 0 },
-        "ending": { "type": "string" }
+        "basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sentences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spoken_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "words_per_second": {
+          "type": "number",
+          "minimum": 0
+        },
+        "central_ideas": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1 = one central idea; more = competing ideas."
+        },
+        "progression": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Beat-by-beat story steps."
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "curiosity_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reversals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "payoff": {
+          "type": "string"
+        },
+        "payoff_at_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ending": {
+          "type": "string"
+        }
       }
     },
     "shots": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["n", "start_s", "end_s", "basis"],
+        "required": [
+          "n",
+          "start_s",
+          "end_s",
+          "basis"
+        ],
         "additionalProperties": false,
         "properties": {
-          "n": { "type": "integer", "minimum": 1 },
-          "start_s": { "type": "number", "minimum": 0 },
-          "end_s": { "type": "number", "minimum": 0 },
-          "basis": { "$ref": "#/$defs/basis" },
-          "narration": { "type": "string" },
-          "camera_position": { "type": "string" },
-          "camera_movement": { "type": "string" },
-          "objects": { "type": "array", "items": { "type": "string" } },
-          "character_actions": { "type": "string" },
-          "animation": { "type": "string" },
-          "lighting": { "type": "string" },
-          "sfx": { "type": "string" },
-          "visual_technique": { "type": "string", "description": "cross-section, exploded view, scale transition, simulation, metaphor..." },
-          "transition": { "type": "string" }
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "basis": {
+            "$ref": "#/$defs/basis"
+          },
+          "narration": {
+            "type": "string"
+          },
+          "camera_position": {
+            "type": "string"
+          },
+          "camera_movement": {
+            "type": "string"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "character_actions": {
+            "type": "string"
+          },
+          "animation": {
+            "type": "string"
+          },
+          "lighting": {
+            "type": "string"
+          },
+          "sfx": {
+            "type": "string"
+          },
+          "visual_technique": {
+            "type": "string",
+            "description": "cross-section, exploded view, scale transition, simulation, metaphor..."
+          },
+          "transition": {
+            "type": "string"
+          },
+          "production_method": {
+            "type": "object",
+            "required": [
+              "label",
+              "source"
+            ],
+            "additionalProperties": false,
+            "description": "How this shot was most likely made. Always an evidence-based estimate, never proof.",
+            "properties": {
+              "label": {
+                "enum": [
+                  "live_action",
+                  "ai_video",
+                  "avatar",
+                  "cg_3d",
+                  "code_render",
+                  "screen_capture",
+                  "still_motion",
+                  "static_hold",
+                  "anim_2d",
+                  "stop_motion",
+                  "film_footage",
+                  "mixed",
+                  "unknown"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "source": {
+                "enum": [
+                  "rea-video tools",
+                  "rea-video + agent review",
+                  "rea-video + vlm",
+                  "viewing"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          },
+          "our_method": {
+            "type": "object",
+            "required": [
+              "route"
+            ],
+            "additionalProperties": false,
+            "description": "How the studio would build this kind of shot for its own, original video (a technique, not a copy of the shot).",
+            "properties": {
+              "route": {
+                "enum": [
+                  "blender",
+                  "ffmpeg",
+                  "blender+ffmpeg",
+                  "caption_overlay",
+                  "stock_licensed",
+                  "ai_video_needs_approval",
+                  "not_applicable"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
     "editing": {
       "type": "object",
-      "required": ["basis"],
+      "required": [
+        "basis"
+      ],
       "additionalProperties": false,
       "properties": {
-        "basis": { "$ref": "#/$defs/basis" },
-        "shot_count": { "type": "integer", "minimum": 0 },
-        "avg_shot_s": { "type": "number", "minimum": 0 },
-        "visual_change_interval_s": { "type": "number", "minimum": 0 },
-        "camera_moves_per_10s": { "type": "number", "minimum": 0 },
-        "transitions": { "type": "array", "items": { "type": "string" } },
-        "captions": { "type": "string" },
-        "music": { "type": "string" },
-        "notes": { "type": "string" }
+        "basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "shot_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avg_shot_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "visual_change_interval_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "camera_moves_per_10s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "captions": {
+          "type": "string"
+        },
+        "music": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "sound": {
       "type": "object",
-      "required": ["basis"],
+      "required": [
+        "basis"
+      ],
       "additionalProperties": false,
       "properties": {
-        "basis": { "$ref": "#/$defs/basis" },
-        "delivery": { "type": "string" },
-        "pauses": { "type": "string" },
-        "emphasis": { "type": "string" },
-        "sfx": { "type": "array", "items": { "type": "string" } },
-        "music": { "type": "string" },
-        "action_sound_relationship": { "type": "string" }
+        "basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "delivery": {
+          "type": "string"
+        },
+        "pauses": {
+          "type": "string"
+        },
+        "emphasis": {
+          "type": "string"
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "music": {
+          "type": "string"
+        },
+        "action_sound_relationship": {
+          "type": "string"
+        }
       }
     },
-    "visual_style_notes": { "type": "string", "description": "Observed style, recorded to AVOID copying it; never a target to imitate." },
-    "lessons": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Repeatable principles, phrased generically." },
-    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
-    "tags": { "type": "array", "items": { "type": "string" } }
+    "visual_style_notes": {
+      "type": "string",
+      "description": "Observed style, recorded to AVOID copying it; never a target to imitate."
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Repeatable principles, phrased generically."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "breakdown_tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "mode",
+        "reviewed"
+      ],
+      "additionalProperties": false,
+      "description": "Automated breakdown used for the shot list (e.g. rea-video). Its outputs stay in research/references/<id>/ (git-ignored).",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "offline",
+            "vlm"
+          ]
+        },
+        "reviewed": {
+          "type": "boolean",
+          "description": "An agent or person compared the report with the video and corrected it (rea-video review / apply-review)."
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "report": {
+          "$ref": "common.schema.json#/$defs/rel_path"
+        },
+        "videomd": {
+          "$ref": "common.schema.json#/$defs/rel_path"
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What the review changed or what stayed wrong."
+        }
+      }
+    }
   },
   "$defs": {
-    "basis": { "type": "string", "enum": ["measured", "estimated", "assumed"] }
+    "basis": {
+      "type": "string",
+      "enum": [
+        "measured",
+        "estimated",
+        "assumed"
+      ]
+    }
   }
 }

@@ -1,0 +1,40 @@
+{
+  "tool": "rea-video",
+  "version": "0.1.0",
+  "video": "projects/demo-hammer-feather/edit/demo-hammer-feather_vertical_1080.mp4",
+  "out": "<scratch>/demo_wrapper",
+  "at": "2026-12-12T19:45:03Z",
+  "command": [
+    "~/.local/bin/rea-video",
+    "--lang",
+    "en",
+    "decompose",
+    "projects/demo-hammer-feather/edit/demo-hammer-feather_vertical_1080.mp4",
+    "-o",
+    "<scratch>/demo_wrapper",
+    "--no-asr",
+    "--no-speakers",
+    "--no-vlm",
+    "--no-stems"
+  ],
+  "network": "blocked (sandbox-exec)",
+  "exit_code": 0,
+  "wall_s": 17.05,
+  "summary": {
+    "out": "<scratch>/demo_wrapper",
+    "verdict": "Mixed production: 3D render 72% + still image + pan/zoom 21% + code / template render 7%; overlays: subtitles (composited in code / an editor); audio: voice + music 139.7BPM (to confirm, leaning stock library music) + 8 possible sound effects (unconfirmed signal candidates); packaging: 24 subtitle lines, text labels ×2, 7 possible sound effects at text / sticker pops (unconfirmed)",
+    "shots": 6,
+    "confidence": 0.69,
+    "vlm": "No VLM; live action / AI / 3D are told apart from pixel statistics only, so confidence is limited. An agent that can see images: run rea-video review, look at each shot and merge with apply-review; otherwise configure a VLM: set GEMINI_API_KEY to use Gemini directly; for another multimodal model (GPT-4o, Doubao, Qwen-VL...), set REA_VLM_BASE_URL, REA_VLM_API_KEY and REA_VLM_MODEL. Then rerun with --vlm",
+    "report": "<scratch>/demo_wrapper/report.html"
+  },
+  "download_attempts_blocked": [
+    "20:44:56 WARNING face model download failed (<urlopen error [Errno 8] nodename nor servname provided, or not known>); face detection falls back to Haar or is skipped"
+  ],
+  "review": {
+    "exit_code": 0,
+    "tasks": "review_tasks.json",
+    "answers": "review_answers.json",
+    "message": "6 shots to review by eye, 2 first: shot_002(low confidence (62%)), shot_003(low confidence (41%); runner-up AI-generated video is close (29%); long shot with big motion, music and few lines: if large full-body movement is the point (dance, fight, fitness), fill in performance.move / movers / full_body / backdrop)"
+  }
+}

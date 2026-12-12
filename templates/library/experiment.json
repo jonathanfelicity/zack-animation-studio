@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "schema": "experiment",
+    "version": 1,
+    "created_by": "studio.py experiment new",
+    "created_at": "2026-12-12T00:00:00Z",
+    "updated_at": "2026-12-12T00:00:00Z",
+    "revision": 1
+  },
+  "id": "EXP-0000",
+  "title": "Template experiment",
+  "date": "2026-12-12",
+  "area": "other",
+  "status": "proposed",
+  "created_by": "claude_code",
+  "hypothesis": "Changing X will improve Y by at least Z, measured by M.",
+  "variable": "The one thing that differs between the two runs.",
+  "existing_workflow": "What the studio does today.",
+  "proposed_alternative": "What we try instead.",
+  "tools": [],
+  "test_project": "none",
+  "runs": 0,
+  "production_time": {
+    "unit": "min",
+    "baseline": null,
+    "candidate": null,
+    "basis": "not_measured"
+  },
+  "render_time": {
+    "unit": "s/frame",
+    "baseline": null,
+    "candidate": null,
+    "basis": "not_measured"
+  },
+  "costs": {
+    "unit": "USD",
+    "baseline": null,
+    "candidate": null,
+    "basis": "not_measured"
+  },
+  "metrics": [],
+  "quality": [],
+  "results": "",
+  "limitations": [],
+  "recommendation": {
+    "decision": "none_yet",
+    "rationale": ""
+  },
+  "approval": {
+    "required": true,
+    "status": "pending"
+  },
+  "evidence": [],
+  "related": []
+}

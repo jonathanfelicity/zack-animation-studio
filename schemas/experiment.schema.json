@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/experiment.schema.json",
+  "title": "Experiment record",
+  "description": "experiments/<id>-<slug>/experiment.json. One controlled test of a change (story, visuals, tools, audio, efficiency, channel) against the current method. Written by whoever runs it (Claude Code, Hermes Agent or the user). Approval is always the user's. Managed with `studio.py experiment`.",
+  "type": "object",
+  "required": [
+    "meta",
+    "id",
+    "title",
+    "date",
+    "area",
+    "status",
+    "created_by",
+    "hypothesis",
+    "variable",
+    "existing_workflow",
+    "proposed_alternative",
+    "tools",
+    "test_project",
+    "runs",
+    "production_time",
+    "render_time",
+    "costs",
+    "metrics",
+    "quality",
+    "results",
+    "limitations",
+    "recommendation",
+    "approval",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/library_meta"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^EXP-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Day the experiment was opened."
+    },
+    "area": {
+      "enum": [
+        "storytelling",
+        "visual",
+        "animation_tools",
+        "audio",
+        "efficiency",
+        "youtube_performance",
+        "tooling",
+        "other"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "running",
+        "measured",
+        "concluded",
+        "abandoned"
+      ],
+      "description": "proposed = written, not run. running = being tested. measured = numbers recorded, not yet judged. concluded = recommendation made. abandoned = stopped (say why in results)."
+    },
+    "created_by": {
+      "enum": [
+        "claude_code",
+        "hermes",
+        "user"
+      ]
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 10,
+      "description": "A measurable expectation: what should change, by how much, and how we will know."
+    },
+    "variable": {
+      "type": "string",
+      "minLength": 3,
+      "description": "The one major variable changed. If more than one changed, say which, and list it under limitations."
+    },
+    "existing_workflow": {
+      "type": "string",
+      "minLength": 3
+    },
+    "proposed_alternative": {
+      "type": "string",
+      "minLength": 3
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test_project": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project slug, sample spec, or 'none'."
+    },
+    "runs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Comparable runs done so far. One run is never enough to replace a working workflow."
+    },
+    "production_time": {
+      "$ref": "#/$defs/comparison"
+    },
+    "render_time": {
+      "$ref": "#/$defs/comparison"
+    },
+    "costs": {
+      "$ref": "#/$defs/comparison"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "quality": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/quality"
+      }
+    },
+    "results": {
+      "type": "string",
+      "description": "What happened, measured facts first. Empty until there is something to say."
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "decision",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "none_yet",
+            "adopt",
+            "adopt_with_changes",
+            "keep_current",
+            "needs_more_data"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "required",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "Significant production changes (toolchain, working skills, installs, spending) need the user's explicit yes, recorded with `studio.py experiment approve|reject <id> --note \"<their words>\"`.",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "not_required",
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "note": {
+          "type": "string",
+          "description": "The user's own words."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved",
+                  "rejected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "at",
+              "note"
+            ],
+            "properties": {
+              "note": {
+                "minLength": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "required": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "not_required"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending",
+                  "approved",
+                  "rejected"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/rel_path"
+      },
+      "description": "Studio-root-relative files backing the results (measurements, renders, logs)."
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/rel_path"
+      },
+      "description": "Decision records, skills or scripts this experiment informs or changed."
+    }
+  },
+  "$defs": {
+    "comparison": {
+      "type": "object",
+      "required": [
+        "unit",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "candidate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "measured",
+            "estimated",
+            "assumed",
+            "not_measured"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "not_measured"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "baseline": {
+            "type": "null"
+          },
+          "candidate": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "name",
+        "unit",
+        "basis",
+        "how"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "candidate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "measured",
+            "estimated",
+            "assumed"
+          ]
+        },
+        "how": {
+          "type": "string",
+          "description": "Command, tool or source the number came from."
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "aspect",
+        "observation",
+        "kind",
+        "by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "aspect": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "measured",
+            "subjective"
+          ],
+          "description": "measured = a check with a number or pass/fail; subjective = someone's judgement of how it looks or sounds."
+        },
+        "by": {
+          "type": "string",
+          "description": "claude_code, hermes, user, or a reviewer agent name."
+        }
+      }
+    }
+  }
+}

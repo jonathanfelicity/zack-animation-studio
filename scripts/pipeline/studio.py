@@ -321,6 +321,51 @@ def cmd_log(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_experiment(args: argparse.Namespace) -> int:
+    from studio_core import experiments
+
+    if args.action == "new":
+        path = experiments.create(title=args.title, area=args.area, hypothesis=args.hypothesis, variable=args.variable,
+                                  existing=args.existing, alternative=args.alternative, test_project=args.project or "none",
+                                  created_by=args.by)
+        print(f"Created {path.relative_to(experiments.ROOT)}: fill tools, measurements, results and evidence as the test runs")
+        return 0
+    if args.action in ("approve", "reject"):
+        path = experiments.decide(args.id, "approved" if args.action == "approve" else "rejected", args.note)
+        print(f"{args.id}: {args.action}d ({path.relative_to(experiments.ROOT)})")
+        return 0
+    problems = experiments.check()
+    if args.action == "check":
+        for level, rel, msg in problems:
+            print(f"{level.upper():7} {rel}: {msg}")
+        errors = sum(1 for p in problems if p[0] == experiments.ERROR)
+        print(f"{len(experiments.records())} experiment(s), {errors} error(s), {len(problems) - errors} warning(s)")
+        return 1 if errors else 0
+    rows = [r for r in experiments.summary() if r.get("open") or not args.open]
+    if args.json:
+        print(json.dumps({"experiments": rows, "problems": [{"level": lv, "file": f, "message": m} for lv, f, m in problems]}, indent=2))
+        return 0
+    if not rows:
+        print("No experiments" + (" open." if args.open else " registered (experiments/)."))
+    for r in rows:
+        print(f"  {r['id']}  {r['status']:<10} runs {r.get('runs', '–')!s:<3} {str(r.get('recommendation') or '–'):<18} "
+              f"approval {str(r.get('approval') or '–'):<12} {r['title']}")
+    for level, rel, msg in problems:
+        print(f"  {level}: {rel}: {msg}")
+    return 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    from studio_core import review
+
+    data = review.build(args.period, args.since)
+    if args.write:
+        paths = review.write(data, Path(args.output_root) if args.output_root else None)
+        print(f"Review written: {', '.join(str(p) for p in paths)}", file=sys.stderr)
+    print(json.dumps(data, indent=2) if args.json else review.render_markdown(data))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="studio.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-v", "--verbose", action="store_true")
@@ -418,6 +463,36 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("project")
     p.add_argument("message")
     p.set_defaults(func=cmd_log)
+
+    p = sub.add_parser("experiment", help="experiment registry: experiments/<EXP-NNNN>-<slug>/experiment.json")
+    esub = p.add_subparsers(dest="action", required=True)
+    e = esub.add_parser("new", help="open a new experiment record (status proposed)")
+    e.add_argument("--title", required=True)
+    e.add_argument("--area", required=True, choices=["storytelling", "visual", "animation_tools", "audio", "efficiency",
+                                                     "youtube_performance", "tooling", "other"])
+    e.add_argument("--hypothesis", required=True, help="measurable expectation")
+    e.add_argument("--variable", required=True, help="the one major variable changed")
+    e.add_argument("--existing", required=True, help="the current workflow")
+    e.add_argument("--alternative", required=True, help="what is tried instead")
+    e.add_argument("--project", help="test project slug or sample")
+    e.add_argument("--by", choices=["claude_code", "hermes", "user"], default="claude_code")
+    e = esub.add_parser("list", help="registry table (add --open for unfinished ones)")
+    e.add_argument("--open", action="store_true")
+    e.add_argument("--json", action="store_true")
+    esub.add_parser("check", help="schema + cross-record checks; exit 1 on errors")
+    for verb in ("approve", "reject"):
+        e = esub.add_parser(verb, help=f"record the user's explicit {verb} (only after their answer in chat)")
+        e.add_argument("id")
+        e.add_argument("--note", required=True, help="the user's words")
+    p.set_defaults(func=cmd_experiment)
+
+    p = sub.add_parser("review", help="studio-wide activity, failures, bottlenecks, costs and open experiments (read-only)")
+    p.add_argument("--period", choices=["day", "week", "month", "all"], default="day")
+    p.add_argument("--since", help="ISO date or date-time (overrides --period)")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--write", action="store_true", help="also save output/reports/reviews/<date>_<period>.json + .md")
+    p.add_argument("--output-root", help="output folder (default: output/)")
+    p.set_defaults(func=cmd_review)
     return parser
 
 
