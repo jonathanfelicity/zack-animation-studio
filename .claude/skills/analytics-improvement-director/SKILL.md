@@ -88,7 +88,7 @@ Do not use for:
 | Third-party analytics MCP tools (paid credits) | not used | Only with the user's explicit approval, and their numbers keep their source label |
 | Experiment registry: `schemas/experiment.schema.json`, `studio.py experiment new / list / check / approve / reject` | exists, tested (`tests/test_experiments_review.py`, 2026-12-12) | `experiments/<EXP-NNNN>-<slug>/experiment.json`. Holds production, tooling and story experiments, not only YouTube ones. EXP-0001 and EXP-0002 were backfilled from real runs |
 | Studio review: `studio.py review --period day/week/month [--json] [--write]` | exists, tested (same file; run on the real studio 2026-12-12) | Read-only feed for the scheduled reviews in `references/improvement-loop.md` |
-| Hermes Agent (scheduled reviews, Telegram reports) | not installed; proposed in `docs/decisions/0009-hermes-agent.md` | Needs the user's approval to install, a model provider and a Telegram bot |
+| Hermes Agent | left out at the user's request (2026-12-12) | Evaluation kept in `docs/decisions/0009-hermes-agent.md`. The reviews in `references/improvement-loop.md` run through Claude Code when the user asks |
 
 ## References
 

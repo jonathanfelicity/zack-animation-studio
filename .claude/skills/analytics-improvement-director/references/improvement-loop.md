@@ -1,6 +1,6 @@
 # Improvement loop and scheduled reviews
 
-How the studio gets better from one production to the next. The same procedure is followed by Claude Code (on request) and by Hermes Agent (on a schedule, once it is installed; see `docs/decisions/0009-hermes-agent.md`). YouTube-only experiments follow `experiment-design.md` as well.
+How the studio gets better from one production to the next. Claude Code follows this procedure when the user asks for an experiment or a review. YouTube-only experiments follow `experiment-design.md` as well.
 
 ## 1. The loop
 

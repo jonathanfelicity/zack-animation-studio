@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.studio.local/experiment.schema.json",
   "title": "Experiment record",
-  "description": "experiments/<id>-<slug>/experiment.json. One controlled test of a change (story, visuals, tools, audio, efficiency, channel) against the current method. Written by whoever runs it (Claude Code, Hermes Agent or the user). Approval is always the user's. Managed with `studio.py experiment`.",
+  "description": "experiments/<id>-<slug>/experiment.json. One controlled test of a change (story, visuals, tools, audio, efficiency, channel) against the current method. Written by whoever runs it (Claude Code or the user). Approval is always the user's. Managed with `studio.py experiment`.",
   "type": "object",
   "required": [
     "meta",
@@ -73,7 +73,6 @@
     "created_by": {
       "enum": [
         "claude_code",
-        "hermes",
         "user"
       ]
     },
@@ -396,7 +395,7 @@
         },
         "by": {
           "type": "string",
-          "description": "claude_code, hermes, user, or a reviewer agent name."
+          "description": "claude_code, user, or a reviewer agent name."
         }
       }
     }

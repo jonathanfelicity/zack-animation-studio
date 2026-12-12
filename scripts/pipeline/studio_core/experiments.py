@@ -1,7 +1,7 @@
 """Experiment registry: experiments/<EXP-NNNN>-<slug>/experiment.json (schema `experiment`).
 
 One record per controlled test of a change against the current method. Records are written by
-Claude Code, Hermes Agent or the user; approvals are recorded only from the user's words in chat.
+Claude Code or the user; approvals are recorded only from the user's words in chat.
 """
 from __future__ import annotations
 

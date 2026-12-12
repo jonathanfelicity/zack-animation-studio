@@ -475,7 +475,7 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--existing", required=True, help="the current workflow")
     e.add_argument("--alternative", required=True, help="what is tried instead")
     e.add_argument("--project", help="test project slug or sample")
-    e.add_argument("--by", choices=["claude_code", "hermes", "user"], default="claude_code")
+    e.add_argument("--by", choices=["claude_code", "user"], default="claude_code")
     e = esub.add_parser("list", help="registry table (add --open for unfinished ones)")
     e.add_argument("--open", action="store_true")
     e.add_argument("--json", action="store_true")

@@ -1,6 +1,6 @@
 # 0009: Hermes Agent as the studio's learning and research agent
 
-**Status:** proposed (2026-12-12). Nothing is installed. The studio-side interfaces Hermes would use are built and tested: the experiment registry (`studio.py experiment`) and the studio review (`studio.py review`). Installing Hermes, choosing its model provider, creating the Telegram bot and renting a VPS each need the user's yes. Those yeses are listed at the end.
+**Status:** declined (2026-12-12). The user decided to leave Hermes Agent out ("let's leave it out please"). Nothing was installed, and no account, bot or VPS was created. The research below is kept for reference. The studio-side pieces it would have used stay, because they work without it: the experiment registry (`studio.py experiment`) and the studio review (`studio.py review`).
 
 ## Context
 
