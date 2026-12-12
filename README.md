@@ -22,7 +22,7 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 > **Proven end to end** on a 4-scene demo (with the earlier draft voice and procedural sound, both now switched off): draft narration → measured timeline → headless Blender build from JSON → preview and final EEVEE renders (resumable, recovered from a hard kill) → procedural SFX/music and mix (−14 LUFS) → caption overlay + SRT → 1080×1920 H.264 MP4 → automated QC. 257 unit tests pass.
 >
 > **Not done yet:**
-> - Real ElevenLabs audio. All audio is ElevenLabs by your instruction, and the narration, sound-effect and music tools are built and tested offline. The key is set but cannot read the subscription, voices or models (401), so no voice is chosen and no credits have been spent.
+> - Real ElevenLabs audio. All audio is ElevenLabs by your instruction, and the narration, sound-effect and music tools are built and tested offline. The key now reads the plan (`grant`), models and voices, but no voice is chosen, the grant plan's commercial terms are unverified, and no credits have been spent.
 > - MPFB/Mixamo character import. Characters are procedural for now.
 > - The Jupiter production itself.
 >
@@ -39,7 +39,7 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 | Blender MCP extension (Blender Lab) | live inspection by Claude | ✓ |
 | FFmpeg + ffprobe | assembly, QC | 9.1 ✓ (no libass/libfreetype, see [Captions](#captions)) |
 | yt-dlp | reference metadata and captions | ✓ |
-| ElevenLabs account + API key | all audio: narration, sound effects, music (paid plan needed for music and commercial use) | key set; lacks read scopes (401 on subscription/voices/models, 2026-12-12) |
+| ElevenLabs account + API key | all audio: narration, sound effects, music (paid plan needed for music and commercial use) | key set; reads work since 2026-12-12 (plan `grant`, 33.01M credits/period); commercial use of the grant plan unverified |
 | macOS `say` | not used: narration is always ElevenLabs (the draft tool is disabled) | — |
 | MPFB (MakeHuman for Blender) | optional human characters | not installed, ask first |
 | Mixamo (free Adobe account, web) | optional rigs and motion clips | manual download |
@@ -195,4 +195,4 @@ See [decisions/0007](docs/decisions/0007-captions-without-libass.md).
 | 6 | ElevenLabs & sound: TTS with timestamps, ElevenLabs SFX and music, timeline lock, cost tracking, mixing | ◐ tooling tested offline; live ElevenLabs runs wait for key scopes, a voice and cost approval |
 | 7 | Video editing: FFmpeg assembly, transitions, caption overlay, exports | ✅ done |
 | 8 | Quality control: automated checks, preview review, resume, delivery, time/cost report | ✅ done |
-| 9 | First complete video: "What Happens If You Fall Into Jupiter?" (30–45 s) | ⏸ topic gate |
+| 9 | First complete video: "What Happens If You Fall Into Jupiter?" (30–45 s) | ⏸ on hold at your request; parked at the topic gate |

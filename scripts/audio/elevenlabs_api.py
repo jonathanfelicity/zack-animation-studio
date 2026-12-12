@@ -79,6 +79,10 @@ TERMS_NOTE = ("ElevenLabs Terms of Service (Non-EEA, last updated 09 Oct 2026) Â
               "Checked 2026-12-12. EEA accounts are under the EEA terms: re-check if the account is in the EEA.")
 
 
+# Paid plans on the public pricing page (checked 2026-12-12). Any other tier (a grant, a custom contract) has its own
+# terms, so its commercial use stays "unknown" until someone reads them.
+PUBLISHED_PAID_TIERS = frozenset({"starter", "creator", "pro", "scale", "business", "enterprise"})
+
 class ElevenLabsError(Exception):
     def __init__(self, message: str, status: int | None = None, fatal: bool = False, attempts: int = 1):
         super().__init__(redact(message))
@@ -135,6 +139,11 @@ def commercial_terms(subscription: dict[str, Any] | None, today: str, product: s
         use, attribution = "not_allowed", True
         note = (f"Plan '{tier}' (status {status}) is a free plan: non-commercial use only. No attribution rule was found in "
                 "the terms or pricing (2026-12-12); credit ElevenLabs anyway as a conservative default. ")
+    elif status in ("active", "trialing") and tier.lower() not in PUBLISHED_PAID_TIERS:
+        use, attribution = "unknown", True
+        note = (f"Plan '{tier}' (status {status}) is not one of the published plans ({', '.join(sorted(PUBLISHED_PAID_TIERS))}), "
+                "so the commercial terms above may not apply. Read this plan's own terms (grant or custom agreement), then "
+                "record what they allow. ")
     elif status in ("active", "trialing"):
         use, attribution = "allowed", False
         note = f"Plan '{tier}' (status {status}) is a paid plan: commercial use permitted; no attribution requirement found. "

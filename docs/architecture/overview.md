@@ -155,7 +155,7 @@ Every phase ends with tests run on this machine, documented limitations and a re
 | 3 | Tooling ✅. Three real Shorts analysed (captions only) and the Jupiter shortlist made; the claim ledger and script wait for the topic gate. |
 | 4 | ✅ Blocking contact sheet rendered from the demo plan. |
 | 5 | ✅ All 4 demo scenes built and previewed headless from JSON. Characters are procedural (Theo, the astronaut); MPFB/Mixamo import is not built. |
-| 6 | Tooling ✅ (tested offline with a scripted HTTP client). All audio is ElevenLabs: narration, sound effects and music; the macOS `say` voice and procedural synth are disabled by config. The timeline was locked to measured draft audio and the mix hit −14.04 LUFS / −1.79 dBTP before that switch. No live ElevenLabs call has run yet: the key gets a 401 on its read scopes, no voice is chosen and no cost is approved. |
+| 6 | Tooling ✅ (tested offline with a scripted HTTP client). All audio is ElevenLabs: narration, sound effects and music; the macOS `say` voice and procedural synth are disabled by config. The timeline was locked to measured draft audio and the mix hit −14.04 LUFS / −1.79 dBTP before that switch. No billed ElevenLabs call has run yet. Free reads work since 2026-12-12 (plan `grant`, 12 models, 23 voices); no voice is chosen, the grant plan's commercial terms are unverified, and no cost is approved. |
 | 7 | ✅ 1080×1920 H.264 MP4 from real EEVEE renders. |
 | 8 | ✅ Seeded defects caught; a hard-killed final render was diagnosed and recovered. Final QC and `deliver` block the draft-voice demo. |
-| 9 | ⏸ Waiting at the topic gate. |
+| 9 | ⏸ On hold at the user's request (2026-12-12). `projects/jupiter-fall` is parked at the topic gate. |

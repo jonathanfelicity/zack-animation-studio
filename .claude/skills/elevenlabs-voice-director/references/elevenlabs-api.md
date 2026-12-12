@@ -14,7 +14,7 @@ The client uses Python's standard library (`urllib.request`, `json`, `base64`), 
 | Timeout | `config/voices.json → api.timeout_s` (120 s) |
 | Retries | `api.max_retries` (4) with `api.retry_backoff_s` `[2, 5, 15, 40]`. `Retry-After` raises the next wait (capped at 120 s) |
 
-**This studio's key (checked 2026-12-12 with free reads):** a key is configured and accepted, but it is scoped. `GET /v1/user/subscription`, `GET /v1/models` and `GET /v2/voices` return `401 missing_permissions` (the key lacks `user_read`, `models_read` and `voices_read`). The scripts carry on without these reads. The plan and commercial use are then recorded as `unknown` and remaining credits are not checked, which blocks monetized projects. To enable the checks, the user can widen the key's scope in the ElevenLabs dashboard. Text-to-speech permission itself has not been exercised, because no billed call was made.
+**This studio's key (checked 2026-12-12 with free reads):** a restricted key. At first `GET /v1/user/subscription`, `GET /v1/models` and `GET /v2/voices` returned `401 missing_permissions`. The same day the user set Voices: Read, Models: Access and User: Access in the dashboard; Text to Speech, Sound Effects and Music Generation were already allowed. All three reads now succeed: tier `grant`, status `active`, annual billing, `character_limit` 33,010,000; 12 models; 23 voices. If a permission is removed again, the scripts carry on without the read and record the plan and commercial use as `unknown`. The generation permissions have not been exercised, because no billed call was made.
 
 ## Text to speech with timestamps (the only billed call)
 

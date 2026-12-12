@@ -278,6 +278,9 @@ class ElevenLabsClientTests(unittest.TestCase):
         paid = api.commercial_terms({"tier": "creator", "status": "active"}, "2026-12-12")
         self.assertEqual((paid["commercial_use"], paid["attribution_required"]), ("allowed", False))
         self.assertEqual(api.commercial_terms({"tier": "creator", "status": "past_due"}, "2026-12-12")["commercial_use"], "unknown")
+        grant = api.commercial_terms({"tier": "grant", "status": "active"}, "2026-12-12")
+        self.assertEqual((grant["commercial_use"], grant["plan"]), ("unknown", "grant"))
+        self.assertIn("not one of the published plans", grant["notes"])
 
     def test_credits_per_char(self):
         self.assertEqual(api.credits_per_char("eleven_multilingual_v2"), 1.0)

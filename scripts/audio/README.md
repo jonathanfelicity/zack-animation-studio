@@ -38,7 +38,7 @@ Narration is always ElevenLabs (the user's standing instruction, 2026-12-12), so
 ## Known limits
 
 - The ElevenLabs path has run only against mocked HTTP. The first billed run needs a chosen voice and the user's yes to the estimate.
-- The current API key is scoped: free reads of `/v1/user/subscription`, `/v1/models` and `/v2/voices` return 401 `missing_permissions`. The plan and commercial-use status therefore read `unknown`, and monetized projects are blocked until the plan is known.
+- The API key's free reads work since 2026-12-12: plan `grant` (33.01M credits/period), 12 models, 23 voices. `grant` is not a published plan, so commercial use reads `unknown` and monetized projects are blocked until its terms are checked.
 - `say` rates are quantised: 120, 130 and 140 wpm give the same length. Draft timing will differ from the real narration.
 - The procedural music is deliberately simple (chord pads and plucked arpeggios). It is a placeholder-quality bed, not a score.
 

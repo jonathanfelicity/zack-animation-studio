@@ -114,7 +114,7 @@ Without a project: give a script (plain text or a `script.json`), pick a profile
 | Local draft narration (macOS `say`) | exists, tested; **disabled by the user's preference** (ElevenLabs only) | `scripts/audio/local_tts.py` |
 | Timeline builder | exists, tested | `scripts/audio/timeline.py` |
 | Duration and loudness measurement | exists, tested (ffmpeg 9.1) | `scripts/audio/audio_common.py` |
-| API key | set and accepted, but **scoped**: free reads of subscription, models and voices return `401 missing_permissions` (checked 2026-12-12) | `ELEVENLABS_API_KEY` (environment or the git-ignored env file) |
+| API key | set and accepted. Restricted key; since 2026-12-12 it allows Text to Speech, Sound Effects, Music Generation, Voices (read), Models and User, so the free reads work. Plan `grant`: commercial use `unknown` until its terms are read | `ELEVENLABS_API_KEY` (environment or the git-ignored env file) |
 
 Endpoints, limits, prices and terms were verified on 2026-12-12 (sources in `references/elevenlabs-api.md`). Live calls made so far: five free GETs (subscription ×2, models ×2, voices ×1), all refused by the key's scope, and **no billed call**. The voice for `narrator_default` is not chosen yet.
 

@@ -11,7 +11,7 @@
 | Other status (incomplete, past_due) or plan unreadable | Unclear | Assume required | `commercial_use: "unknown"`, which blocks monetized generation and delivery |
 | Enterprise / custom | Per contract | Per contract | Ask the user for the contract terms |
 
-`elevenlabs_tts.py --check-account` derives this block automatically from `GET /v1/user/subscription` (`api.commercial_terms`). With this studio's current key that read is refused (`401 missing_permissions`, no `user_read`), so the block says `unknown` until the user states the plan or widens the key's scope.
+`elevenlabs_tts.py --check-account` derives this block automatically from `GET /v1/user/subscription` (`api.commercial_terms`). With this studio's key that read works (since 2026-12-12) and returns tier `grant`. Only the published paid plans (Starter, Creator, Pro, Scale, Business, Enterprise) are recorded as commercial; any other tier, such as a grant or a custom contract, is recorded as `unknown` until its own terms are read, which blocks monetized delivery.
 
 Further points to check each time:
 
