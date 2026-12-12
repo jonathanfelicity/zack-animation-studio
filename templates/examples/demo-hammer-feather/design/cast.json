@@ -39,7 +39,7 @@
           ]
         }
       ],
-      "notes": "Library status is 'rigged': Theo is built procedurally by scripts/blender/characters/theo.py (utility_jacket wardrobe, IK hands, face shape keys). Face only matters in s01 (push-in to medium close)."
+      "notes": "Library status is 'rigged': Theo is the library asset assets/characters/theo/theo.blend (MPFB 2 + Rigify, utility_jacket wardrobe), loaded by scripts/blender/characters/library_asset.py with IK hands and face shape keys. Face only matters in s01 (push-in to medium close)."
     }
   ],
   "requests": [

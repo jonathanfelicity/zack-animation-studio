@@ -100,6 +100,39 @@ class CharacterRig:
         if frame is not None:
             pb.keyframe_insert("rotation_euler", index=axis, frame=frame)
 
+    # ---- rig-specific hooks used by animation/character.py (a library asset rig overrides them)
+    supports_poses = True
+
+    def ik_chain_bone(self, side: str) -> str:
+        """The bone carrying the 2-bone arm IK constraint (its tail is the wrist)."""
+        return f"forearm.{side}"
+
+    def ik_constraint(self, side: str):
+        return self.armature.pose.bones[self.ik_chain_bone(side)].constraints["IK"]
+
+    def curl_channels(self, side: str) -> list[tuple[str, str]]:
+        """(bone, property) pairs that set_curl keys, for easing."""
+        return [(f"fingers.{side}", "rotation_euler")]
+
+    def curl_animated(self, side: str) -> bool:
+        from ..lib.common import find_fcurve
+        bone, prop = self.curl_channels(side)[0]
+        idx = self.curl_axis[side][0] if side in self.curl_axis else 0
+        return find_fcurve(self.armature, f'pose.bones["{bone}"].{prop}', idx) is not None
+
+    def breathe(self, frame: int, w: float, amount: float) -> None:
+        """One breathing key: w in -1..1 (phase), amount = chest scale amplitude."""
+        chest = self.armature.pose.bones["chest"]
+        spine = self.armature.pose.bones["spine"]
+        chest.scale = (1 + 0.8 * amount * w, 1 + amount * w, 1 + 1.2 * amount * w)
+        chest.keyframe_insert("scale", frame=frame)
+        spine.rotation_euler.x = math.radians(0.6) * w
+        spine.keyframe_insert("rotation_euler", index=0, frame=frame)
+
+    def eye_point(self) -> Vector:
+        """Look-from point in armature space (between the eyes)."""
+        return Vector((0.0, -0.08, 1.645)) * self.scale
+
 
 def build_armature(ctx, ref: str, height: float) -> CharacterRig:
     s = height / BASE_HEIGHT
@@ -161,7 +194,7 @@ def add_ik(ctx, rig: CharacterRig) -> None:
     coll = ctx.colls["CHAR"]
     s = rig.scale
     for side, sx in (("L", 1.0), ("R", -1.0)):
-        fore = arm.pose.bones[f"forearm.{side}"]
+        fore = arm.pose.bones[rig.ik_chain_bone(side)]
         wrist_rest = fore.bone.tail_local.copy()
         elbow_rest = fore.bone.head_local.copy()
         ctrl = new_empty(f"{arm.name}_ik_hand_{side.lower()}_ctrl", coll, size=0.05 * s, display="SPHERE")
@@ -190,10 +223,10 @@ def add_ik(ctx, rig: CharacterRig) -> None:
     bpy.context.view_layer.update()
 
 
-def add_aim(ctx, rig: CharacterRig, frac: float = 0.88) -> None:
+def add_aim(ctx, rig: CharacterRig, frac: float = 0.88, bone: str = "head") -> None:
     aim = new_empty(f"{rig.armature.name}_aim", ctx.colls["CHAR"], size=0.06, display="SINGLE_ARROW")
     aim.location = (0.0, -0.02 * rig.scale, rig.height * frac)
-    parent_to_bone(aim, rig.armature, "head")
+    parent_to_bone(aim, rig.armature, bone)
     aim.hide_render = True
     rig.aim = aim
 

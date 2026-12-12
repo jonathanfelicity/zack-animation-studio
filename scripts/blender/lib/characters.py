@@ -1,12 +1,13 @@
 """characters pass: build every character the storyboard scene lists, then place it.
 
-A storyboard character ref must resolve to a cast character (library_id -> builder) or a cast
+A storyboard character ref must resolve to a cast character (library_id -> the library's built .blend
+asset when its entry names one, see characters/library_asset.py, else a procedural builder) or a cast
 request whose plan is procedural_bpy (ref -> builder). Placement comes from the optional
 plans/animation.json scene `placements` entry for the ref (default: origin, facing -Y).
 """
 from __future__ import annotations
 
-from ..characters import REGISTRY
+from ..characters import REGISTRY, library_asset
 from ..characters.rig import place
 from .common import BuildError
 from .context import BuildContext, PassResult
@@ -36,7 +37,9 @@ def run(ctx: BuildContext, res: PassResult) -> None:
     for ref in refs:
         if ref in chars:
             entry = chars[ref]
-            builder = REGISTRY.get(entry["library_id"]) or REGISTRY.get(ref)
+            spec = library_asset.asset_spec(entry["library_id"])
+            builder = ((lambda c, r, e, rs, sp=spec: library_asset.build(c, r, e, rs, sp)) if spec else
+                       REGISTRY.get(entry["library_id"]) or REGISTRY.get(ref))
             if builder is None:
                 raise BuildError(f"character '{ref}' (library {entry['library_id']}) has no procedural builder "
                                  f"(available: {', '.join(sorted(REGISTRY))})")

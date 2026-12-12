@@ -24,7 +24,7 @@ Exit codes: 0 ok or warnings, 1 the scene failed (report written, `scenes/<sNN>.
 | `inspect_scene.py` | Read-only JSON dump of a .blend (used by the tests and for review) |
 | `lib/` | Passes, one `run()` each: `render_settings`, `environment`, `characters`, `props`, `animation`, `vfx`, `camera`, `lighting`, `validate` (V01–V24 checks + Workbench preview still); `common.py` helpers, `context.py` BuildContext |
 | `environments/` | Recipes: `backyard_lawn`, `lunar_surface`, `studio_void`, `gas_giant_bands`, `cloud_deck`; shared elements (sky world without NISHITA, starfield, planet sphere incl. Earth and banded gas giant, atmosphere rim shell, mist pass, cloud volume / fog cards, scatter) |
-| `characters/` | Procedural Theo (`theo.py`, `face.py` shape keys, `rig.py` 20-bone armature with IK hands and aim) and a generic astronaut |
+| `characters/` | `library_asset.py`: loads a library character's built `.blend` (Theo since 2026-12-12) and adapts its Rigify rig to the animation pass (hand IK empties, finger curl, look-at, breathing, grip point). Procedural rig code (`rig.py`, `theo.py`, `face.py`), still used for the generic astronaut and as Theo's fallback if his entry is switched back to `procedural_bpy` |
 | `props/library.py` | hammer, feather, rock, meter_post, scale_figure (origin at the grip, long axis +X) |
 | `animation/` | Object recipes (ballistic_fall with constant g, flutter_fall with linear drag, spin, shake, float_bob, squash_bounce, path_follow_ease, breathing_object) and character recipes (IK keys, holds, breathing idle, poses, tumble, look_at_switch). Channelbag API, scene-local seconds |
 | `cameras/rigs.py` | static, dolly, push-in/pull-out, orbit, crane, track/follow, handheld noise; lens and DOF from shots.json; markers bind shots |
@@ -60,4 +60,4 @@ Requires the MPFB extension and its asset packs (installed 2026-12-12). Exit cod
 
 ## Not built / limits
 
-Scene builds use the procedural Theo; nothing loads a library `<id>.blend` asset into a scene yet. `mixamo_clip` tracks are refused (no retargeting onto the procedural rig); physics kinds other than `particles` fail the build with a clear error; Theo's `spacesuit_white` wardrobe is not built. See `.claude/rules/blender-python.md`.
+`mixamo_clip` tracks are refused (clips are retargeted inside the character build, not per scene); pose recipes have no mapping on library asset rigs; physics kinds other than `particles` fail the build with a clear error; Theo's `spacesuit_white` wardrobe is not built. See `.claude/rules/blender-python.md`.

@@ -1,5 +1,6 @@
-"""Character animation on the procedural rig: IK hands, fingers, head looks, breathing, poses,
-look-at switches and holds (props carried by a hand).
+"""Character animation: IK hands, fingers, head looks, breathing, poses, look-at switches and holds
+(props carried by a hand). Works on the procedural rig and on library asset rigs
+(characters/library_asset.py) through the rig's hooks (ik_chain_bone, set_curl, breathe, eye_point, ...).
 
 Target forms (plans/animation.json `target`):
   <ref>                 armature object (location / rotation_deg keys, procedural recipes)
@@ -18,11 +19,10 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 
 from ..characters.rig import FK_ARM_POSES, POSES, CharacterRig
-from ..lib.common import BuildError, apply_easing, fcurves_of, find_fcurve, set_all_interp
+from ..lib.common import BuildError, apply_easing, fcurves_of, set_all_interp
 from .recipes import frames_between, keyframe_track, params_of
 
 HAND_SPREAD = 0.5
-HEAD_LOCAL = Vector((0.0, -0.08, 1.645))  # eye point of a 1.78 m figure, character space
 
 
 def split_target(ctx, target: str) -> tuple[CharacterRig | None, str | None]:
@@ -79,21 +79,21 @@ def apply_keyframes(ctx, rig: CharacterRig, sub: str | None, track: dict, res) -
     if low.startswith("fingers"):
         sides = ["L", "R"] if low == "fingers" else [_side(sub)]
         for side in sides:
-            axis, sign = rig.curl_axis[side]
-            pb = arm.pose.bones[f"fingers.{side}"]
             frames = []
             for k in track["keyframes"]:
                 if "value" not in k:
                     raise BuildError(f"{track['id']}: fingers keyframe needs 'value'")
                 f = ctx.frame_f(float(k["t"]))
-                pb.rotation_euler[axis] = sign * math.radians(85) * float(k["value"])
-                pb.keyframe_insert("rotation_euler", index=axis, frame=f)
+                rig.set_curl(side, float(k["value"]), frame=f)
                 frames.append((f, k.get("interpolation"), k.get("easing")))
-            _ease_bone(arm, f"fingers.{side}", "rotation_euler", frames)
+            for bone, prop in rig.curl_channels(side):
+                _ease_bone(arm, bone, prop, frames)
         res.info(f"{track['id']}: {rig.ref} finger curl {[k['value'] for k in track['keyframes']]}")
         return
     bone = _bone_name(rig, sub)
     pb = arm.pose.bones[bone]
+    if pb.rotation_mode in ("QUATERNION", "AXIS_ANGLE"):
+        pb.rotation_mode = "XYZ"
     frames = []
     for k in track["keyframes"]:
         if "rotation_deg" not in k:
@@ -145,21 +145,19 @@ def breathing_idle(ctx, rig: CharacterRig, track: dict, res) -> None:
     p = params_of(track)
     amount = float(p.get("amount", 0.01))
     period = float(p.get("period_s", 4.0))
-    chest = rig.armature.pose.bones["chest"]
-    spine = rig.armature.pose.bones["spine"]
     t0, t1 = float(track["start_s"]), float(track["end_s"])
     for f in range(ctx.frame(t0), ctx.frame(t1) + 1):
         w = math.sin(2 * math.pi * ((f - 1) / ctx.fps - t0) / period)
-        chest.scale = (1 + 0.8 * amount * w, 1 + amount * w, 1 + 1.2 * amount * w)
-        chest.keyframe_insert("scale", frame=f)
-        spine.rotation_euler.x = math.radians(0.6) * w
-        spine.keyframe_insert("rotation_euler", index=0, frame=f)
+        rig.breathe(f, w, amount)
     res.info(f"{track['id']}: {rig.ref} breathing_idle {amount} every {period} s")
 
 
 def pose(ctx, rig: CharacterRig, track: dict, res) -> None:
     p = params_of(track)
     name = p.get("pose")
+    if not rig.supports_poses:
+        raise BuildError(f"{track['id']}: pose recipes are defined for the procedural rig; '{rig.ref}' is a library "
+                         f"asset rig with no pose mapping yet (use keyframes on its controls)")
     if name not in POSES:
         raise BuildError(f"{track['id']}: unknown pose '{name}' (poses: {', '.join(sorted(POSES))})")
     blend = float(p.get("blend_s", 0.3))
@@ -176,7 +174,7 @@ def pose(ctx, rig: CharacterRig, track: dict, res) -> None:
             pb.keyframe_insert("rotation_euler", frame=ctx.frame_f(t))
     if name in FK_ARM_POSES:
         for side in ("L", "R"):
-            con = arm.pose.bones[f"forearm.{side}"].constraints["IK"]
+            con = rig.ik_constraint(side)
             for t, w in marks:
                 con.influence = 1.0 - w
                 con.keyframe_insert("influence", frame=ctx.frame_f(t))
@@ -212,7 +210,10 @@ def look_at_switch(ctx, rig: CharacterRig, track: dict, res, point_of) -> None:
     turn = float(p.get("turn_s", 0.3))
     arm = rig.armature
     head, neck = arm.pose.bones["head"], arm.pose.bones["neck"]
-    eye = HEAD_LOCAL * rig.scale
+    for pb in (head, neck):
+        if pb.rotation_mode in ("QUATERNION", "AXIS_ANGLE"):
+            pb.rotation_mode = "XYZ"
+    eye = rig.eye_point()
     t0, t1 = float(track["start_s"]), float(track["end_s"])
 
     def angles(target, t, frame):
@@ -290,8 +291,7 @@ def bake_holds(ctx, holds: list[tuple[dict, bpy.types.Object]], res) -> None:
         offset = Euler([math.radians(float(a)) for a in extra], "XYZ").to_matrix()
         base = Matrix.Rotation(math.pi if side == "R" else 0.0, 3, "Z")
         plans.append((track, obj, rig, side, fa, fb, frames_between(fa, fb), offset @ base))
-        finger_fc = find_fcurve(rig.armature, f'pose.bones["fingers.{side}"].rotation_euler', rig.curl_axis[side][0])
-        if finger_fc is None:
+        if not rig.curl_animated(side):
             rig.set_curl(side, 0.8, frame=1)
     all_frames = sorted({f for p in plans for f in p[6]})
     for f in all_frames:

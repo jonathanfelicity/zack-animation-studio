@@ -1,8 +1,9 @@
 """Phase 5 scene build: headless builds of the demo example, report, inspection and fall physics.
 
 Builds every scene of a temporary copy of templates/examples/demo-hammer-feather once (about
-10 s on the M5), then checks the build report, frame ranges, cameras, objects, inspect_scene.py
-output and that a ballistic fall follows z = z0 - 0.5 g t^2.
+10 s on the M5), then checks the build report, frame ranges, cameras, objects, that Theo is the
+MPFB library asset (theo.blend), inspect_scene.py output and that a ballistic fall follows
+z = z0 - 0.5 g t^2.
 """
 from __future__ import annotations
 
@@ -72,6 +73,14 @@ class BlenderBuildTest(unittest.TestCase):
             self.assertGreaterEqual(s["counts"]["cameras"], 1, s["scene_id"])
             self.assertGreaterEqual(s["counts"]["lights"], 1, s["scene_id"])
             self.assertGreater(s["counts"]["triangles"], 1000, s["scene_id"])
+
+    def test_theo_is_the_library_asset(self):
+        by_id = {s["scene_id"]: s for s in self.report["scenes"]}
+        for sid in ("s01", "s02"):
+            msgs = next(p for p in by_id[sid]["passes"] if p["name"] == "characters")["messages"]
+            text = " ".join(msgs) if isinstance(msgs, list) else str(msgs)
+            self.assertIn("theo: library asset assets/characters/theo/theo.blend", text, sid)
+            self.assertIn("Rigify 930 bones", text, sid)
 
     def test_inspect_scene_output(self):
         self.assertEqual(self.inspect.returncode, 0, self.inspect.stdout[-2000:] + self.inspect.stderr[-2000:])

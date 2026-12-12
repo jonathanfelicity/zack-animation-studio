@@ -138,7 +138,7 @@ Do not use for:
 | Mixamo | web service, manual browser download by the user | mixamo.com |
 | Blender FBX importer | available (verified on 5.2.2) | `bpy.ops.import_scene.fbx` |
 
-Productions still use the procedural Theo, built at scene-build time (utility_jacket wardrobe only; spacesuit_white, the teeth gap and several listed poses are not built). Mixamo clips cannot drive that rig. The MPFB Theo asset (`assets/characters/theo/theo.blend`) exists, but scene builds cannot load library .blend assets yet. Switching is the user's decision.
+Since 2026-12-12 scene builds load the MPFB Theo asset (`assets/characters/theo/theo.blend`) through `scripts/blender/characters/library_asset.py`, tested on the demo (scenes s01, s02). Not built: spacesuit_white, the teeth gap, pose recipes on the Rigify rig (point_forward, fall_flail, …). The procedural Theo remains as code only.
 
 ## References
 

@@ -49,6 +49,6 @@ Only lower a status when something breaks. Record why in `meta.notes`.
 
 | Id | Name | Status | Archetype |
 |---|---|---|---|
-| `theo` | Theo | rigged | House protagonist / audience stand-in. Productions use the procedural build (`scripts/blender/characters/theo.py`). The MPFB asset `theo.blend` (built 2026-12-12, Rigify, 32 face keys, 3 clips) is not yet loaded by scene builds |
+| `theo` | Theo | rigged | House protagonist / audience stand-in. MPFB asset `theo.blend` (built 2026-12-12: Rigify, 32 face keys, 3 clips), loaded by scene builds through `scripts/blender/characters/library_asset.py` |
 
 Generic one-off figures that a production asks for in `cast.json → requests` with `plan: "procedural_bpy"` are not library entries. They are built per scene by a recipe in `scripts/blender/characters/` (currently `astronaut.py`: plain white EVA suit, gold visor always down, no insignia or likeness of a real person). Promote one to the library only when it recurs across productions.

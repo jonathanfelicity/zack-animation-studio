@@ -139,7 +139,7 @@ Keep the same naming and collections so standalone work can later join a product
 | Environment recipes (backyard_lawn, lunar_surface tested; studio_void, gas_giant_bands, cloud_deck exist, untested in a project) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/environments/` |
 | Procedural characters (Theo, astronaut) + prop library | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/characters/`, `scripts/blender/props/` |
 | Character asset builder (MPFB 2 + Rigify → library .blend) | exists, tested headless on Blender 5.2.2 (2026-12-12, Theo, `tests/test_character_pipeline.py`) | `scripts/blender/build_character.py`, `scripts/blender/charbuild/` |
-| Loading a library character .blend into a scene | not built (scene builds use the procedural Theo) | — |
+| Loading a library character .blend into a scene (append, rename, CHAR collection, Rigify adapter for IK hands, fingers, look-at, breathing, holds) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo s01–s02 rebuilt and rendered with the MPFB Theo) | `scripts/blender/characters/library_asset.py` |
 | Procedural animation recipes | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/animation/` |
 | Lighting presets | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lighting/presets.py` |
 | Blender Lab MCP extension 1.0.3 | installed, **untested** (Blender not running in Phase 1) | `~/Library/Application Support/Blender/5.2/extensions/user_default/mcp` |
