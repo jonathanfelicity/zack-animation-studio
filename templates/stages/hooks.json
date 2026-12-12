@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "schema": "hooks",
+    "version": 1,
+    "project": "example",
+    "created_by": "hook-architect",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "candidates": [
+    {
+      "text": "<opening line>",
+      "category": "hypothetical_scenario",
+      "device": "impossible_premise",
+      "first_frame": "<what is on screen at frame 1>",
+      "curiosity_mechanism": "<why the viewer must keep watching>",
+      "visual_possibility": "<the strongest image this hook allows>",
+      "information_revealed": "<what the viewer learns>",
+      "information_withheld": "<what the viewer still wants>",
+      "weakness": "<honest weakness>",
+      "spoken_s_estimate": 2.5,
+      "scores": {
+        "clarity": 3,
+        "curiosity": 3,
+        "visual_strength": 3,
+        "honesty": 3
+      },
+      "id": "h1"
+    },
+    {
+      "text": "<opening line>",
+      "category": "unexpected_consequence",
+      "device": "consequence_first",
+      "first_frame": "<what is on screen at frame 1>",
+      "curiosity_mechanism": "<why the viewer must keep watching>",
+      "visual_possibility": "<the strongest image this hook allows>",
+      "information_revealed": "<what the viewer learns>",
+      "information_withheld": "<what the viewer still wants>",
+      "weakness": "<honest weakness>",
+      "spoken_s_estimate": 2.5,
+      "scores": {
+        "clarity": 3,
+        "curiosity": 3,
+        "visual_strength": 3,
+        "honesty": 3
+      },
+      "id": "h2"
+    },
+    {
+      "text": "<opening line>",
+      "category": "dangerous_situation",
+      "device": "stakes",
+      "first_frame": "<what is on screen at frame 1>",
+      "curiosity_mechanism": "<why the viewer must keep watching>",
+      "visual_possibility": "<the strongest image this hook allows>",
+      "information_revealed": "<what the viewer learns>",
+      "information_withheld": "<what the viewer still wants>",
+      "weakness": "<honest weakness>",
+      "spoken_s_estimate": 2.5,
+      "scores": {
+        "clarity": 3,
+        "curiosity": 3,
+        "visual_strength": 3,
+        "honesty": 3
+      },
+      "id": "h3"
+    }
+  ],
+  "selected_id": "h1",
+  "rationale": "<why this hook>"
+}

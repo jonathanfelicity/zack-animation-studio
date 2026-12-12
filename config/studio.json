@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "WORKING TITLE — replace before publishing",
+    "note": "Public brand must be original. Do not use 'Zack', 'Zack D. Films' or any name, logo or look that could be confused with that channel.",
+    "house_style": "config/house-style.md",
+    "house_style_version": 1
+  },
+  "defaults": {
+    "aspect": "vertical",
+    "resolution": { "vertical": { "width": 1080, "height": 1920 }, "horizontal": { "width": 1920, "height": 1080 } },
+    "fps": 30,
+    "language": "en",
+    "render_preset": "eevee_preview",
+    "voice_profile": "narrator_default",
+    "captions": true,
+    "pre_roll_s": 0.25,
+    "post_roll_s": 0.35,
+    "words_per_minute": 155
+  },
+  "tools": {
+    "blender": "/Applications/Blender.app/Contents/MacOS/Blender",
+    "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+    "ffprobe": "/opt/homebrew/bin/ffprobe"
+  },
+  "environment_facts": {
+    "inspected_at": "2026-12-12",
+    "machine": "Apple M5, 10-core CPU (4P+6E), 10-core GPU, 24 GB unified memory, macOS 27.2.1",
+    "blender": "5.2.2 LTS, bundled Python 3.13; engines BLENDER_EEVEE, CYCLES (Metal GPU detected), BLENDER_WORKBENCH; FBX + glTF importers enabled; Blender Lab MCP extension 1.0.3 installed",
+    "ffmpeg": "9.1 (Homebrew) with libx264, libx265, VideoToolbox, libmp3lame, libopus, libvpx; NO libass, NO libfreetype, so the subtitles and drawtext filters are unavailable",
+    "not_installed": ["MakeHuman / MPFB", "Kdenlive", "Audacity", "Ollama", "whisper"],
+    "also_present": ["DaVinci Resolve (optional manual finishing)", "HandBrake", "uv 0.12.5", "jq", "node"]
+  },
+  "paths": {
+    "projects": "projects",
+    "output": "output",
+    "assets": "assets",
+    "asset_registry": "assets/registry.json",
+    "character_library": "assets/characters",
+    "environment_library": "assets/environments",
+    "animation_library": "assets/animations"
+  }
+}

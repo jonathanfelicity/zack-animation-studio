@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "description": "Rules for scripts/qc/check_script.py (script-quality-checker). Phrase lists come from script-writer/references/voice-and-style.md §3 and story-director rules (no greetings, no filler, no calls to subscribe). Matching is case-insensitive on whole words. Edit here, not in the code.",
+  "sentence_words": {
+    "minor_over": 18,
+    "major_over": 22,
+    "hook_max": 12
+  },
+  "severity": {
+    "greeting_or_cta": "blocker",
+    "banned_phrase": "major",
+    "banned_opener": "major",
+    "filler": "minor",
+    "filler_opener": "minor",
+    "repeated_transition": "minor",
+    "once_per_video_repeat": "major",
+    "too_long_minor": "minor",
+    "too_long_major": "major",
+    "hook_too_long": "major",
+    "unhedged_low_confidence": "blocker",
+    "unhedged_speculation": "blocker",
+    "unhedged_disputed": "major",
+    "hedge_not_in_wording": "major",
+    "claim_without_ledger_id": "major",
+    "claim_unknown_ledger_id": "blocker",
+    "claim_ledger_unverified": "blocker",
+    "claims_without_ledger_file": "major",
+    "uncovered_fact_sentence": "major",
+    "number_year": "minor",
+    "number_digits": "major",
+    "symbol": "major",
+    "written_abbreviation": "minor",
+    "passive_unclear_subject": "minor",
+    "missing_visual_hint": "minor"
+  },
+  "greetings_and_ctas": [
+    "hey guys", "hi guys", "hey everyone", "hi everyone", "hello everyone", "hello guys",
+    "welcome back", "what's up guys", "in this video", "in today's video", "in this short",
+    "today we're going to", "today we are going to", "today we'll",
+    "subscribe", "subscribed", "like and subscribe", "hit the bell", "smash that like", "smash the like",
+    "comment below", "let me know in the comments", "drop a comment", "follow for more", "follow for part",
+    "link in bio", "don't forget to", "thanks for watching", "see you next time", "see you in the next"
+  ],
+  "banned_phrases": [
+    "have you ever wondered", "imagine a world", "let's dive in", "let's dive into", "dive into", "let's explore",
+    "without further ado", "buckle up", "strap in", "here's the kicker", "but wait, there's more",
+    "in today's world", "in the realm of", "when it comes to",
+    "delve", "delves", "delving", "tapestry", "testament to", "a symphony of", "intricate dance",
+    "it's important to note", "it is important to note", "it's worth mentioning", "it's worth noting", "interestingly",
+    "plays a crucial role", "plays a pivotal role", "plays a vital role", "navigate the complexities",
+    "unlock the secrets", "unravel the mysteries", "a fascinating journey", "embark on", "the world of",
+    "to recap", "in conclusion", "here we see", "as you can see",
+    "insane", "crazy", "mind-blowing", "mind blowing", "unbelievable", "shocking", "epic", "you won't believe"
+  ],
+  "banned_openers": [
+    "did you know", "ever wondered", "imagine this", "picture this", "welcome to"
+  ],
+  "filler": [
+    "basically", "actually", "literally", "essentially", "honestly", "kind of", "sort of", "you know",
+    "i mean", "pretty much", "at the end of the day", "needless to say", "as a matter of fact"
+  ],
+  "filler_openers": [
+    "so,", "now,", "well,", "okay,", "ok,", "alright,", "right,"
+  ],
+  "transitions": [
+    "but", "and", "so", "now", "then", "here's", "that's", "which means", "because", "meanwhile",
+    "suddenly", "finally", "next", "still", "yet", "plus", "also", "even", "instead", "after that"
+  ],
+  "once_per_video": [
+    "and that's when it gets strange", "here's the thing"
+  ],
+  "hedges": [
+    "about", "roughly", "nearly", "almost", "around", "more than", "less than", "up to", "somewhere between",
+    "estimate", "estimates", "estimated", "models suggest", "suggest", "suggests", "probably", "likely",
+    "the leading idea", "scientists think", "researchers think", "may", "might", "could", "if you could",
+    "in theory", "assuming", "let's say", "pretend", "one estimate", "possibly", "perhaps"
+  ],
+  "hypothetical_markers": [
+    "if you", "imagine", "pretend", "let's say", "suppose", "assuming", "in theory"
+  ],
+  "fact_markers": {
+    "words": [
+      "hundred", "hundreds", "thousand", "thousands", "million", "millions", "billion", "billions", "trillion",
+      "percent", "degrees", "kilometres", "kilometers", "metres", "meters", "miles", "kilograms", "tonnes", "tons",
+      "scientists", "researchers", "studies", "study", "according to", "measured", "record", "records"
+    ],
+    "superlatives": [
+      "fastest", "slowest", "largest", "biggest", "smallest", "hottest", "coldest", "heaviest", "lightest",
+      "deepest", "highest", "tallest", "longest", "strongest", "oldest", "youngest", "the most", "the least", "the first"
+    ]
+  },
+  "units_after_number": [
+    "km", "m", "cm", "mm", "kg", "g", "mg", "mph", "kph", "km/h", "m/s", "mi", "ft", "lb", "lbs", "s", "ms", "h", "hr", "hrs", "min", "k", "c", "f"
+  ],
+  "written_abbreviations": [
+    "e.g.", "i.e.", "etc.", "vs.", "approx.", "ca."
+  ],
+  "irregular_participles": [
+    "known", "seen", "made", "done", "taken", "given", "thrown", "built", "found", "held", "kept", "left", "lost",
+    "shown", "torn", "worn", "drawn", "grown", "blown", "frozen", "broken", "spoken", "stolen", "chosen", "hidden",
+    "eaten", "written", "driven", "bitten", "shaken", "sent", "spent", "caught", "brought", "bought", "taught",
+    "told", "sold", "hit", "cut", "put", "shut", "crushed", "pulled", "pushed", "swallowed", "burnt", "torn apart"
+  ]
+}

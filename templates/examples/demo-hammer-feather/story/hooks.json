@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "schema": "hooks",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "hook-architect",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "candidates": [
+    {
+      "id": "h1",
+      "text": "Drop a hammer and a feather at the same time.",
+      "category": "misconception_reversal",
+      "device": "direct_question",
+      "first_frame": "Theo's hands rise into frame holding a hammer and a feather.",
+      "curiosity_mechanism": "Invites the viewer to commit to a guess before the answer.",
+      "visual_possibility": "Both objects held side by side, ready to drop; push-in.",
+      "information_revealed": "The experiment.",
+      "information_withheld": "That the 'obvious' answer flips on the Moon.",
+      "weakness": "The Earth result is expected; the second line must ask the question fast.",
+      "spoken_s_estimate": 2.4,
+      "scores": {
+        "clarity": 5,
+        "curiosity": 4,
+        "visual_strength": 5,
+        "honesty": 5
+      }
+    },
+    {
+      "id": "h2",
+      "text": "You'd think the hammer wins. On the Moon, it doesn't.",
+      "category": "misconception_reversal",
+      "device": "contradiction",
+      "first_frame": "Split frame: lawn on the left, lunar surface on the right.",
+      "curiosity_mechanism": "States the intuition and immediately contradicts it.",
+      "visual_possibility": "Strong split-screen, but shows the Moon before it is earned.",
+      "information_revealed": "The Moon result.",
+      "information_withheld": "Why.",
+      "weakness": "Spends the payoff in the first two seconds.",
+      "spoken_s_estimate": 3.2,
+      "scores": {
+        "clarity": 4,
+        "curiosity": 4,
+        "visual_strength": 4,
+        "honesty": 4
+      }
+    },
+    {
+      "id": "h3",
+      "text": "This feather fell as fast as a hammer, and it wasn't a trick.",
+      "category": "strange_discovery",
+      "device": "impossible_premise",
+      "first_frame": "A feather plummeting like a stone in slow motion.",
+      "curiosity_mechanism": "An impossible-looking event demands an explanation.",
+      "visual_possibility": "Very strong single image.",
+      "information_revealed": "That something unusual happened.",
+      "information_withheld": "Where and why.",
+      "weakness": "'Wasn't a trick' sounds like clickbait if the reveal is slow.",
+      "spoken_s_estimate": 3.0,
+      "scores": {
+        "clarity": 4,
+        "curiosity": 5,
+        "visual_strength": 5,
+        "honesty": 4
+      }
+    }
+  ],
+  "selected_id": "h1",
+  "rationale": "Clearest first sentence, honest, and it lets the viewer guess before the Moon reveal; h3 is the backup for an A/B test."
+}

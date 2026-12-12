@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "schema": "environments",
+    "version": 1,
+    "project": "example",
+    "created_by": "environment-designer",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "environments": [
+    {
+      "ref": "example-environment",
+      "scenes": ["s01"],
+      "definition": {
+        "id": "example-environment",
+        "name": "<name>",
+        "category": "studio",
+        "style": "stylized",
+        "description": "<what this place must communicate and what the camera sees>",
+        "status": "concept",
+        "build": { "method": "procedural_bpy", "recipe": "studio_void", "params": {}, "seed": 1 },
+        "world": { "type": "gradient", "strength": 1.0, "colors": ["#F2EDE4", "#D9D2C7"] },
+        "atmosphere": { "type": "none" },
+        "palette": ["#F2EDE4", "#D9D2C7"],
+        "props": [],
+        "hero_areas": ["<where the action and camera focus land>"],
+        "performance": { "heavy_features": [], "est_memory_gb": 0.5, "notes": "<planning estimate>" },
+        "license": { "name": "original procedural work", "commercial_use": "allowed", "attribution_required": false }
+      },
+      "variants": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/asset_registry.schema.json",
+  "title": "Asset registry",
+  "description": "assets/registry.json. Every third-party or generated file used in a production is registered here with its source and licence before use. Final delivery is blocked for monetized projects if any used asset has commercial_use other than 'allowed'.",
+  "type": "object",
+  "required": ["meta", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "path", "source", "license", "added_at"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/asset_id" },
+          "type": { "type": "string", "enum": ["character", "environment", "prop", "animation", "texture", "hdri", "sfx", "ambience", "music", "font", "voice"] },
+          "path": { "$ref": "common.schema.json#/$defs/rel_path", "description": "Relative to the studio root." },
+          "source": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "description": "Library or tool: Freesound, Pixabay, Mixamo, MPFB/MakeHuman, Poly Haven, Kenney, original, ElevenLabs..." },
+              "url": { "type": "string" },
+              "author": { "type": "string" },
+              "original_filename": { "type": "string" }
+            }
+          },
+          "license": { "$ref": "common.schema.json#/$defs/license" },
+          "added_at": { "type": "string", "format": "date" },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

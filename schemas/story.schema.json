@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/story.schema.json",
+  "title": "Story",
+  "description": "story/story.json, written by story-director. Approval gate: story.",
+  "type": "object",
+  "required": [
+    "meta",
+    "title",
+    "logline",
+    "central_concept",
+    "format",
+    "target_duration_s",
+    "hook",
+    "structure",
+    "scene_progression",
+    "climax",
+    "ending",
+    "narration_draft"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "logline": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "One sentence: who/what, the situation, what is at stake."
+    },
+    "central_concept": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The single question or idea the video answers."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "short",
+        "long"
+      ]
+    },
+    "target_duration_s": {
+      "$ref": "common.schema.json#/$defs/duration_target"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "hook": {
+      "type": "object",
+      "required": [
+        "text",
+        "type",
+        "visual"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 3,
+          "description": "The first spoken line. Must land within ~3 seconds."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "impossible_premise",
+            "countdown",
+            "in_medias_res",
+            "stakes",
+            "contradiction",
+            "scale_shock",
+            "direct_question",
+            "false_assumption",
+            "consequence_first"
+          ],
+          "description": "Delivery device (how the hook is told). category = what kind of curiosity it creates."
+        },
+        "visual": {
+          "type": "string",
+          "minLength": 3,
+          "description": "What the viewer sees in the first second."
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Other hooks considered."
+        },
+        "category": {
+          "$ref": "common.schema.json#/$defs/hook_category"
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "required": [
+        "model",
+        "acts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string",
+          "enum": [
+            "escalation_ladder",
+            "countdown",
+            "timeline",
+            "mystery_reveal",
+            "problem_solution",
+            "journey",
+            "comparison",
+            "myth_vs_reality"
+          ]
+        },
+        "acts": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "purpose"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "approx_share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Share of running time."
+              }
+            }
+          }
+        }
+      }
+    },
+    "scene_progression": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "order",
+          "summary",
+          "purpose",
+          "tension",
+          "visual_idea"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "summary": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "setup",
+              "escalation",
+              "reveal",
+              "twist",
+              "climax",
+              "resolution",
+              "loop"
+            ]
+          },
+          "tension": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "visual_idea": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_loops": {
+      "type": "array",
+      "description": "Questions raised early and paid off later.",
+      "items": {
+        "type": "object",
+        "required": [
+          "setup",
+          "payoff"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "setup": {
+            "type": "string"
+          },
+          "payoff": {
+            "type": "string"
+          },
+          "payoff_at_order": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "climax": {
+      "type": "object",
+      "required": [
+        "description",
+        "visual"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "visual": {
+          "type": "string"
+        }
+      }
+    },
+    "ending": {
+      "type": "object",
+      "required": [
+        "type",
+        "description",
+        "final_line"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "payoff",
+            "twist",
+            "loop",
+            "reflection",
+            "cliffhanger",
+            "call_to_wonder"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "final_line": {
+          "type": "string"
+        }
+      }
+    },
+    "narration_draft": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Full rough narration. script-writer turns it into the production script."
+    },
+    "science": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key_facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fact",
+              "confidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "fact": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              }
+            }
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dramatic_licence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Where the story simplifies or imagines, stated openly."
+        }
+      }
+    },
+    "feasibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "needs_new_assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "concept_scores": {
+      "type": "object",
+      "description": "Scorecard from story-director/references/concept-evaluation.md (1-5 each).",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5
+      }
+    }
+  }
+}

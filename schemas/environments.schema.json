@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/environments.schema.json",
+  "title": "Project environment set",
+  "description": "design/environments.json, written by environment-designer. Every storyboard environment.ref must appear here, either pointing at a library entry or defined inline.",
+  "type": "object",
+  "required": ["meta", "environments"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref", "scenes"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "$ref": "common.schema.json#/$defs/asset_id", "description": "The id used in storyboard scenes." },
+          "library_id": { "$ref": "common.schema.json#/$defs/asset_id", "description": "Folder under assets/environments/ when reusing a library environment." },
+          "definition": { "$ref": "environment.schema.json", "description": "Inline definition when the environment is project-specific." },
+          "scenes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "common.schema.json#/$defs/scene_id" },
+            "uniqueItems": true
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "changes"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "changes": { "type": "object", "description": "Parameter overrides applied on top of the base recipe." }
+              }
+            }
+          }
+        },
+        "oneOf": [
+          { "required": ["library_id"], "not": { "required": ["definition"] } },
+          { "required": ["definition"], "not": { "required": ["library_id"] } }
+        ]
+      }
+    }
+  }
+}

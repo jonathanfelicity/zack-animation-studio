@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "schema": "sound",
+    "version": 1,
+    "project": "example",
+    "created_by": "sound-designer",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "mix": {
+    "target_lufs": -14,
+    "true_peak_dbtp": -1.0,
+    "narration_gain_db": 0,
+    "music_bed_db": -20,
+    "ducking": {
+      "enabled": true,
+      "threshold": 0.05,
+      "ratio": 8,
+      "attack_ms": 20,
+      "release_ms": 350
+    }
+  },
+  "cues": [],
+  "missing": []
+}

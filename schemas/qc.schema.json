@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/qc.schema.json",
+  "title": "Quality-control report",
+  "description": "qc/qc_report.json, written by quality-control-director. The schema itself forbids a passing verdict while any blocker check has failed.",
+  "type": "object",
+  "required": [
+    "meta",
+    "verdict",
+    "deliverable",
+    "checks",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "pass_with_warnings",
+        "fail"
+      ]
+    },
+    "deliverable": {
+      "$ref": "common.schema.json#/$defs/rel_path",
+      "description": "The video file that was checked."
+    },
+    "deliverable_sha256": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "status",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+(_[a-z0-9]+)*$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "render",
+              "audio",
+              "sync",
+              "continuity",
+              "character",
+              "aspect",
+              "narration",
+              "visual",
+              "transitions",
+              "captions",
+              "licensing",
+              "delivery",
+              "data",
+              "framing",
+              "lighting",
+              "pacing",
+              "storyboard_match",
+              "originality",
+              "factual"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor",
+              "info"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "warn",
+              "skipped"
+            ]
+          },
+          "automated": {
+            "type": "boolean"
+          },
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "measured": {
+            "description": "Raw measured value(s)."
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/rel_path"
+            }
+          },
+          "fix": {
+            "type": "string",
+            "description": "Suggested fix and owning skill."
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "preview_review",
+        "final"
+      ],
+      "description": "preview_review = qc/preview_review.json (low-res preview vs storyboard, before the final render); final = qc/qc_report.json."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "pass",
+              "pass_with_warnings"
+            ]
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "severity": {
+                    "const": "blocker"
+                  },
+                  "status": {
+                    "enum": [
+                      "fail",
+                      "skipped"
+                    ]
+                  }
+                },
+                "required": [
+                  "severity",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "pass"
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "fail",
+                      "warn"
+                    ]
+                  },
+                  "severity": {
+                    "enum": [
+                      "blocker",
+                      "major"
+                    ]
+                  }
+                },
+                "required": [
+                  "severity",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

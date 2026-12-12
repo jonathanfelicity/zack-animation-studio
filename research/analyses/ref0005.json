@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "schema": "reference_analysis",
+    "version": 1,
+    "created_by": "reference-video-analyst",
+    "created_at": "2026-12-12T07:37:49Z",
+    "updated_at": "2026-12-12T07:37:49Z",
+    "revision": 1,
+    "notes": "Captions-only analysis: no video was downloaded or viewed, so shots, editing and visual style are not observed. Script numbers from scripts/research/transcript_metrics.py after de-duplicating rolling caption lines."
+  },
+  "id": "ref0005",
+  "url": "https://www.youtube.com/shorts/tZ8i1RxGSYM",
+  "title": "Can Earth Run Out of Water?",
+  "channel": "Kurzgesagt – In a Nutshell",
+  "published_at": "2026-08-31",
+  "captured_at": "2026-12-12",
+  "public_views": 4207978,
+  "duration_s": 78,
+  "transcript_file": "research/transcripts/ref0005.txt",
+  "transcript_source": "auto_captions",
+  "hook": {
+    "basis": "measured",
+    "first_sentence": "We're running out of water.",
+    "first_sentence_duration_s": 2.0,
+    "first_frame": "Not observed (no video viewed).",
+    "first_second": "A five-word stake statement, followed within 3 seconds by a hedged number ('By 2030, we're projected to need 40% more fresh water than Earth can supply').",
+    "places_viewer_in_situation": true,
+    "subject_named_immediately": true,
+    "surprising_scenario": true,
+    "unresolved_problem": true,
+    "categories": [
+      "unexpected_consequence"
+    ],
+    "curiosity_gap": "If water keeps falling as rain, how can we run out, and can it be fixed?",
+    "why_it_works": "It opens on a stake that involves the viewer, then backs it with one number in the next sentence, before any explanation."
+  },
+  "script": {
+    "basis": "measured",
+    "words": 207,
+    "sentences": 14,
+    "spoken_duration_s": 79.8,
+    "words_per_second": 2.59,
+    "central_ideas": 1,
+    "progression": [
+      "0–5 s: stake and one projected number",
+      "5–16 s: one sustained metaphor (rain 'makes deposits', we 'withdraw' faster) leading to a named term ('water bankruptcy')",
+      "16–32 s: evidence stacked as three numbers (aquifers, people affected, cities under stress)",
+      "32–37 s: consequences (harvests, migration, conflict)",
+      "37–41 s: turn ('No one is truly safe, but the situation isn't hopeless')",
+      "41–67 s: two remedies, then cost made small (1% of GDP, cents per person a day, a return of about seven to one)",
+      "67–80 s: closing line that converts the cost into an everyday price"
+    ],
+    "transitions": [
+      "'Scientists call this…'",
+      "'All this means…'",
+      "'but the situation isn't hopeless'",
+      "'First…' / 'We also…'",
+      "'And it's a lot cheaper than doing nothing.'"
+    ],
+    "curiosity_gaps": [
+      "How can we run out if rain keeps falling?",
+      "Is it hopeless?"
+    ],
+    "reversals": [
+      "Hopeless → affordable at about 46% of the runtime"
+    ],
+    "payoff": "Fixing it costs far less than doing nothing, about the price of a coffee a week.",
+    "payoff_at_s": 67.2,
+    "ending": "Scale conversion of a global figure into a personal one ('for the price of a coffee a week')."
+  },
+  "shots": [],
+  "editing": {
+    "basis": "assumed",
+    "notes": "Not observed: no video was viewed (captions only). The captions mark music under most of the runtime."
+  },
+  "sound": {
+    "basis": "estimated",
+    "delivery": "Measured 2.59 words per second (156 wpm), steady explanatory read.",
+    "pauses": "Caption gaps of at most 0.1 s (measured); pauses, if any, are inside lines.",
+    "music": "Music is tagged throughout the captions (presence measured, character not observed)."
+  },
+  "visual_style_notes": "Not observed. Recorded only so our work stays clearly different. This channel has a strongly recognisable flat 2D style that our 3D 'Diorama Realism' look must never resemble.",
+  "lessons": [
+    "Open on a short stake statement, then give one hedged number in the very next sentence, before any explanation.",
+    "Carry the mechanism with one sustained everyday metaphor (deposits and withdrawals), and name the concept only after the metaphor has explained it.",
+    "Place an explicit turn near the midpoint ('isn't hopeless') so the second half has a new direction.",
+    "End by converting a big abstract figure into a personal one; the scale conversion is the takeaway line.",
+    "About 2.6 words per second (≈156 wpm) carries a single causal chain with stacked numbers comfortably, which matches the studio default of 155 wpm."
+  ],
+  "confidence": "low",
+  "tags": [
+    "single_mechanism",
+    "metaphor",
+    "midpoint_turn",
+    "scale_conversion"
+  ]
+}

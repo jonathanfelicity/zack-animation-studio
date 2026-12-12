@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "schema": "script",
+    "version": 1,
+    "project": "example",
+    "created_by": "script-writer",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "title": "<title>",
+  "target_duration_s": 60,
+  "words_per_minute": 155,
+  "word_count": 1,
+  "estimated_duration_s": 1,
+  "voice_direction": { "persona": "curious, warm, slightly conspiratorial", "pace": "measured", "energy": "curious", "notes": "" },
+  "segments": [
+    {
+      "id": "s01",
+      "purpose": "hook",
+      "sentences": [
+        { "id": "s01.1", "text": "<sentence>", "emphasis": [], "pause_after_s": 0.25, "visual_hint": "<what is on screen>" }
+      ],
+      "word_count": 1,
+      "estimated_duration_s": 1
+    }
+  ],
+  "claims": [],
+  "pronunciations": []
+}

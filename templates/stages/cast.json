@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "schema": "cast",
+    "version": 1,
+    "project": "example",
+    "created_by": "character-designer",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "characters": [
+    {
+      "ref": "example-character",
+      "library_id": "example-character",
+      "role": "<story role, e.g. audience stand-in who runs the experiment>",
+      "wardrobe": "default",
+      "scenes": ["s01"],
+      "per_scene_state": [
+        { "scene_id": "s01", "state": "<visible condition and what they hold>", "expression": "<expression key>", "props": ["<prop name>"] }
+      ],
+      "notes": "<library status and any build work needed before rendering>"
+    }
+  ],
+  "requests": []
+}

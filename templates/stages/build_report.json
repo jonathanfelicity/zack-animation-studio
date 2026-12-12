@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "schema": "build_report",
+    "version": 1,
+    "project": "example",
+    "created_by": "blender-technical-artist",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "blender_version": "5.2.2 LTS",
+  "plan_hashes": {},
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "status": "not_built",
+      "blend_file": "scenes/s01.blend",
+      "frame_start": 1,
+      "frame_end": 150,
+      "passes": [],
+      "counts": { "objects": 0, "meshes": 0, "cameras": 0, "lights": 0, "armatures": 0, "triangles": 0 },
+      "missing": [],
+      "warnings": [],
+      "errors": ["<not built yet: run scripts/blender/build_scene.py>"]
+    }
+  ]
+}

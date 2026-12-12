@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "schema": "storyboard",
+    "version": 1,
+    "project": "example",
+    "created_by": "storyboard-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "title": "<title>",
+  "aspect": "vertical",
+  "fps": 30,
+  "estimated_duration_s": 1,
+  "style_notes": "",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "<scene title>",
+      "narration": "<copy of segment narration>",
+      "sentence_ids": [
+        "s01.1"
+      ],
+      "estimated_duration_s": 1,
+      "environment": {
+        "ref": "environment-id",
+        "description": "<place>",
+        "time_of_day": "<time>"
+      },
+      "characters": [],
+      "objects": [],
+      "beats": [
+        {
+          "id": "s01.b1",
+          "sentence_ids": [
+            "s01.1"
+          ],
+          "action": "<what visibly happens>",
+          "motion": [
+            "object"
+          ],
+          "visual_focus": "<focus>",
+          "est_start_s": 0,
+          "est_end_s": 1
+        }
+      ],
+      "camera": {
+        "shot_size": "medium",
+        "angle": "eye_level",
+        "movement": "push_in",
+        "position": "<placement relative to subject>",
+        "lens_mm_hint": 35,
+        "focus_subject": "<subject>"
+      },
+      "lighting": {
+        "mood": "<mood>",
+        "preset": "house_three_point"
+      },
+      "palette": [
+        {
+          "role": "<backdrop / key subject / accent>",
+          "hex": "#1E2126",
+          "name": "<house palette name>"
+        }
+      ],
+      "animation": [],
+      "vfx": [],
+      "sfx": [],
+      "transition_out": {
+        "type": "cut",
+        "duration_s": 0
+      },
+      "feasibility": {
+        "tier": "A_procedural",
+        "risks": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "schema": "captions",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "caption-designer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 2,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist. Word times are spread evenly inside each sentence (script_estimate) because no real alignment exists."
+  },
+  "source": "script_estimate",
+  "timeline_hash": "82ed0117f3b1e36098de9da0a0d31a3e985290c02d4f1f807f748c95e6e261b8",
+  "style": {
+    "font_asset_id": "font-caption-primary",
+    "font_size_px": 72,
+    "position_y_pct": 66,
+    "max_words": 4,
+    "max_chars_per_line": 18,
+    "max_lines": 2,
+    "text_color": "#F2EDE4",
+    "highlight_color": "#FF6A2B",
+    "box_color": "#1E2126",
+    "box_opacity": 0.7,
+    "word_highlight": true,
+    "animation": "pop_in_subtle"
+  },
+  "chunks": [
+    {
+      "id": "c001",
+      "scene_id": "s01",
+      "sentence_id": "s01.1",
+      "start_s": 0.25,
+      "end_s": 1.23,
+      "text": "Drop a hammer and",
+      "words": [
+        {
+          "w": "Drop",
+          "start_s": 0.25,
+          "end_s": 0.495
+        },
+        {
+          "w": "a",
+          "start_s": 0.495,
+          "end_s": 0.74
+        },
+        {
+          "w": "hammer",
+          "start_s": 0.74,
+          "end_s": 0.985
+        },
+        {
+          "w": "and",
+          "start_s": 0.985,
+          "end_s": 1.23
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "scene_id": "s01",
+      "sentence_id": "s01.1",
+      "start_s": 1.23,
+      "end_s": 2.21,
+      "text": "a feather at the",
+      "words": [
+        {
+          "w": "a",
+          "start_s": 1.23,
+          "end_s": 1.475
+        },
+        {
+          "w": "feather",
+          "start_s": 1.475,
+          "end_s": 1.72
+        },
+        {
+          "w": "at",
+          "start_s": 1.72,
+          "end_s": 1.965
+        },
+        {
+          "w": "the",
+          "start_s": 1.965,
+          "end_s": 2.21
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "scene_id": "s01",
+      "sentence_id": "s01.1",
+      "start_s": 2.21,
+      "end_s": 2.7,
+      "text": "same time.",
+      "words": [
+        {
+          "w": "same",
+          "start_s": 2.21,
+          "end_s": 2.455
+        },
+        {
+          "w": "time",
+          "start_s": 2.455,
+          "end_s": 2.7
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "scene_id": "s01",
+      "sentence_id": "s01.2",
+      "start_s": 2.95,
+      "end_s": 4.483,
+      "text": "Which one hits the",
+      "words": [
+        {
+          "w": "Which",
+          "start_s": 2.95,
+          "end_s": 3.333
+        },
+        {
+          "w": "one",
+          "start_s": 3.333,
+          "end_s": 3.717
+        },
+        {
+          "w": "hits",
+          "start_s": 3.717,
+          "end_s": 4.1
+        },
+        {
+          "w": "the",
+          "start_s": 4.1,
+          "end_s": 4.483
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "scene_id": "s01",
+      "sentence_id": "s01.2",
+      "start_s": 4.483,
+      "end_s": 5.25,
+      "text": "ground first?",
+      "words": [
+        {
+          "w": "ground",
+          "start_s": 4.483,
+          "end_s": 4.867
+        },
+        {
+          "w": "first",
+          "start_s": 4.867,
+          "end_s": 5.25
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "scene_id": "s02",
+      "sentence_id": "s02.1",
+      "start_s": 5.85,
+      "end_s": 7.21,
+      "text": "On Earth, the feather",
+      "words": [
+        {
+          "w": "On",
+          "start_s": 5.85,
+          "end_s": 6.19
+        },
+        {
+          "w": "Earth",
+          "start_s": 6.19,
+          "end_s": 6.53
+        },
+        {
+          "w": "the",
+          "start_s": 6.53,
+          "end_s": 6.87
+        },
+        {
+          "w": "feather",
+          "start_s": 6.87,
+          "end_s": 7.21
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "scene_id": "s02",
+      "sentence_id": "s02.1",
+      "start_s": 7.21,
+      "end_s": 7.55,
+      "text": "loses.",
+      "words": [
+        {
+          "w": "loses",
+          "start_s": 7.21,
+          "end_s": 7.55
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "scene_id": "s02",
+      "sentence_id": "s02.2",
+      "start_s": 7.85,
+      "end_s": 9.159,
+      "text": "Air pushes back on",
+      "words": [
+        {
+          "w": "Air",
+          "start_s": 7.85,
+          "end_s": 8.177
+        },
+        {
+          "w": "pushes",
+          "start_s": 8.177,
+          "end_s": 8.505
+        },
+        {
+          "w": "back",
+          "start_s": 8.505,
+          "end_s": 8.832
+        },
+        {
+          "w": "on",
+          "start_s": 8.832,
+          "end_s": 9.159
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "scene_id": "s02",
+      "sentence_id": "s02.2",
+      "start_s": 9.159,
+      "end_s": 10.468,
+      "text": "it far more than",
+      "words": [
+        {
+          "w": "it",
+          "start_s": 9.159,
+          "end_s": 9.486
+        },
+        {
+          "w": "far",
+          "start_s": 9.486,
+          "end_s": 9.814
+        },
+        {
+          "w": "more",
+          "start_s": 9.814,
+          "end_s": 10.141
+        },
+        {
+          "w": "than",
+          "start_s": 10.141,
+          "end_s": 10.468
+        }
+      ]
+    },
+    {
+      "id": "c010",
+      "scene_id": "s02",
+      "sentence_id": "s02.2",
+      "start_s": 10.468,
+      "end_s": 11.45,
+      "text": "on the hammer.",
+      "words": [
+        {
+          "w": "on",
+          "start_s": 10.468,
+          "end_s": 10.795
+        },
+        {
+          "w": "the",
+          "start_s": 10.795,
+          "end_s": 11.123
+        },
+        {
+          "w": "hammer",
+          "start_s": 11.123,
+          "end_s": 11.45
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "scene_id": "s03",
+      "sentence_id": "s03.1",
+      "start_s": 12.05,
+      "end_s": 13.512,
+      "text": "But in 1971, an",
+      "words": [
+        {
+          "w": "But",
+          "start_s": 12.05,
+          "end_s": 12.416
+        },
+        {
+          "w": "in",
+          "start_s": 12.416,
+          "end_s": 12.781
+        },
+        {
+          "w": "1971",
+          "start_s": 12.781,
+          "end_s": 13.147
+        },
+        {
+          "w": "an",
+          "start_s": 13.147,
+          "end_s": 13.512
+        }
+      ]
+    },
+    {
+      "id": "c012",
+      "scene_id": "s03",
+      "sentence_id": "s03.1",
+      "start_s": 13.512,
+      "end_s": 14.975,
+      "text": "astronaut tried it on",
+      "words": [
+        {
+          "w": "astronaut",
+          "start_s": 13.512,
+          "end_s": 13.878
+        },
+        {
+          "w": "tried",
+          "start_s": 13.878,
+          "end_s": 14.244
+        },
+        {
+          "w": "it",
+          "start_s": 14.244,
+          "end_s": 14.609
+        },
+        {
+          "w": "on",
+          "start_s": 14.609,
+          "end_s": 14.975
+        }
+      ]
+    },
+    {
+      "id": "c013",
+      "scene_id": "s03",
+      "sentence_id": "s03.1",
+      "start_s": 14.975,
+      "end_s": 16.438,
+      "text": "the Moon, where there",
+      "words": [
+        {
+          "w": "the",
+          "start_s": 14.975,
+          "end_s": 15.341
+        },
+        {
+          "w": "Moon",
+          "start_s": 15.341,
+          "end_s": 15.706
+        },
+        {
+          "w": "where",
+          "start_s": 15.706,
+          "end_s": 16.072
+        },
+        {
+          "w": "there",
+          "start_s": 16.072,
+          "end_s": 16.438
+        }
+      ]
+    },
+    {
+      "id": "c014",
+      "scene_id": "s03",
+      "sentence_id": "s03.1",
+      "start_s": 16.438,
+      "end_s": 17.9,
+      "text": "is almost no air.",
+      "words": [
+        {
+          "w": "is",
+          "start_s": 16.438,
+          "end_s": 16.803
+        },
+        {
+          "w": "almost",
+          "start_s": 16.803,
+          "end_s": 17.169
+        },
+        {
+          "w": "no",
+          "start_s": 17.169,
+          "end_s": 17.534
+        },
+        {
+          "w": "air",
+          "start_s": 17.534,
+          "end_s": 17.9
+        }
+      ]
+    },
+    {
+      "id": "c015",
+      "scene_id": "s03",
+      "sentence_id": "s03.2",
+      "start_s": 18.25,
+      "end_s": 19.559,
+      "text": "Both fell side by",
+      "words": [
+        {
+          "w": "Both",
+          "start_s": 18.25,
+          "end_s": 18.577
+        },
+        {
+          "w": "fell",
+          "start_s": 18.577,
+          "end_s": 18.905
+        },
+        {
+          "w": "side",
+          "start_s": 18.905,
+          "end_s": 19.232
+        },
+        {
+          "w": "by",
+          "start_s": 19.232,
+          "end_s": 19.559
+        }
+      ]
+    },
+    {
+      "id": "c016",
+      "scene_id": "s03",
+      "sentence_id": "s03.2",
+      "start_s": 19.559,
+      "end_s": 20.868,
+      "text": "side and landed at",
+      "words": [
+        {
+          "w": "side",
+          "start_s": 19.559,
+          "end_s": 19.886
+        },
+        {
+          "w": "and",
+          "start_s": 19.886,
+          "end_s": 20.214
+        },
+        {
+          "w": "landed",
+          "start_s": 20.214,
+          "end_s": 20.541
+        },
+        {
+          "w": "at",
+          "start_s": 20.541,
+          "end_s": 20.868
+        }
+      ]
+    },
+    {
+      "id": "c017",
+      "scene_id": "s03",
+      "sentence_id": "s03.2",
+      "start_s": 20.868,
+      "end_s": 21.85,
+      "text": "the same instant.",
+      "words": [
+        {
+          "w": "the",
+          "start_s": 20.868,
+          "end_s": 21.195
+        },
+        {
+          "w": "same",
+          "start_s": 21.195,
+          "end_s": 21.523
+        },
+        {
+          "w": "instant",
+          "start_s": 21.523,
+          "end_s": 21.85
+        }
+      ]
+    },
+    {
+      "id": "c018",
+      "scene_id": "s04",
+      "sentence_id": "s04.1",
+      "start_s": 22.45,
+      "end_s": 23.821,
+      "text": "Gravity pulls on everything",
+      "words": [
+        {
+          "w": "Gravity",
+          "start_s": 22.45,
+          "end_s": 22.793
+        },
+        {
+          "w": "pulls",
+          "start_s": 22.793,
+          "end_s": 23.136
+        },
+        {
+          "w": "on",
+          "start_s": 23.136,
+          "end_s": 23.479
+        },
+        {
+          "w": "everything",
+          "start_s": 23.479,
+          "end_s": 23.821
+        }
+      ]
+    },
+    {
+      "id": "c019",
+      "scene_id": "s04",
+      "sentence_id": "s04.1",
+      "start_s": 23.821,
+      "end_s": 24.85,
+      "text": "the same way.",
+      "words": [
+        {
+          "w": "the",
+          "start_s": 23.821,
+          "end_s": 24.164
+        },
+        {
+          "w": "same",
+          "start_s": 24.164,
+          "end_s": 24.507
+        },
+        {
+          "w": "way",
+          "start_s": 24.507,
+          "end_s": 24.85
+        }
+      ]
+    },
+    {
+      "id": "c020",
+      "scene_id": "s04",
+      "sentence_id": "s04.2",
+      "start_s": 25.2,
+      "end_s": 26.644,
+      "text": "Air was the only",
+      "words": [
+        {
+          "w": "Air",
+          "start_s": 25.2,
+          "end_s": 25.561
+        },
+        {
+          "w": "was",
+          "start_s": 25.561,
+          "end_s": 25.922
+        },
+        {
+          "w": "the",
+          "start_s": 25.922,
+          "end_s": 26.283
+        },
+        {
+          "w": "only",
+          "start_s": 26.283,
+          "end_s": 26.644
+        }
+      ]
+    },
+    {
+      "id": "c021",
+      "scene_id": "s04",
+      "sentence_id": "s04.2",
+      "start_s": 26.644,
+      "end_s": 28.089,
+      "text": "thing holding the feather",
+      "words": [
+        {
+          "w": "thing",
+          "start_s": 26.644,
+          "end_s": 27.006
+        },
+        {
+          "w": "holding",
+          "start_s": 27.006,
+          "end_s": 27.367
+        },
+        {
+          "w": "the",
+          "start_s": 27.367,
+          "end_s": 27.728
+        },
+        {
+          "w": "feather",
+          "start_s": 27.728,
+          "end_s": 28.089
+        }
+      ]
+    },
+    {
+      "id": "c022",
+      "scene_id": "s04",
+      "sentence_id": "s04.2",
+      "start_s": 28.089,
+      "end_s": 28.45,
+      "text": "back.",
+      "words": [
+        {
+          "w": "back",
+          "start_s": 28.089,
+          "end_s": 28.45
+        }
+      ]
+    }
+  ],
+  "srt_file": "edit/captions/captions.srt",
+  "overlay": "edit/captions/overlay"
+}

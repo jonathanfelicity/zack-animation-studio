@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "schema": "topic",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "viral-topic-researcher",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "seed": "a physics myth that a 30-second experiment can overturn",
+  "candidates": [
+    {
+      "id": "t0001",
+      "working_title": "The Hammer and the Feather",
+      "premise": "A hammer and a feather race to the ground on Earth and then on the airless Moon.",
+      "hook": "Drop a hammer and a feather at the same time.",
+      "hook_category": "misconception_reversal",
+      "curiosity_question": "Which one lands first, and does the answer change somewhere else?",
+      "central_explanation": "Gravity accelerates both equally; on Earth only air drag slows the feather.",
+      "payoff": "On the Moon both land at the same instant, as shown on a real 1971 mission.",
+      "visual_concept": "One continuous diorama journey: a sunny lawn, a crane up through the sky, down onto the lunar surface.",
+      "why_interesting": "Everyone has a confident wrong intuition, and the correction is visible and documented.",
+      "fact_check_needs": [
+        "Apollo 15 drop: who, when, which objects",
+        "equal acceleration without drag",
+        "Moon's lack of atmosphere"
+      ],
+      "similar_videos": [
+        {
+          "title": "Many classroom and museum demonstrations of the vacuum-tube coin and feather drop",
+          "how_ours_differs": "Character-led comparison with a single Earth-to-Moon camera journey."
+        }
+      ],
+      "originality_assessment": "A well-known topic; originality comes from the comparison structure and the house visual devices, not the fact itself.",
+      "difficulty": "low",
+      "category": "physics",
+      "scores": {
+        "curiosity": 4,
+        "visual_potential": 5,
+        "originality": 3,
+        "story_potential": 4,
+        "simplicity": 5,
+        "factual_reliability": 5,
+        "payoff_surprise": 4,
+        "source_availability": 5,
+        "similarity_to_existing": 2,
+        "production_complexity": 4
+      },
+      "total": 41
+    },
+    {
+      "id": "t0002",
+      "working_title": "Why a Raindrop Doesn't Hurt",
+      "premise": "Raindrops fall from kilometres up yet land gently because they reach terminal velocity.",
+      "hook": "A raindrop falls two kilometres and still lands softly.",
+      "hook_category": "hidden_mechanism",
+      "curiosity_question": "Why isn't falling rain dangerous?",
+      "central_explanation": "Air drag balances weight, so the drop stops accelerating.",
+      "payoff": "Without air, rain would hit like gravel.",
+      "visual_concept": "Follow one drop from cloud to pavement with a Time Ticker and a speedometer overlay.",
+      "why_interesting": "An everyday experience with a counter-intuitive cause.",
+      "fact_check_needs": [
+        "typical terminal velocity of raindrops by size",
+        "cloud base heights"
+      ],
+      "similar_videos": [],
+      "originality_assessment": "Less covered; the no-air counterfactual is speculative and would need careful hedging.",
+      "difficulty": "medium",
+      "category": "natural_phenomenon",
+      "scores": {
+        "curiosity": 4,
+        "visual_potential": 4,
+        "originality": 4,
+        "story_potential": 3,
+        "simplicity": 3,
+        "factual_reliability": 4,
+        "payoff_surprise": 3,
+        "source_availability": 4,
+        "similarity_to_existing": 4,
+        "production_complexity": 3
+      },
+      "total": 36
+    }
+  ],
+  "selected_id": "t0001",
+  "selection_rationale": "Highest factual reliability and simplest production for a first test; the Moon reveal gives a clean visual payoff. Scores rank options; they do not predict performance.",
+  "backlog_ids": [
+    "t0001",
+    "t0002"
+  ]
+}

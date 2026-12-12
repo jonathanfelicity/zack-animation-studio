@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "schema": "narration",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "elevenlabs-voice-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "provider": "elevenlabs",
+  "voice": {
+    "profile": "narrator_default",
+    "voice_id": "REPLACE_WITH_VOICE_ID",
+    "voice_name": "",
+    "model_id": "eleven_multilingual_v2",
+    "output_format": "mp3_44100_128",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.15,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    }
+  },
+  "script_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "license_check": {
+    "plan": "unknown",
+    "commercial_use": "unknown",
+    "attribution_required": true,
+    "checked_at": "2026-12-12",
+    "notes": "Fixture: no account checked. A real production records the plan from the subscription endpoint. Not monetized, so not blocking."
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "text_sent": "Drop a hammer and a feather at the same time. Which one hits the ground first?",
+      "file": "narration/audio/s01.mp3",
+      "alignment_file": "narration/alignment/s01.json",
+      "duration_s": 5.0,
+      "sample_rate": 44100,
+      "characters": 78,
+      "attempts": 1,
+      "status": "ok",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "s02",
+      "text_sent": "On Earth, the feather loses. Air pushes back on it far more than on the hammer.",
+      "file": "narration/audio/s02.mp3",
+      "alignment_file": "narration/alignment/s02.json",
+      "duration_s": 5.6,
+      "sample_rate": 44100,
+      "characters": 79,
+      "attempts": 1,
+      "status": "ok",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "s03",
+      "text_sent": "But in 1971, an astronaut tried it on the Moon, where there is almost no air. Both fell side by side and landed at the same instant.",
+      "file": "narration/audio/s03.mp3",
+      "alignment_file": "narration/alignment/s03.json",
+      "duration_s": 9.8,
+      "sample_rate": 44100,
+      "characters": 132,
+      "attempts": 1,
+      "status": "ok",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "s04",
+      "text_sent": "Gravity pulls on everything the same way. Air was the only thing holding the feather back.",
+      "file": "narration/audio/s04.mp3",
+      "alignment_file": "narration/alignment/s04.json",
+      "duration_s": 6.0,
+      "sample_rate": 44100,
+      "characters": 90,
+      "attempts": 1,
+      "status": "ok",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "total_duration_s": 26.4,
+  "total_characters": 379
+}

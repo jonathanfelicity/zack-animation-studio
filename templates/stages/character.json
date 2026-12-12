@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "schema": "character",
+    "version": 1,
+    "created_by": "character-designer",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "notes": "<build plan and status notes>"
+  },
+  "id": "example-character",
+  "name": "<Name>",
+  "status": "concept",
+  "archetype": "<story function>",
+  "description": "<one or two sentences a storyboard artist can draw from>",
+  "appearance": {
+    "age_range": "<e.g. 30-35>",
+    "build": "<build>",
+    "height_m": 1.75,
+    "head_heights": 6.5,
+    "skin_tone": "#B97A57",
+    "eye_color": "#5A3A22",
+    "hair": { "style": "<shape that makes the head silhouette unique>", "color": "#2A1D15" },
+    "distinguishing_features": ["<feature>"],
+    "silhouette_notes": "<hair mass + signature garment>",
+    "wardrobes": [
+      { "id": "default", "items": ["<garment>"], "palette": ["#0F6E78", "#F2EDE4"] }
+    ],
+    "default_wardrobe": "default"
+  },
+  "expressions": ["neutral", "smile", "surprise", "blink_L", "blink_R"],
+  "poses": ["stand_neutral", "point_forward", "recoil"],
+  "rig": { "type": "mixamo", "skeleton": "mixamo_standard", "facial": "shape_keys", "shape_keys": ["smile", "surprise", "blink_L", "blink_R"], "root_bone": "mixamorig:Hips" },
+  "source": {
+    "tool": "mpfb_makehuman",
+    "files": { "reference_sheet": "assets/characters/example-character/reference_sheet.md" },
+    "license": { "name": "<original design + source licences>", "commercial_use": "unknown", "attribution_required": false }
+  },
+  "animations": [],
+  "continuity_rules": ["<rule>"]
+}

@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/edit.schema.json",
+  "title": "Edit / assembly manifest",
+  "description": "edit/edit.json, written by video-editor. Describes how the final video was assembled and records measured results.",
+  "type": "object",
+  "required": [
+    "meta",
+    "outputs",
+    "clips",
+    "audio",
+    "captions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "file",
+          "aspect",
+          "resolution",
+          "fps",
+          "video_codec",
+          "audio_codec",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "e.g. vertical_1080, horizontal_1080, vertical_4k"
+          },
+          "file": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "aspect": {
+            "$ref": "common.schema.json#/$defs/aspect"
+          },
+          "resolution": {
+            "$ref": "common.schema.json#/$defs/resolution"
+          },
+          "fps": {
+            "$ref": "common.schema.json#/$defs/fps"
+          },
+          "video_codec": {
+            "type": "string",
+            "enum": [
+              "libx264",
+              "h264_videotoolbox",
+              "libx265",
+              "hevc_videotoolbox"
+            ]
+          },
+          "audio_codec": {
+            "type": "string",
+            "enum": [
+              "aac",
+              "aac_at"
+            ]
+          },
+          "crf": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 51
+          },
+          "video_bitrate": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "failed"
+            ]
+          },
+          "measured": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "duration_s": {
+                "$ref": "common.schema.json#/$defs/seconds"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "integrated_lufs": {
+                "type": "number"
+              },
+              "true_peak_dbtp": {
+                "type": "number"
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "file"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "file": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "in_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "out_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "transition_in": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "cut",
+                  "fade",
+                  "dissolve",
+                  "dip_to_black",
+                  "wipeleft",
+                  "wiperight",
+                  "slideup",
+                  "zoomin",
+                  "smoothleft"
+                ]
+              },
+              "duration_s": {
+                "$ref": "common.schema.json#/$defs/seconds"
+              }
+            }
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": [
+        "narration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "narration": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          }
+        },
+        "sound_timeline": {
+          "$ref": "common.schema.json#/$defs/rel_path"
+        },
+        "mix_file": {
+          "$ref": "common.schema.json#/$defs/rel_path"
+        },
+        "loudnorm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "target_lufs": {
+              "type": "number"
+            },
+            "true_peak_dbtp": {
+              "type": "number"
+            },
+            "lra": {
+              "type": "number"
+            },
+            "two_pass": {
+              "type": "boolean"
+            }
+          }
+        },
+        "programme_source": {
+          "type": "string",
+          "enum": [
+            "master_mix",
+            "narration_only"
+          ],
+          "description": "What the assembler laid under the picture: the full mix (sound/stems/master.wav) or, when no mix existed, only the narration files placed by the timeline."
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "srt_file": {
+          "$ref": "common.schema.json#/$defs/rel_path"
+        },
+        "burn_in": {
+          "type": "boolean"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "blender_overlay",
+            "ffmpeg_subtitles_filter",
+            "soft_subtitle_track",
+            "sidecar_only"
+          ],
+          "description": "The local ffmpeg has no libass/libfreetype, so ffmpeg_subtitles_filter needs a different ffmpeg build."
+        },
+        "style": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "elevenlabs_alignment",
+            "script_estimate"
+          ]
+        }
+      }
+    },
+    "previews": {
+      "type": "array",
+      "description": "Review previews made with `assemble.py --preview` (low resolution, never deliverable). `file` is relative to the studio root (output/previews/<slug>/...).",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "file",
+          "resolution",
+          "fps",
+          "video_codec",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Delivery the preview stands in for, e.g. vertical_1080."
+          },
+          "file": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "resolution": {
+            "$ref": "common.schema.json#/$defs/resolution"
+          },
+          "fps": {
+            "$ref": "common.schema.json#/$defs/fps"
+          },
+          "video_codec": {
+            "type": "string",
+            "enum": [
+              "libx264",
+              "h264_videotoolbox"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "failed"
+            ]
+          },
+          "created_at": {
+            "$ref": "common.schema.json#/$defs/datetime"
+          },
+          "measured": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "duration_s": {
+                "$ref": "common.schema.json#/$defs/seconds"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "integrated_lufs": {
+                "type": "number"
+              },
+              "true_peak_dbtp": {
+                "type": "number"
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "ffmpeg_commands": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ffmpeg_commands": {
+      "type": "array",
+      "description": "Exact commands run, for reproducibility.",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

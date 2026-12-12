@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "schema": "first_listen",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "first-listen-reviewer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "script_hash": "8f25d16c94b670c9484e199ef9c45bd233ef66600d30a7d9f3cc2f4d74fdd29a",
+  "listener": "first_listen_subagent",
+  "sentences": [
+    {
+      "id": "s01.1",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "Someone holding a hammer and a feather up, about to let go."
+    },
+    {
+      "id": "s01.2",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "Me guessing: the hammer, obviously."
+    },
+    {
+      "id": "s02.1",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "The feather floating down slowly while the hammer drops."
+    },
+    {
+      "id": "s02.2",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "Air pushing up under the feather."
+    },
+    {
+      "id": "s03.1",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "An astronaut on grey ground holding the same two things."
+    },
+    {
+      "id": "s03.2",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "Both falling together and hitting the dust at once."
+    },
+    {
+      "id": "s04.1",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "Two identical falls side by side."
+    },
+    {
+      "id": "s04.2",
+      "understood": true,
+      "can_picture": true,
+      "subject_clear": true,
+      "connects": true,
+      "unnecessary_complexity": false,
+      "pictured": "The feather on Earth again, slowed only by the air."
+    }
+  ],
+  "understood_summary": "Heavy and light things fall at the same speed when there's no air; on Earth the air slows the feather.",
+  "summary_matches_concept": true,
+  "open_questions": [
+    "Was the Moon drop real or an animation? (answered by '1971' and 'an astronaut')"
+  ],
+  "rewrite_required": false,
+  "verdict": "pass"
+}

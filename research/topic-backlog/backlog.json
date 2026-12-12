@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "schema": "topic_backlog",
+    "version": 1,
+    "created_by": "viral-topic-researcher",
+    "created_at": "2026-12-12T01:28:11Z",
+    "updated_at": "2026-12-12T07:35:22Z",
+    "revision": 1,
+    "notes": "Studio-wide topic backlog. Written by scripts/research/backlog.py."
+  },
+  "next_id": 5,
+  "ideas": [
+    {
+      "idea": {
+        "id": "t0001",
+        "working_title": "What Happens If You Fall Into Jupiter?",
+        "premise": "You fall into Jupiter and find there is nothing to land on: the gas just gets thicker and hotter until it behaves like a liquid.",
+        "hook": "Jump into Jupiter, and you will never hit the ground.",
+        "hook_category": "hypothetical_scenario",
+        "curiosity_question": "If Jupiter is a ball of gas, what actually stops you?",
+        "central_explanation": "Pressure rises with depth and squeezes Jupiter's hydrogen from a gas into a hot liquid with no sharp boundary in between, so there is no surface to land on.",
+        "payoff": "You never land: the sky slowly thickens into a hot ocean of hydrogen, and the heat and pressure end the fall long before any ground. The probe we sent in 1995 lasted under an hour.",
+        "visual_concept": "One continuous descent. Theo, in a sealed stylised suit, drops past Jupiter's banded disk, streaks into the cloud tops with an entry glow, and falls through three cloud decks shown with the Cutaway Plane. The Measure Line reads depth and the Time Ticker counts minutes, while the haze thickens into a glowing, liquid-like murk. A final Scale Ladder pull-back shows how small the fall is against Jupiter. The follow-camera falls with Theo, then pulls back once.",
+        "why_interesting": "Almost everyone pictures a surface under the clouds. The answer reframes what a gas giant is, and that is easy to repeat to a friend.",
+        "fact_check_needs": [
+          "Jupiter has no true solid surface; the reference 'surface' is the 1 bar pressure level",
+          "Jupiter is mostly hydrogen and helium",
+          "Deep in the atmosphere, rising pressure and temperature compress the hydrogen gas into a liquid, with no sharp boundary",
+          "Scientists think that deeper still (perhaps halfway to the centre) hydrogen becomes electrically conducting like a metal",
+          "Something falling in from far away arrives at roughly Jupiter's escape velocity, about 59.5 km/s",
+          "The cloud layers are probably ammonia ice, then ammonium hydrosulfide, then water ice and vapour",
+          "NASA's Galileo probe entered Jupiter's atmosphere on 7 December 1995 at about 47.6 km/s",
+          "The Galileo probe stopped transmitting after about 58 minutes, as heat and pressure rose, at roughly 22–23 bar (depth to confirm)",
+          "How hot the gas in front of an entering object gets (Galileo heat-shield or plasma temperature)"
+        ],
+        "similar_videos": [
+          {
+            "title": "What If You Fell Into Jupiter?",
+            "channel": "What If",
+            "url": "https://www.youtube.com/watch?v=K3XgtgpxzoY",
+            "how_ours_differs": "15-minute long-form; ours is one 40-second continuous fall."
+          },
+          {
+            "title": "Falling Into Jupiter (Simulation)",
+            "channel": "Stargaze",
+            "url": "https://www.youtube.com/watch?v=fbn-tuYcScI",
+            "how_ours_differs": "Narrated simulation, 5 minutes; ours centres one mechanism (pressure turns gas to liquid) with a character and on-screen measurements."
+          },
+          {
+            "title": "What Would You See If You Fell Into Jupiter?",
+            "channel": "Rankwise Science",
+            "url": "https://www.youtube.com/watch?v=1BFmNpVMUm0",
+            "how_ours_differs": "Asks what you would see; ours asks what stops you."
+          },
+          {
+            "title": "What Actually Happens If You Try To Land On Jupiter",
+            "channel": "Flippo Explains",
+            "url": "https://www.youtube.com/watch?v=RCYyaNC56PA",
+            "how_ours_differs": "Long-form landing framing; ours is a Short whose payoff is that the sky becomes an ocean."
+          },
+          {
+            "title": "What If You Fell Into Jupiter? (From Cloud Tops to 4,000 GPa Metallic Hydrogen)",
+            "channel": "Future Capsule",
+            "url": "https://www.youtube.com/watch?v=MF5XDsHK8iU",
+            "how_ours_differs": "Covers the whole interior in 6 minutes; ours stops at the gas-to-liquid idea and anchors it on the 1995 probe."
+          },
+          {
+            "title": "Falling into Jupiter #shorts",
+            "channel": "BasicOfComplexity",
+            "url": "https://www.youtube.com/shorts/kPIKaNiW93g",
+            "public_views": 80,
+            "views_captured_at": "2026-12-12",
+            "how_ours_differs": "Same topic as a Short (no captions published, so the script could not be compared); ours uses real probe measurements and a single gas-to-liquid payoff."
+          }
+        ],
+        "originality_assessment": "The 'no surface' answer is the standard one, and several long-form videos give it. Our angle compresses it into one continuous 40-second fall, uses the real 1995 probe as evidence instead of guesswork, shows depth and time with the house Measure Line and Time Ticker, and ends on the reframe that the sky becomes an ocean.",
+        "difficulty": "medium",
+        "category": "space",
+        "scores": {
+          "curiosity": 5,
+          "visual_potential": 5,
+          "originality": 2,
+          "story_potential": 4,
+          "simplicity": 4,
+          "factual_reliability": 4,
+          "payoff_surprise": 4,
+          "source_availability": 5,
+          "similarity_to_existing": 2,
+          "production_complexity": 3
+        },
+        "total": 38,
+        "notes": "originality 2: the 'no surface' answer is well covered in long-form videos. similarity_to_existing 2: at least five videos ask the same question (searched 2026-12-12, list in similar_videos). Interior claims beyond the gas-to-liquid step are model-based, so they will be hedged ('scientists think')."
+      },
+      "status": "selected",
+      "added_at": "2026-12-12",
+      "keywords": [
+        "ball",
+        "behave",
+        "fall",
+        "find",
+        "gas",
+        "gets",
+        "hotter",
+        "jupiter",
+        "land",
+        "like",
+        "liquid",
+        "nothing",
+        "stop",
+        "thicker",
+        "until"
+      ],
+      "project": "jupiter-fall"
+    },
+    {
+      "idea": {
+        "id": "t0002",
+        "working_title": "The Probe We Dropped Into Jupiter",
+        "premise": "In 1995 NASA really dropped a probe into Jupiter, and following its fall shows what would happen to anything that goes in.",
+        "hook": "In 1995, we dropped a probe into Jupiter on purpose.",
+        "hook_category": "strange_discovery",
+        "curiosity_question": "What happened to the first probe we ever sent into Jupiter's clouds?",
+        "central_explanation": "The probe hit the atmosphere at about 47.6 km/s, braked by compressing the gas ahead of its heat shield, drifted down on a parachute taking measurements, and fell silent as heat and pressure rose.",
+        "payoff": "It never found a surface. After about an hour of sending data, the heat silenced it somewhere in the clouds.",
+        "visual_concept": "Follow one object: the probe's cone and heat shield streak in with a plasma trail. The shield drops away, the parachute opens, and the probe sinks through the cloud decks while Theo watches from the Measure Line alongside. The Time Ticker counts the minutes it survived.",
+        "why_interesting": "It is a true story, which answers the 'what if' with real measurements instead of speculation.",
+        "fact_check_needs": [
+          "Galileo probe atmospheric entry on 7 December 1995",
+          "Entry speed about 47.6 km/s",
+          "Peak deceleration during entry (in g)",
+          "Heat-shield or plasma temperature during entry",
+          "Data transmitted for about 58 minutes",
+          "Depth and pressure reached when contact was lost",
+          "What the probe found (winds, clouds, water) that surprised scientists"
+        ],
+        "similar_videos": [],
+        "originality_assessment": "Most Jupiter 'what if' videos speculate about a person. Telling it through the real probe is a less common framing, but probe-specific videos were not searched, so how unique it is remains unknown.",
+        "difficulty": "medium",
+        "category": "space",
+        "scores": {
+          "curiosity": 3,
+          "visual_potential": 4,
+          "originality": 4,
+          "story_potential": 4,
+          "simplicity": 4,
+          "factual_reliability": 5,
+          "payoff_surprise": 3,
+          "source_availability": 5,
+          "similarity_to_existing": 3,
+          "production_complexity": 3
+        },
+        "total": 38,
+        "notes": "similarity_to_existing capped at 3: probe-specific videos were not searched. production_complexity 3: needs a new hero asset (the probe, heat shield and parachute), built procedurally without agency insignia."
+      },
+      "status": "shortlisted",
+      "added_at": "2026-12-12",
+      "keywords": [
+        "1995",
+        "anything",
+        "cloud",
+        "dropped",
+        "ever",
+        "fall",
+        "first",
+        "following",
+        "goes",
+        "jupiter",
+        "nasa",
+        "probe",
+        "sent",
+        "show"
+      ],
+      "project": "jupiter-fall"
+    },
+    {
+      "idea": {
+        "id": "t0003",
+        "working_title": "Jupiter Isn't Really a Gas Planet",
+        "premise": "'Gas giant' suggests a cloud you could fly through, but most of what lies under Jupiter's clouds is compressed hydrogen that behaves like a liquid.",
+        "hook": "Jupiter is called a gas giant. That name is misleading.",
+        "hook_category": "misconception_reversal",
+        "curiosity_question": "If Jupiter is a gas giant, why couldn't you fly straight through it?",
+        "central_explanation": "Gravity compresses Jupiter's hydrogen so hard that below the clouds it behaves like a liquid, and scientists think deeper still it conducts electricity like a metal.",
+        "payoff": "Under the clouds, Jupiter is more like a planet-sized ocean of hydrogen than a ball of gas.",
+        "visual_concept": "Jupiter on a diorama stand, sliced open by the Cutaway Plane, with layers that change texture from wispy gas to rippling liquid to a glinting metal sheen. Theo walks the Scale Ladder down the slice.",
+        "why_interesting": "It flips a name everyone learned in school.",
+        "fact_check_needs": [
+          "Jupiter is mostly hydrogen and helium",
+          "Pressure compresses the hydrogen into a liquid below the atmosphere",
+          "Scientists think hydrogen becomes metallic perhaps halfway to the centre",
+          "Whether describing most of the interior as liquid or metallic is a fair simplification (model-dependent)"
+        ],
+        "similar_videos": [],
+        "originality_assessment": "The misconception framing is less common than the falling framing, but it was not searched specifically. The 'how much of Jupiter is liquid' wording depends on interior models, so it needs careful hedging.",
+        "difficulty": "low",
+        "category": "misconception",
+        "scores": {
+          "curiosity": 4,
+          "visual_potential": 4,
+          "originality": 3,
+          "story_potential": 3,
+          "simplicity": 3,
+          "factual_reliability": 3,
+          "payoff_surprise": 4,
+          "source_availability": 4,
+          "similarity_to_existing": 3,
+          "production_complexity": 4
+        },
+        "total": 35,
+        "notes": "similarity_to_existing capped at 3: not searched specifically. The payoff wording rests on model estimates, so factual_reliability is 3 and the claim must be presented as a simplified picture."
+      },
+      "status": "shortlisted",
+      "added_at": "2026-12-12",
+      "keywords": [
+        "behave",
+        "cloud",
+        "compressed",
+        "couldn",
+        "fly",
+        "gas",
+        "giant",
+        "hydrogen",
+        "isn",
+        "jupiter",
+        "lies",
+        "like",
+        "liquid",
+        "planet",
+        "straight",
+        "suggest"
+      ],
+      "project": "jupiter-fall"
+    },
+    {
+      "idea": {
+        "id": "t0004",
+        "working_title": "How Fast Would You Hit Jupiter?",
+        "premise": "Anything that falls in towards Jupiter arrives at about 60 km/s, and the atmosphere has to stop it within minutes.",
+        "hook": "Fall towards Jupiter and you'll hit it at 60 kilometres a second.",
+        "hook_category": "dangerous_situation",
+        "curiosity_question": "How do you stop when you hit air at 60 kilometres a second?",
+        "central_explanation": "Jupiter's gravity accelerates an infalling object to about its escape velocity, and the thin upper atmosphere brakes it by compressing gas in front of it into a glowing, superheated layer.",
+        "payoff": "The air does the braking: the probe we sent slowed from about 47.6 km/s to a gentle parachute drift within minutes.",
+        "visual_concept": "A Time Ticker race: Theo's capsule streaks down a Measure Line as the speed readout climbs, then a shock layer glows and the readout collapses, ending on a parachute.",
+        "why_interesting": "The numbers are extreme yet sourceable, and the braking mechanism is counter-intuitive.",
+        "fact_check_needs": [
+          "Jupiter escape velocity 59.5 km/s and what it implies for an object falling from far away",
+          "Galileo probe entry speed 47.6 km/s",
+          "Galileo probe peak deceleration and how long the braking took",
+          "Shock-layer or heat-shield temperature"
+        ],
+        "similar_videos": [],
+        "originality_assessment": "Speed-focused framing was not searched. It overlaps t0001's entry beat, so it works better as a scene than as a whole video.",
+        "difficulty": "medium",
+        "category": "physics",
+        "scores": {
+          "curiosity": 3,
+          "visual_potential": 4,
+          "originality": 3,
+          "story_potential": 3,
+          "simplicity": 4,
+          "factual_reliability": 3,
+          "payoff_surprise": 4,
+          "source_availability": 4,
+          "similarity_to_existing": 3,
+          "production_complexity": 4
+        },
+        "total": 35,
+        "notes": "factual_reliability 3: the deceleration and temperature figures are not yet verified at a primary source. similarity_to_existing capped at 3: not searched."
+      },
+      "status": "shortlisted",
+      "added_at": "2026-12-12",
+      "keywords": [
+        "air",
+        "anything",
+        "arrive",
+        "atmosphere",
+        "fall",
+        "fast",
+        "hit",
+        "jupiter",
+        "kilometre",
+        "minute",
+        "second",
+        "stop",
+        "toward",
+        "within"
+      ],
+      "project": "jupiter-fall"
+    }
+  ]
+}

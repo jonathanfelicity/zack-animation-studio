@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "schema": "qc",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "quality-control-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 2,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist. Representative subset of the checks in quality-control-director/references/qc-checklist.md."
+  },
+  "verdict": "fail",
+  "deliverable": "edit/demo-hammer-feather_vertical_1080.mp4",
+  "checks": [
+    {
+      "id": "data_valid",
+      "category": "data",
+      "severity": "blocker",
+      "status": "pass",
+      "automated": true,
+      "detail": "studio.py validate: 0 errors across all stage documents; warnings are missing media and unregistered sounds, expected in a fixture.",
+      "measured": {
+        "errors": 0,
+        "warnings": 28
+      }
+    },
+    {
+      "id": "approvals_valid",
+      "category": "data",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "Topic, script and storyboard approvals are still 'pending' in project.json; the style gate is not required (house style, no major deviation).",
+      "measured": {
+        "topic": "pending",
+        "script": "pending",
+        "storyboard": "pending",
+        "style": "not_required"
+      },
+      "fix": "production-manager: present each gated artifact to the user and record approvals with studio.py approve."
+    },
+    {
+      "id": "render_complete",
+      "category": "render",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "0 of 4 required scenes rendered: s01 0/168, s02 0/186, s03 0/312, s04 0/198 frames (all 'pending').",
+      "measured": {
+        "s01": [
+          0,
+          168
+        ],
+        "s02": [
+          0,
+          186
+        ],
+        "s03": [
+          0,
+          312
+        ],
+        "s04": [
+          0,
+          198
+        ]
+      },
+      "fix": "lighting-rendering: run the render stage for s01–s04 after scene_build."
+    },
+    {
+      "id": "aspect_resolution",
+      "category": "aspect",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "Deliverable edit/demo-hammer-feather_vertical_1080.mp4 does not exist, so resolution cannot be measured (a blocker that cannot run is a fail).",
+      "fix": "video-editor: export vertical_1080 after the render stage."
+    },
+    {
+      "id": "delivery_frame_count",
+      "category": "delivery",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "No deliverable to decode; expected 864 frames (timeline.total_frames).",
+      "measured": {
+        "expected_frames": 864,
+        "decoded_frames": null
+      },
+      "fix": "video-editor: export, then re-run QC."
+    },
+    {
+      "id": "narration_complete",
+      "category": "narration",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "narration.json lists 4 segments as 'ok', but none of the audio files exist in the fixture.",
+      "measured": {
+        "segments_ok": 4,
+        "files_found": 0
+      },
+      "fix": "elevenlabs-voice-director: generate narration (needs ELEVENLABS_API_KEY; Phase 5)."
+    },
+    {
+      "id": "licensing_assets",
+      "category": "licensing",
+      "severity": "major",
+      "status": "warn",
+      "automated": true,
+      "detail": "11 sound assets referenced by 12 cues are not in assets/registry.json; 2 needs listed in sound.json missing[]. Project is not monetized, so this is not a blocker.",
+      "measured": {
+        "unregistered_assets": 11,
+        "missing_needs": 2,
+        "monetized": false
+      },
+      "fix": "sound-designer: source or synthesise, then register every asset with its licence before assembly."
+    },
+    {
+      "id": "licensing_voice",
+      "category": "licensing",
+      "severity": "minor",
+      "status": "warn",
+      "automated": true,
+      "detail": "Voice licence unknown (plan not checked). Acceptable for a non-monetized draft; required before any monetized release.",
+      "measured": {
+        "plan": "unknown",
+        "commercial_use": "unknown"
+      },
+      "fix": "elevenlabs-voice-director: record the plan and terms check in narration.json license_check."
+    },
+    {
+      "id": "facts_sourced",
+      "category": "factual",
+      "severity": "major",
+      "status": "pass",
+      "automated": true,
+      "detail": "Claims c01–c04 all have sources and high confidence; every claim maps to at least one sentence.",
+      "measured": {
+        "claims": 4,
+        "unsourced": 0,
+        "low_confidence_unhedged": 0
+      }
+    },
+    {
+      "id": "audio_loudness",
+      "category": "audio",
+      "severity": "major",
+      "status": "skipped",
+      "automated": true,
+      "detail": "Skipped: no deliverable exists to measure. Must run once the video is exported."
+    }
+  ],
+  "summary": "NOT COMPLETE. Nothing has been rendered, narrated or exported yet, and the story and storyboard approvals are pending, so five blocker checks fail. Production data is valid and the script's claims are sourced.",
+  "recommendations": [
+    "production-manager: obtain story and storyboard approvals",
+    "elevenlabs-voice-director: generate narration and rebuild the timeline",
+    "blender-technical-artist → lighting-rendering: build and render s01–s04",
+    "sound-designer: source/register the 11 sound assets",
+    "video-editor: assemble vertical_1080, then re-run QC"
+  ],
+  "kind": "final"
+}

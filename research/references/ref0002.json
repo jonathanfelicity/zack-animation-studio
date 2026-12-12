@@ -1,0 +1,24 @@
+{
+  "id": "ref0002",
+  "url": "https://www.youtube.com/shorts/kPIKaNiW93g",
+  "webpage_url": "https://www.youtube.com/watch?v=kPIKaNiW93g",
+  "platform_id": "kPIKaNiW93g",
+  "extractor": "Youtube",
+  "title": "Falling into Jupiter #shorts",
+  "channel": "BasicOfComplexity",
+  "channel_url": "https://www.youtube.com/channel/UCHlaLu6JBxySlR-dizQaGPw",
+  "published_at": "2021-02-16",
+  "duration_s": 60,
+  "public_views": 80,
+  "public_likes": 5,
+  "captured_at": "2026-12-12",
+  "captured_at_utc": "2026-12-12T07:28:19Z",
+  "description": "What would it look like if we were to approach jupiter with our entire planet?\n\n#science #education #viral #video",
+  "tags": [
+    "#Senerio #Gravity"
+  ],
+  "aspect": "horizontal",
+  "note": "Public counts at capture time only. They say nothing about retention, swipe rate or watch time.",
+  "yt_dlp_version": "2026.11.23",
+  "transcript_source": "none"
+}

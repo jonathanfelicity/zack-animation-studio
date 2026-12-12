@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/vfx.schema.json",
+  "title": "VFX plan",
+  "description": "plans/vfx.json, written by visual-effects-artist. Times are scene-local seconds. Native Blender techniques first; every effect states its render cost.",
+  "type": "object",
+  "required": ["meta", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "effects"],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": { "$ref": "common.schema.json#/$defs/scene_id" },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "start_s", "end_s", "method", "purpose", "cost"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^s[0-9]{2}_fx[0-9]{2}$" },
+                "type": { "type": "string", "enum": ["smoke", "fire", "water", "particles", "dust", "sparks", "liquid", "explosion", "deformation", "transparency", "xray", "cross_section", "cutaway_plane", "exploded_view", "scientific_vis", "motion_trail", "ghost_trail", "impact", "shockwave", "glow", "measure_line", "scale_ladder", "time_ticker", "atmosphere_layer", "heat_haze"] },
+                "beat_id": { "$ref": "common.schema.json#/$defs/beat_id" },
+                "target": { "type": "string" },
+                "start_s": { "$ref": "common.schema.json#/$defs/seconds" },
+                "end_s": { "$ref": "common.schema.json#/$defs/positive_seconds" },
+                "method": { "type": "string", "enum": ["geometry_nodes", "particle_system", "shader", "compositor", "volume_shader", "mesh_animation", "boolean_clip", "baked_simulation", "grease_pencil", "card_sprites"] },
+                "recipe": { "type": "string", "description": "Recipe name from visual-effects-artist/references/vfx-recipes.md." },
+                "params": { "type": "object" },
+                "purpose": { "type": "string", "description": "What it explains or emphasises." },
+                "cost": { "type": "string", "enum": ["low", "medium", "high"], "description": "Render-time/memory cost on M5 24 GB." },
+                "fallback": { "type": "string", "description": "Cheaper alternative if the render budget is exceeded." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "schema": "vfx",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "visual-effects-artist",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "effects": []
+    },
+    {
+      "scene_id": "s02",
+      "effects": [
+        {
+          "id": "s02_fx01",
+          "type": "particles",
+          "beat_id": "s02.b2",
+          "target": "feather",
+          "start_s": 2.25,
+          "end_s": 5.85,
+          "method": "particle_system",
+          "recipe": "air_streaks",
+          "params": {
+            "count": 40,
+            "lifetime_frames": 12,
+            "direction": "+Z"
+          },
+          "purpose": "Make air resistance visible.",
+          "cost": "low"
+        },
+        {
+          "id": "s02_fx02",
+          "type": "ghost_trail",
+          "beat_id": "s02.b2",
+          "target": "feather",
+          "start_s": 2.25,
+          "end_s": 5.85,
+          "method": "geometry_nodes",
+          "recipe": "ghost_trail",
+          "params": {
+            "copies": 3,
+            "interval_frames": 6
+          },
+          "purpose": "Show the feather's slow zig-zag path.",
+          "cost": "low"
+        }
+      ]
+    },
+    {
+      "scene_id": "s03",
+      "effects": [
+        {
+          "id": "s03_fx01",
+          "type": "dust",
+          "beat_id": "s03.b2",
+          "target": "landing point",
+          "start_s": 9.4,
+          "end_s": 10.4,
+          "method": "particle_system",
+          "recipe": "regolith_puff",
+          "params": {
+            "count": 300,
+            "gravity_scale": 0.165,
+            "no_air_drag": true
+          },
+          "purpose": "One shared dust puff proves the simultaneous landing.",
+          "cost": "medium",
+          "fallback": "Pre-rendered card sprite puff."
+        }
+      ]
+    },
+    {
+      "scene_id": "s04",
+      "effects": [
+        {
+          "id": "s04_fx01",
+          "type": "measure_line",
+          "beat_id": "s04.b1",
+          "start_s": 0.25,
+          "end_s": 2.65,
+          "method": "mesh_animation",
+          "recipe": "measure_line",
+          "purpose": "Compare the two fall heights over time.",
+          "cost": "low"
+        },
+        {
+          "id": "s04_fx02",
+          "type": "atmosphere_layer",
+          "beat_id": "s04.b2",
+          "target": "earth",
+          "start_s": 3.0,
+          "end_s": 6.6,
+          "method": "shader",
+          "recipe": "rim_atmosphere",
+          "params": {
+            "color": "#7FB8FF",
+            "thickness": 0.02
+          },
+          "purpose": "Show the thin layer of air that made the difference.",
+          "cost": "low"
+        }
+      ]
+    }
+  ]
+}

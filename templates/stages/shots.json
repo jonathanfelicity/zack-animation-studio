@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "schema": "shots",
+    "version": 1,
+    "project": "example",
+    "created_by": "cinematography-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "sensor_width_mm": 36,
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "shots": [
+        {
+          "id": "s01_sh01",
+          "start_s": 0,
+          "end_s": 5.0,
+          "shot_size": "medium",
+          "angle": "eye_level",
+          "lens_mm": 35,
+          "movement": { "type": "push_in", "easing": "ease_in_out" },
+          "start": { "position": [0, -2.5, 1.5], "look_at": "<subject>", "lens_mm": 35 },
+          "end": { "position": [0, -1.8, 1.5], "look_at": "<subject>", "lens_mm": 35 },
+          "dof": { "enabled": true, "focus_target": "<subject>", "f_stop": 4 },
+          "composition": { "rule": "rule_of_thirds", "subject_screen_pos": [0.5, 0.35] },
+          "purpose": "<what this shot reveals or emphasises>"
+        }
+      ]
+    }
+  ]
+}

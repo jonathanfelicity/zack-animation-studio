@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "status": "UNTESTED against a real YouTube Studio export. Before the first import, open your export, compare its header row with the column lists below and edit them. Only exact header matches (case-insensitive, surrounding spaces ignored) are read; a metric whose column is absent is left empty, never estimated.",
+  "row_selector": {
+    "video_id_columns": ["Content", "Video"],
+    "title_columns": ["Video title", "Title"],
+    "total_row_markers": ["Total"]
+  },
+  "published_at": { "columns": ["Video publish time", "Publish time"], "type": "date" },
+  "metrics": {
+    "views": { "columns": ["Views"], "type": "int" },
+    "likes": { "columns": ["Likes"], "type": "int" },
+    "comments": { "columns": ["Comments added", "Comments"], "type": "int" },
+    "shares": { "columns": ["Shares"], "type": "int" },
+    "subscribers_gained": { "columns": ["Subscribers gained"], "type": "int", "note": "Studio's plain 'Subscribers' column is a net change (gained minus lost), so it is not mapped here by default." },
+    "avg_view_duration_s": { "columns": ["Average view duration"], "type": "duration" },
+    "avg_pct_viewed": { "columns": ["Average percentage viewed (%)"], "type": "percent" },
+    "viewed_vs_swiped_pct": { "columns": ["Stayed to watch (%)", "Viewed vs. swiped away (%)"], "type": "percent" }
+  },
+  "retention": {
+    "position_columns": ["Video position (%)"],
+    "position_unit": "percent",
+    "retention_columns": ["Absolute audience retention (%)", "Audience retention (%)"]
+  }
+}

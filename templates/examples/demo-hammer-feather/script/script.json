@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "schema": "script",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "script-writer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist. Estimates: 165 wpm (brisk) plus sentence pauses plus 0.6 s roll per scene."
+  },
+  "title": "The Hammer and the Feather",
+  "target_duration_s": 30,
+  "words_per_minute": 165,
+  "word_count": 75,
+  "estimated_duration_s": 30.93,
+  "voice_direction": {
+    "persona": "curious, warm, slightly conspiratorial",
+    "pace": "brisk",
+    "energy": "curious",
+    "notes": "Playful set-up; let the Moon line land with a hint of wonder. No hype."
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "purpose": "hook",
+      "sentences": [
+        {
+          "id": "s01.1",
+          "text": "Drop a hammer and a feather at the same time.",
+          "emphasis": [
+            "same"
+          ],
+          "pause_after_s": 0.25,
+          "delivery": "playful, inviting",
+          "visual_hint": "Theo raises a hammer and a feather into frame"
+        },
+        {
+          "id": "s01.2",
+          "text": "Which one hits the ground first?",
+          "emphasis": [
+            "first"
+          ],
+          "delivery": "genuine question",
+          "visual_hint": "Theo glances between the two, eyebrows raised; camera pushes in"
+        }
+      ],
+      "word_count": 16,
+      "estimated_duration_s": 6.07
+    },
+    {
+      "id": "s02",
+      "purpose": "setup",
+      "sentences": [
+        {
+          "id": "s02.1",
+          "text": "On Earth, the feather loses.",
+          "emphasis": [
+            "loses"
+          ],
+          "pause_after_s": 0.3,
+          "delivery": "matter-of-fact",
+          "visual_hint": "Both released; hammer drops, feather drifts"
+        },
+        {
+          "id": "s02.2",
+          "text": "Air pushes back on it far more than on the hammer.",
+          "emphasis": [
+            "Air"
+          ],
+          "visual_hint": "Air-flow streaks and a Ghost Trail on the feather; hammer thuds into the lawn"
+        }
+      ],
+      "word_count": 16,
+      "estimated_duration_s": 6.12
+    },
+    {
+      "id": "s03",
+      "purpose": "reveal",
+      "sentences": [
+        {
+          "id": "s03.1",
+          "text": "But in 1971, an astronaut tried it on the Moon, where there is almost no air.",
+          "emphasis": [
+            "Moon"
+          ],
+          "pause_after_s": 0.35,
+          "delivery": "building",
+          "visual_hint": "Crane down from the stars to an anonymous astronaut holding both objects"
+        },
+        {
+          "id": "s03.2",
+          "text": "Both fell side by side and landed at the same instant.",
+          "emphasis": [
+            "same"
+          ],
+          "delivery": "wonder",
+          "visual_hint": "Slow-motion side-by-side fall; one shared dust puff on landing"
+        }
+      ],
+      "word_count": 27,
+      "estimated_duration_s": 10.17
+    },
+    {
+      "id": "s04",
+      "purpose": "resolution",
+      "sentences": [
+        {
+          "id": "s04.1",
+          "text": "Gravity pulls on everything the same way.",
+          "emphasis": [
+            "everything"
+          ],
+          "pause_after_s": 0.35,
+          "visual_hint": "Measure Line and two identical Ghost Trails compare the falls"
+        },
+        {
+          "id": "s04.2",
+          "text": "Air was the only thing holding the feather back.",
+          "emphasis": [
+            "only"
+          ],
+          "delivery": "warm, landing",
+          "visual_hint": "Pull out to Earth over the lunar horizon, its thin blue atmosphere glowing"
+        }
+      ],
+      "word_count": 16,
+      "estimated_duration_s": 6.17
+    }
+  ],
+  "claims": [
+    {
+      "id": "c01",
+      "text": "Apollo 15 commander David Scott dropped a hammer and a falcon feather on the Moon in 1971 and they landed together.",
+      "sentence_ids": [
+        "s03.1",
+        "s03.2"
+      ],
+      "source": "NASA Apollo 15 mission records (Apollo Lunar Surface Journal)",
+      "confidence": "high",
+      "hedged": false,
+      "ledger_id": "lc01"
+    },
+    {
+      "id": "c02",
+      "text": "Without air resistance, all objects fall with the same acceleration regardless of mass.",
+      "sentence_ids": [
+        "s04.1"
+      ],
+      "source": "Physics textbook consensus (equivalence of gravitational and inertial mass)",
+      "confidence": "high",
+      "hedged": false,
+      "ledger_id": "lc02"
+    },
+    {
+      "id": "c03",
+      "text": "The Moon has no substantial atmosphere.",
+      "sentence_ids": [
+        "s03.1"
+      ],
+      "source": "NASA Moon fact sheet",
+      "confidence": "high",
+      "hedged": false,
+      "ledger_id": "lc03"
+    },
+    {
+      "id": "c04",
+      "text": "On Earth, air resistance slows a feather far more than a hammer.",
+      "sentence_ids": [
+        "s02.2"
+      ],
+      "source": "Physics textbook consensus (drag relative to weight)",
+      "confidence": "high",
+      "hedged": false,
+      "ledger_id": "lc04"
+    }
+  ],
+  "pronunciations": []
+}

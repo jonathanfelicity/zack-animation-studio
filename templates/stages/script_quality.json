@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "schema": "script_quality",
+    "version": 1,
+    "project": "example",
+    "created_by": "script-quality-checker",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "script_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "metrics": {
+    "words": 0,
+    "sentences": 0,
+    "avg_sentence_words": 0,
+    "max_sentence_words": 0,
+    "first_sentence_words": 0,
+    "estimated_duration_s": 0
+  },
+  "flags": [],
+  "rubric": {
+    "hook_strength": 1,
+    "clarity": 1,
+    "curiosity": 1,
+    "story_progression": 1,
+    "visualizability": 1,
+    "factual_accuracy": 1,
+    "payoff": 1,
+    "natural_narration": 1
+  },
+  "variants": [],
+  "scored_by": "checker_only",
+  "verdict": "fail",
+  "summary": "<not checked yet: run scripts/qc/check_script.py>"
+}

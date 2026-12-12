@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "description": "Render presets tuned for an Apple M5 with 24 GB unified memory. Every preset renders a PNG sequence with overwrite off and placeholders on, so an interrupted render resumes (scripts/rendering/render_scene.py). Frame times were measured on this machine on 2026-12-12 (presets.<name>.measured, from scripts/rendering/benchmark.py on a synthetic diorama scene). Re-measure on a real scene with `benchmark.py --blend projects/<slug>/scenes/sNN.blend` before promising a render time.",
+  "common": {
+    "output": {
+      "file_format": "PNG",
+      "color_mode": "RGB",
+      "color_depth": "8",
+      "compression": 15
+    },
+    "use_overwrite": false,
+    "use_placeholder": true,
+    "use_persistent_data": true
+  },
+  "key_notes": {
+    "use_persistent_data": "Maps to scene.render.use_persistent_data (renamed from persistent_data so the key matches the Blender property).",
+    "compute_device_type": "Not a scene property and not saved in .blend files: it is the Cycles add-on user preference preferences.addons['cycles'].preferences.compute_device_type, and --factory-startup resets it to factory defaults. Measured 2026-12-12 on this M5 under --factory-startup: type METAL, device list empty until get_devices(), then the GPU enabled. The build/render script must set it to METAL, call get_devices() and enable the GPU at runtime on every run, never relying on the default. The preset value only tells the script what to set.",
+    "texture_limit_render": "Cycles-only: maps to scene.cycles.texture_limit_render. EEVEE has no render-time texture limit, so textures are capped at 4096 px at asset intake for every engine.",
+    "measured": "benchmark.py renders frames 1..N of one scene per preset through the same Blender job as render_scene.py. first_frame_s includes shader compilation and scene sync (paid once per scene per Blender process); steady_s_per_frame is the mean of frames 2..N. Two runs on 2026-12-12 agreed within 10% for Workbench and EEVEE; cycles_final measured 8.6 and 6.4 s/frame, because other studio jobs shared the GPU during the first run. Rough budget for a 30 s Short (900 frames): workbench_layout ~0.5 min, eevee_preview ~2 min, eevee_final ~13 min, cycles_final ~1.6-2.2 h, plus ~2-3 s Blender start-up and one first frame per scene. Peak memory is the Blender process's maximum resident size (os.wait4), so GPU memory shared through unified memory is included only as mapped."
+  },
+  "presets": {
+    "workbench_layout": {
+      "purpose": "Blocking/animatic: checks timing, framing and motion in seconds per scene.",
+      "engine": "BLENDER_WORKBENCH",
+      "resolution_percentage": 50,
+      "eevee": null,
+      "cycles": null,
+      "measured": {
+        "date": "2026-12-12",
+        "scene": "synthetic bench scene (scripts/rendering/bench_scene.py --kind bench, 1080x1920)",
+        "machine": "Apple M5, macOS 27.2.1",
+        "output": "540x960",
+        "device": "METAL",
+        "frames": 4,
+        "first_frame_s": 0.179,
+        "steady_s_per_frame": 0.032,
+        "peak_memory_mb": 372.0,
+        "method": "scripts/rendering/benchmark.py: frames 1..N through the render_scene job; steady = mean of frames 2..N"
+      }
+    },
+    "eevee_preview": {
+      "purpose": "Default review render. Fast, good enough for storyboard/animation approval.",
+      "engine": "BLENDER_EEVEE",
+      "resolution_percentage": 50,
+      "eevee": {
+        "taa_render_samples": 16,
+        "use_raytracing": false,
+        "use_shadows": true,
+        "volumetric_tile_size": "16"
+      },
+      "cycles": null,
+      "measured": {
+        "date": "2026-12-12",
+        "scene": "synthetic bench scene (scripts/rendering/bench_scene.py --kind bench, 1080x1920)",
+        "machine": "Apple M5, macOS 27.2.1",
+        "output": "540x960",
+        "device": "METAL",
+        "frames": 4,
+        "first_frame_s": 0.284,
+        "steady_s_per_frame": 0.126,
+        "peak_memory_mb": 396.0,
+        "method": "scripts/rendering/benchmark.py: frames 1..N through the render_scene job; steady = mean of frames 2..N"
+      }
+    },
+    "eevee_final": {
+      "purpose": "House default for delivery. Stylised look renders reliably and fast on Metal.",
+      "engine": "BLENDER_EEVEE",
+      "resolution_percentage": 100,
+      "eevee": {
+        "taa_render_samples": 64,
+        "use_raytracing": true,
+        "use_shadows": true,
+        "volumetric_tile_size": "8"
+      },
+      "cycles": null,
+      "measured": {
+        "date": "2026-12-12",
+        "scene": "synthetic bench scene (scripts/rendering/bench_scene.py --kind bench, 1080x1920)",
+        "machine": "Apple M5, macOS 27.2.1",
+        "output": "1080x1920",
+        "device": "METAL",
+        "frames": 4,
+        "first_frame_s": 1.009,
+        "steady_s_per_frame": 0.88,
+        "peak_memory_mb": 494.0,
+        "method": "scripts/rendering/benchmark.py: frames 1..N through the render_scene job; steady = mean of frames 2..N"
+      }
+    },
+    "cycles_final": {
+      "purpose": "Hero shots that need accurate GI, caustics or glass. Use per scene, not by default.",
+      "engine": "CYCLES",
+      "resolution_percentage": 100,
+      "eevee": null,
+      "cycles": {
+        "device": "GPU",
+        "compute_device_type": "METAL",
+        "texture_limit_render": "4096",
+        "samples": 128,
+        "adaptive_threshold": 0.02,
+        "use_denoising": true,
+        "denoiser": "OPENIMAGEDENOISE",
+        "max_bounces": 8,
+        "tile_size": 1024
+      },
+      "measured": {
+        "date": "2026-12-12",
+        "scene": "synthetic bench scene (scripts/rendering/bench_scene.py --kind bench, 1080x1920)",
+        "machine": "Apple M5, macOS 27.2.1",
+        "output": "1080x1920",
+        "device": "METAL",
+        "frames": 4,
+        "first_frame_s": 7.833,
+        "steady_s_per_frame": 6.376,
+        "peak_memory_mb": 3530.0,
+        "method": "scripts/rendering/benchmark.py: frames 1..N through the render_scene job; steady = mean of frames 2..N"
+      }
+    }
+  },
+  "deliveries": {
+    "vertical_1080": {
+      "aspect": "vertical",
+      "width": 1080,
+      "height": 1920
+    },
+    "horizontal_1080": {
+      "aspect": "horizontal",
+      "width": 1920,
+      "height": 1080
+    },
+    "vertical_4k": {
+      "aspect": "vertical",
+      "width": 2160,
+      "height": 3840,
+      "note": "Only with eevee_final after a timing test; expect ~4x the frame time of 1080."
+    },
+    "horizontal_4k": {
+      "aspect": "horizontal",
+      "width": 3840,
+      "height": 2160,
+      "note": "As above."
+    }
+  }
+}

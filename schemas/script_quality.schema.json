@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/script_quality.schema.json",
+  "title": "Script quality report",
+  "description": "script/quality_report.json, written by script-quality-checker. Automated metrics plus rubric scores for the selected script and any variants. Verdict feeds the script gate.",
+  "type": "object",
+  "required": [
+    "meta",
+    "script_hash",
+    "metrics",
+    "flags",
+    "rubric",
+    "verdict",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "script_hash": {
+      "$ref": "common.schema.json#/$defs/sha256",
+      "description": "sha256 of script/script.json that was checked."
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "words",
+        "sentences",
+        "avg_sentence_words",
+        "max_sentence_words",
+        "first_sentence_words",
+        "estimated_duration_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sentences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avg_sentence_words": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_sentence_words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_sentence_words": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_sentence_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "estimated_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "words_per_second": {
+          "type": "number",
+          "minimum": 0
+        },
+        "readability_grade": {
+          "type": "number",
+          "description": "Approximate US grade level (Flesch–Kincaid)."
+        },
+        "unsupported_claim_sentences": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "description": "Per-sentence findings from the automated checker.",
+      "items": {
+        "type": "object",
+        "required": [
+          "sentence_id",
+          "rule",
+          "severity",
+          "detail"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sentence_id": {
+            "$ref": "common.schema.json#/$defs/sentence_id"
+          },
+          "rule": {
+            "type": "string",
+            "enum": [
+              "too_long",
+              "banned_phrase",
+              "filler",
+              "repeated_transition",
+              "greeting_or_cta",
+              "unhedged_low_confidence",
+              "claim_not_in_ledger",
+              "claim_unverified",
+              "number_not_tts_friendly",
+              "abstract_no_visual",
+              "passive_unclear_subject",
+              "jargon_unexplained",
+              "duplicate_idea"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "description": "1–5 scores (script-quality-checker/references/rubric.md).",
+      "required": [
+        "hook_strength",
+        "clarity",
+        "curiosity",
+        "story_progression",
+        "visualizability",
+        "factual_accuracy",
+        "payoff",
+        "natural_narration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hook_strength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "clarity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "curiosity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "story_progression": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "visualizability": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "factual_accuracy": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "payoff": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "natural_narration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "total",
+          "notes"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "scored_by": {
+      "type": "string",
+      "enum": [
+        "checker_only",
+        "checker_and_script_critic"
+      ]
+    },
+    "verdict": {
+      "$ref": "common.schema.json#/$defs/verdict"
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "pass",
+              "pass_with_warnings"
+            ]
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "then": {
+        "properties": {
+          "flags": {
+            "not": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "severity": {
+                    "const": "blocker"
+                  }
+                },
+                "required": [
+                  "severity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

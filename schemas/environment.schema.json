@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/environment.schema.json",
+  "title": "Environment definition",
+  "description": "assets/environments/<id>/environment.json (library) or an inline definition inside design/environments.json. Owned by environment-designer.",
+  "type": "object",
+  "required": ["id", "name", "category", "style", "description", "build", "world"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
+    "id": { "$ref": "common.schema.json#/$defs/asset_id" },
+    "name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["space", "planet_surface", "atmosphere", "interior", "exterior_urban", "nature", "underwater", "microscopic", "body_interior", "abstract", "studio"]
+    },
+    "style": { "type": "string", "enum": ["stylized", "realistic", "hybrid"] },
+    "description": { "type": "string" },
+    "status": { "type": "string", "enum": ["concept", "recipe_ready", "production_ready"] },
+    "build": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string", "enum": ["procedural_bpy", "geometry_nodes", "library_blend", "hdri_plus_props", "mixed"] },
+        "recipe": { "type": "string", "description": "Recipe name from environment-designer/references/procedural-recipes.md, or a module in scripts/blender/environments/." },
+        "params": { "type": "object", "description": "Recipe parameters (seed, scale, colours...)." },
+        "blend_file": { "$ref": "common.schema.json#/$defs/rel_path" },
+        "seed": { "type": "integer" }
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["sky_texture", "hdri", "gradient", "solid", "starfield"] },
+        "strength": { "type": "number", "minimum": 0 },
+        "colors": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/color_hex" } },
+        "hdri_asset": { "$ref": "common.schema.json#/$defs/asset_id" },
+        "params": { "type": "object" }
+      }
+    },
+    "atmosphere": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["none", "mist_pass", "world_volume", "local_volume", "fog_cards"] },
+        "density": { "type": "number", "minimum": 0 },
+        "color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "notes": { "type": "string" }
+      }
+    },
+    "scale_m": { "type": "number", "exclusiveMinimum": 0, "description": "Approximate playable extent in metres." },
+    "palette": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/color_hex" } },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/asset_id" },
+          "description": { "type": "string" },
+          "source": { "type": "string", "enum": ["procedural", "library", "new_asset"] },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "hero_areas": { "type": "array", "items": { "type": "string" }, "description": "Places the camera is expected to look at; detail budget goes here." },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "heavy_features": { "type": "array", "items": { "type": "string" } },
+        "est_memory_gb": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "license": { "$ref": "common.schema.json#/$defs/license" }
+  }
+}

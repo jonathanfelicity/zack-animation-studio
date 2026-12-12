@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/build_report.schema.json",
+  "title": "Scene build report",
+  "description": "scenes/build_report.json, written by the blender-technical-artist build script. .blend files are build artefacts; the JSON plans are the source of truth.",
+  "type": "object",
+  "required": [
+    "meta",
+    "blender_version",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "blender_version": {
+      "type": "string"
+    },
+    "plan_hashes": {
+      "type": "object",
+      "description": "sha256 of every plan file the build consumed.",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/sha256"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "status",
+          "blend_file",
+          "frame_start",
+          "frame_end"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_built",
+              "ok",
+              "warnings",
+              "failed"
+            ]
+          },
+          "blend_file": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "frame_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frame_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "passes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "environment",
+                    "characters",
+                    "props",
+                    "animation",
+                    "camera",
+                    "lighting",
+                    "render_settings",
+                    "validate"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "warnings",
+                    "failed",
+                    "skipped"
+                  ]
+                },
+                "duration_s": {
+                  "$ref": "common.schema.json#/$defs/seconds"
+                },
+                "messages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "objects": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "meshes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cameras": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lights": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "armatures": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "triangles": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "missing": {
+            "type": "array",
+            "description": "Storyboard items not present in the built scene.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preview": {
+            "$ref": "common.schema.json#/$defs/rel_path",
+            "description": "Still or viewport capture for review."
+          },
+          "built_at": {
+            "$ref": "common.schema.json#/$defs/datetime"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/lighting.schema.json",
+  "title": "Lighting plan",
+  "description": "plans/lighting.json, written by lighting-rendering. Presets are defined in lighting-rendering/references/lighting-recipes.md and implemented in scripts/blender (Phase 4).",
+  "type": "object",
+  "required": [
+    "meta",
+    "render_preset",
+    "color_management",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "render_preset": {
+      "type": "string",
+      "description": "Key in config/render_presets.json."
+    },
+    "color_management": {
+      "type": "object",
+      "required": [
+        "view_transform"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "view_transform": {
+          "type": "string",
+          "description": "e.g. AgX, Standard, Filmic. Verified against the installed Blender at build time."
+        },
+        "look": {
+          "type": "string"
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "gamma": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "preset"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "house_three_point",
+              "space_hard_sun",
+              "planet_atmosphere",
+              "interior_soft",
+              "night_exterior",
+              "underwater",
+              "body_interior_glow",
+              "studio_void",
+              "dramatic_silhouette"
+            ]
+          },
+          "lights": {
+            "type": "array",
+            "description": "Overrides or additions to the preset rig.",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "key",
+                    "fill",
+                    "rim",
+                    "kick",
+                    "practical",
+                    "bounce",
+                    "sun",
+                    "accent"
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "SUN",
+                    "AREA",
+                    "SPOT",
+                    "POINT"
+                  ]
+                },
+                "energy": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "color": {
+                  "$ref": "common.schema.json#/$defs/color_hex"
+                },
+                "direction": {
+                  "type": "string",
+                  "description": "Plain-language placement, e.g. 'camera left, 45° up'."
+                },
+                "location": {
+                  "$ref": "common.schema.json#/$defs/vec3"
+                },
+                "rotation_deg": {
+                  "$ref": "common.schema.json#/$defs/vec3"
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "shadow_soft_size": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "angle_deg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 180,
+                  "description": "Sun angular diameter; controls shadow softness for SUN lights."
+                }
+              }
+            }
+          },
+          "world_strength": {
+            "type": "number",
+            "minimum": 0
+          },
+          "volumetrics": {
+            "type": "boolean"
+          },
+          "animated_lighting": {
+            "type": "string",
+            "description": "Light changes over the scene, e.g. 'key fades to red by 4s'."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

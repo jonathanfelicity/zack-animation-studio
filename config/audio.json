@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "Mix and loudness defaults used by sound-designer and video-editor. Platform targets are the commonly cited normalisation references; platforms change them without notice, so treat as defaults.",
+  "master": { "target_lufs": -14, "true_peak_dbtp": -1.0, "lra": 11 },
+  "narration": { "target_lufs": -16, "highpass_hz": 80, "deesser": false },
+  "music": { "bed_db_under_narration": -20, "solo_db": -6 },
+  "ducking": { "enabled": true, "threshold": 0.05, "ratio": 8, "attack_ms": 20, "release_ms": 350 },
+  "sfx": { "default_gain_db": -6, "transition_whoosh_db": -10 },
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": { "name": "aac", "bitrate": "192k" }
+}

@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "schema": "story",
+    "version": 1,
+    "project": "example",
+    "created_by": "story-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "title": "<title>",
+  "logline": "<one sentence: who or what, the situation, what is at stake>",
+  "central_concept": "<the single question this video answers>",
+  "format": "short",
+  "target_duration_s": 60,
+  "audience": "<audience>",
+  "tone": ["curious"],
+  "hook": {
+    "text": "<first spoken line, max 12 words>",
+    "type": "direct_question",
+    "visual": "<moving first-second visual: subject + motion + camera>",
+    "alternatives": []
+  },
+  "structure": {
+    "model": "mystery_reveal",
+    "acts": [
+      { "name": "<act 1>", "purpose": "<purpose>", "approx_share": 0.3 },
+      { "name": "<act 2>", "purpose": "<purpose>", "approx_share": 0.7 }
+    ]
+  },
+  "scene_progression": [
+    { "order": 1, "summary": "<beat>", "purpose": "hook", "tension": 4, "visual_idea": "<visual event>" },
+    { "order": 2, "summary": "<beat>", "purpose": "escalation", "tension": 7, "visual_idea": "<visual event>" },
+    { "order": 3, "summary": "<beat>", "purpose": "resolution", "tension": 3, "visual_idea": "<visual event>" }
+  ],
+  "open_loops": [],
+  "climax": { "description": "<climax>", "visual": "<climax visual>" },
+  "ending": { "type": "payoff", "description": "<ending>", "final_line": "<final line>" },
+  "narration_draft": "<full rough narration, about 155 words per minute of target duration>",
+  "science": { "key_facts": [], "uncertainties": [], "dramatic_licence": [] },
+  "feasibility": { "risk": "low", "notes": "<notes>", "needs_new_assets": [] }
+}

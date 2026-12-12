@@ -1,0 +1,33 @@
+{
+  "id": "ref0001",
+  "url": "https://www.youtube.com/watch?v=oYEgdZ3iEKA",
+  "webpage_url": "https://www.youtube.com/watch?v=oYEgdZ3iEKA",
+  "platform_id": "oYEgdZ3iEKA",
+  "extractor": "Youtube",
+  "title": "Apollo 15 Hammer-Feather Drop",
+  "channel": "NASA Solar System",
+  "channel_url": "https://www.youtube.com/channel/UCZZl9m3dGpm2teFlrImny-Q",
+  "published_at": "2015-07-20",
+  "duration_s": 83,
+  "public_views": 869134,
+  "public_likes": 8556,
+  "public_comments": 1600,
+  "captured_at": "2026-12-12",
+  "captured_at_utc": "2026-12-12T01:25:14Z",
+  "description": "At the end of the last Apollo 15 moon walk, Commander David Scott (pictured above) performed a live demonstration for the television cameras. He held out a geologic hammer and a feather and dropped them at the same time. Because they were essentially in a vacuum, there was no air resistance and the feather fell at the same rate as the hammer, as Galileo had concluded hundreds of years before - all objects released together fall at the same rate regardless of mass.",
+  "tags": [
+    "Apollo Program (Space Program)",
+    "Apollo 15 (Space Mission)",
+    "Galileo Galilei (Academic)",
+    "Human Spaceflight (Rocket Function)",
+    "Moon (Celestial Object With Coordinate System)"
+  ],
+  "aspect": "horizontal",
+  "note": "Public counts at capture time only. They say nothing about retention, swipe rate or watch time.",
+  "yt_dlp_version": "2026.11.23",
+  "transcript_source": "auto_captions",
+  "caption_language": "en",
+  "transcript_vtt": "research/transcripts/ref0001.vtt",
+  "transcript_file": "research/transcripts/ref0001.txt",
+  "transcript_lines": 28
+}

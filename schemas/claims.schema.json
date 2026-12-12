@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/claims.schema.json",
+  "title": "Claim ledger",
+  "description": "research/claims.json, written by fact-checking-researcher. Every factual claim the video may make, with evidence. A script cannot pass QC while any claim it uses is low-confidence and unhedged, disputed without disclosure, or still needs verification.",
+  "type": "object",
+  "required": ["meta", "topic", "claims", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "topic": { "type": "string" },
+    "status": { "type": "string", "enum": ["in_progress", "ready", "blocked"], "description": "ready = every claim that will be used has adequate evidence." },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "sources", "confidence", "disputed", "needs_verification", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^lc[0-9]{2,3}$" },
+          "claim": { "type": "string", "minLength": 5 },
+          "kind": { "type": "string", "enum": ["established_fact", "measurement", "scientific_consensus", "model_estimate", "simplification", "speculation"], "description": "simplification/speculation must be signalled in the narration." },
+          "sources": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/source_ref" } },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "disputed": { "type": "boolean" },
+          "dispute_note": { "type": "string" },
+          "needs_verification": { "type": "boolean" },
+          "simplification_note": { "type": "string", "description": "How the narration simplifies the literal science." },
+          "safe_wording": { "type": "string", "description": "Wording the script may use without overstating." },
+          "verified_by": { "type": "string", "enum": ["researcher", "fact_checker_subagent", "both"] }
+        },
+        "allOf": [
+          { "if": { "properties": { "kind": { "enum": ["established_fact", "measurement", "scientific_consensus"] } } }, "then": { "properties": { "sources": { "minItems": 1 } } } },
+          { "if": { "properties": { "disputed": { "const": true } } }, "then": { "required": ["dispute_note"] } }
+        ]
+      }
+    },
+    "unresolved_questions": { "type": "array", "items": { "type": "string" } },
+    "source_library_ids": { "type": "array", "items": { "type": "string" }, "description": "Ids in research/source-library/sources.json reused here." }
+  },
+  "if": { "properties": { "status": { "const": "ready" } }, "required": ["status"] },
+  "then": {
+    "properties": {
+      "claims": { "not": { "contains": { "type": "object", "properties": { "needs_verification": { "const": true } }, "required": ["needs_verification"] } } }
+    }
+  }
+}

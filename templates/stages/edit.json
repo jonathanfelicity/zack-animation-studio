@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "schema": "edit",
+    "version": 1,
+    "project": "example",
+    "created_by": "video-editor",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "outputs": [
+    {
+      "name": "vertical_1080",
+      "file": "edit/example_vertical_1080.mp4",
+      "aspect": "vertical",
+      "resolution": {
+        "width": 1080,
+        "height": 1920
+      },
+      "fps": 30,
+      "video_codec": "libx264",
+      "audio_codec": "aac",
+      "crf": 18,
+      "status": "pending"
+    }
+  ],
+  "clips": [
+    {
+      "scene_id": "s01",
+      "file": "render/clips/s01.mov"
+    }
+  ],
+  "audio": {
+    "narration": [],
+    "sound_timeline": "sound/sound.json",
+    "mix_file": "sound/stems/master.wav",
+    "programme_source": "master_mix",
+    "loudnorm": {
+      "target_lufs": -14,
+      "true_peak_dbtp": -1.0,
+      "lra": 11,
+      "two_pass": true
+    }
+  },
+  "captions": {
+    "enabled": true,
+    "srt_file": "edit/captions/example.srt",
+    "burn_in": true,
+    "method": "blender_overlay",
+    "source": "elevenlabs_alignment"
+  },
+  "ffmpeg_commands": []
+}

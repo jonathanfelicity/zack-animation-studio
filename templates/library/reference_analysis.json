@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "schema": "reference_analysis",
+    "version": 1,
+    "created_by": "reference-video-analyst",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "id": "ref0001",
+  "url": "<https://...>",
+  "title": "<video title>",
+  "channel": "<channel>",
+  "captured_at": "2026-01-01",
+  "transcript_source": "none",
+  "hook": {
+    "basis": "assumed",
+    "first_sentence": "<first sentence>",
+    "first_frame": "<first frame>",
+    "first_second": "<first second>",
+    "categories": [
+      "hypothetical_scenario"
+    ],
+    "curiosity_gap": "<gap>",
+    "why_it_works": "<mechanism>"
+  },
+  "script": {
+    "basis": "assumed",
+    "words": 0,
+    "sentences": 0,
+    "spoken_duration_s": 0,
+    "words_per_second": 0,
+    "central_ideas": 1,
+    "progression": [],
+    "payoff": "<payoff>",
+    "ending": "<ending>"
+  },
+  "shots": [],
+  "editing": {
+    "basis": "assumed"
+  },
+  "sound": {
+    "basis": "assumed"
+  },
+  "lessons": [
+    "<repeatable, generic principle>"
+  ],
+  "confidence": "low"
+}

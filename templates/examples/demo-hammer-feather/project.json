@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "schema": "project",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "studio.py",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "notes": "Illustrative example fixture (Phase 1). Stage states are not tracked for the example; only the documents are."
+  },
+  "slug": "demo-hammer-feather",
+  "title": "The Hammer and the Feather",
+  "brief": {
+    "request": "Make a 30-second vertical explainer about the hammer and feather drop on the Moon.",
+    "topic": "Why a hammer and a feather fall together on the Moon",
+    "duration_target_s": 30,
+    "aspect": "vertical",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "language": "en",
+    "audience": "Curious general audience, 13+",
+    "tone": "curious, playful, precise",
+    "platforms": [
+      "youtube_shorts",
+      "tiktok",
+      "instagram_reels"
+    ],
+    "monetized": false
+  },
+  "settings": {
+    "render_preset": "eevee_preview",
+    "voice_profile": "narrator_default",
+    "house_style_version": 1,
+    "captions": true
+  },
+  "stages": {
+    "brief": {
+      "status": "done",
+      "attempts": 1
+    },
+    "story": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "script": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "storyboard": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "narration": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "characters": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "environments": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "shots": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "animation": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "lighting": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "scene_build": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "sound": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "render": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "assembly": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "qc": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "final": {
+      "status": "pending",
+      "attempts": 0
+    }
+  },
+  "approvals": {
+    "topic": {
+      "status": "pending"
+    },
+    "script": {
+      "status": "pending"
+    },
+    "storyboard": {
+      "status": "pending"
+    },
+    "style": {
+      "status": "pending"
+    },
+    "final": {
+      "status": "pending"
+    }
+  }
+}

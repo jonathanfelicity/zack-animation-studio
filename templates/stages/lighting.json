@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "schema": "lighting",
+    "version": 1,
+    "project": "example",
+    "created_by": "lighting-rendering",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "render_preset": "eevee_preview",
+  "color_management": { "view_transform": "AgX", "look": "AgX - Punchy", "exposure": 0, "gamma": 1 },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "preset": "house_three_point",
+      "lights": [
+        { "role": "key", "type": "AREA", "energy": 500, "color": "#FFD8B0", "direction": "<camera left, 45° around, 35° up>", "size": 1.5 }
+      ],
+      "world_strength": 0.4,
+      "volumetrics": false,
+      "notes": "<mood from the storyboard and why this preset>"
+    }
+  ]
+}

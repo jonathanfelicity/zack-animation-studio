@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/hooks.schema.json",
+  "title": "Hook candidates",
+  "description": "story/hooks.json, written by hook-architect (invoked by story-director). At least three distinct opening candidates, evaluated, with the selection. The selected text becomes story.json hook.text.",
+  "type": "object",
+  "required": ["meta", "candidates", "selected_id", "rationale"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "candidates": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "category", "device", "first_frame", "curiosity_mechanism", "visual_possibility", "information_revealed", "information_withheld", "weakness", "scores"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^h[0-9]{1,2}$" },
+          "text": { "type": "string", "minLength": 3, "maxLength": 120 },
+          "category": { "$ref": "common.schema.json#/$defs/hook_category" },
+          "device": { "type": "string", "enum": ["impossible_premise", "countdown", "in_medias_res", "stakes", "contradiction", "scale_shock", "direct_question", "false_assumption", "consequence_first"] },
+          "first_frame": { "type": "string", "description": "What is on screen at frame 1." },
+          "curiosity_mechanism": { "type": "string" },
+          "visual_possibility": { "type": "string" },
+          "information_revealed": { "type": "string" },
+          "information_withheld": { "type": "string" },
+          "weakness": { "type": "string" },
+          "spoken_s_estimate": { "type": "number", "minimum": 0, "maximum": 8 },
+          "scores": {
+            "type": "object",
+            "required": ["clarity", "curiosity", "visual_strength", "honesty"],
+            "additionalProperties": false,
+            "properties": {
+              "clarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "curiosity": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "visual_strength": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "honesty": { "type": "integer", "minimum": 1, "maximum": 5, "description": "Does the video actually pay this off without exaggeration?" }
+            }
+          }
+        }
+      }
+    },
+    "selected_id": { "type": "string", "pattern": "^h[0-9]{1,2}$" },
+    "rationale": { "type": "string", "minLength": 10 }
+  }
+}

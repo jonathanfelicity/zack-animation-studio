@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/music.schema.json",
+  "title": "Music plan",
+  "description": "sound/music.json, written by music-director. Times are scene-local seconds. Every third-party track must be registered in assets/registry.json with a verified licence; studio-generated tracks carry a 'generated' recipe instead (scripts/audio/synth.py). 'none' is a valid approach.",
+  "type": "object",
+  "required": [
+    "meta",
+    "approach",
+    "mood_map",
+    "tracks",
+    "rationale"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "approach": {
+      "type": "string",
+      "enum": [
+        "none",
+        "subtle_bed",
+        "tension",
+        "cinematic",
+        "light_explanatory"
+      ]
+    },
+    "mood_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "energy",
+          "mood"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "energy": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "tension": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "mood": {
+            "type": "string",
+            "enum": [
+              "curiosity",
+              "wonder",
+              "tension",
+              "danger",
+              "reveal",
+              "calm",
+              "humour",
+              "resolution"
+            ]
+          },
+          "music_on": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "asset_id",
+          "file",
+          "start_scene",
+          "start_s",
+          "gain_db"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^mus[0-9]{2}$"
+          },
+          "asset_id": {
+            "$ref": "common.schema.json#/$defs/asset_id"
+          },
+          "file": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "tempo_bpm": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 300
+          },
+          "start_scene": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "start_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "end_scene": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "end_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "trim_in_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 6
+          },
+          "fade_in_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "fade_out_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "edit_notes": {
+            "type": "string"
+          },
+          "generated": {
+            "$ref": "sound.schema.json#/$defs/generated_audio"
+          }
+        }
+      }
+    },
+    "silences": {
+      "type": "array",
+      "description": "Deliberate music drop-outs (e.g. before the payoff line).",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "at_s",
+          "duration_s"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "at_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "duration_s": {
+            "$ref": "common.schema.json#/$defs/positive_seconds"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rationale": {
+      "type": "string"
+    }
+  },
+  "if": {
+    "properties": {
+      "approach": {
+        "const": "none"
+      }
+    },
+    "required": [
+      "approach"
+    ]
+  },
+  "then": {
+    "properties": {
+      "tracks": {
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "tracks": {
+        "minItems": 1
+      }
+    }
+  }
+}

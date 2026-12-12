@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "schema": "reference_analysis",
+    "version": 1,
+    "created_by": "reference-video-analyst",
+    "created_at": "2026-12-12T07:36:05Z",
+    "updated_at": "2026-12-12T07:36:05Z",
+    "revision": 1,
+    "notes": "Captions-only analysis: no video was downloaded or viewed, so shots, editing and visual style are not observed. Script numbers come from scripts/research/transcript_metrics.py."
+  },
+  "id": "ref0004",
+  "url": "https://www.youtube.com/shorts/RW-M5y0MOBs",
+  "title": "Ranking Ridiculous Exoplanets #shorts #science #space #SciShow",
+  "channel": "SciShow",
+  "published_at": "2023-09-15",
+  "captured_at": "2026-12-12",
+  "public_views": 3273998,
+  "duration_s": 57,
+  "transcript_file": "research/transcripts/ref0004.txt",
+  "transcript_source": "auto_captions",
+  "hook": {
+    "basis": "measured",
+    "first_sentence": "We're ranking ridiculous exoplanets, because if you thought Earth was weird, just wait.",
+    "first_sentence_duration_s": 5.8,
+    "first_frame": "Not observed (no video viewed).",
+    "first_second": "Narration: 'we're ranking…' — the subject and the format are named in the first 2.0 s (measured from caption timing).",
+    "places_viewer_in_situation": false,
+    "subject_named_immediately": true,
+    "surprising_scenario": true,
+    "unresolved_problem": false,
+    "categories": [
+      "strange_discovery"
+    ],
+    "curiosity_gap": "How strange can a planet get, and which one comes last? A ranking promises escalation and an end point.",
+    "why_it_works": "It names the subject and a format with a built-in finish line in 2 seconds, then compares it to the viewer's baseline (Earth), which gives every later fact something to be stranger than."
+  },
+  "script": {
+    "basis": "measured",
+    "words": 185,
+    "sentences": 7,
+    "spoken_duration_s": 58.2,
+    "words_per_second": 3.18,
+    "central_ideas": 4,
+    "progression": [
+      "0.0 s: format and baseline ('ranking ridiculous exoplanets… if you thought Earth was weird')",
+      "~3.5 s: planet 1, 'researchers think' it rains molten glass sideways at 9,000 km/h",
+      "~13 s: planet 2 (caption reads 'police of 463b', probably an auto-caption error for a catalogue name): pressure squeezes water into a hot ice at 400 °C; a 3-day year",
+      "~28 s: planet 3, WASP-12b: a 1.1-day year, pulled into an egg shape by its star",
+      "~37 s: planet 4: 'models suggest' its atmosphere heats into a shock wave that circles the planet at 18,000 km/h once a year",
+      "~52 s: callback to Earth as a joke sign-off"
+    ],
+    "transitions": [
+      "'first there's this place'",
+      "'more of a normal name, not a normal place'",
+      "'though it's better than…'",
+      "'and finally'"
+    ],
+    "curiosity_gaps": [
+      "ranking: what comes next and what is last"
+    ],
+    "reversals": [
+      "'normal name, not a normal place'"
+    ],
+    "payoff": "The last item is the most extreme (an atmosphere that explodes into a planet-circling shock wave each year).",
+    "payoff_at_s": 49.6,
+    "ending": "A comedic apology to Earth that calls back to the opening's 'if you thought Earth was weird'."
+  },
+  "shots": [],
+  "editing": {
+    "basis": "assumed",
+    "notes": "Not observed: no video was viewed (captions only). The description says it was first posted to TikTok in November 2020 and is presenter-hosted."
+  },
+  "sound": {
+    "basis": "estimated",
+    "delivery": "Fast and conversational, 3.18 words per second (measured), with comedic asides ('I just pulled something in my neck').",
+    "pauses": "Caption gaps of at most 0.1 s (measured), so almost no pauses between items.",
+    "emphasis": "Not observed (captions only)."
+  },
+  "visual_style_notes": "Not observed. The format is a presenter-hosted list; recorded only so our work stays clearly different (we use a character-led single-mechanism story without an on-camera presenter).",
+  "lessons": [
+    "Name the subject and the format inside the first 2 seconds, and compare it to something the viewer already knows; the comparison creates the curiosity gap.",
+    "Give each beat one concrete, picturable number (a speed, a temperature, a length of day) instead of several.",
+    "Hedge model-based claims inline with a short tag ('researchers think', 'models suggest'); it costs about a second and keeps the pace.",
+    "End on a callback to the opening frame so the loop feels closed.",
+    "Pace to the structure: a list of independent items tolerates about 3 words per second, but a causal chain needs room for each step (an inference from this one reference, not measured evidence)."
+  ],
+  "confidence": "low",
+  "tags": [
+    "space",
+    "list_format",
+    "hedging",
+    "callback_ending"
+  ]
+}

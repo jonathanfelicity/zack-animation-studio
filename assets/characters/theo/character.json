@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "schema": "character",
+    "version": 1,
+    "created_by": "character-designer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "notes": "Concept spec only (Phase 1). No mesh, rig or shape keys exist yet. Build plan: MPFB base mesh -> stylise to 6.5 heads -> Mixamo auto-rig -> shape-key face (Phase 4)."
+  },
+  "id": "theo",
+  "name": "Theo",
+  "status": "concept",
+  "archetype": "everyman protagonist / audience stand-in",
+  "description": "The studio's house protagonist: a curious, good-humoured man in his late twenties who tries the 'what would happen if' experiments on the viewer's behalf. Approachable, slightly lanky, expressive brows; reacts the way the audience would.",
+  "appearance": {
+    "age_range": "27-32",
+    "build": "average height, slightly lanky, narrow shoulders, long forearms",
+    "height_m": 1.78,
+    "head_heights": 6.5,
+    "skin_tone": "#B97A57",
+    "eye_color": "#5A3A22",
+    "hair": {
+      "style": "short textured crop, longer on top with a single soft wave swept up and to the left, giving the head an asymmetric bump in silhouette",
+      "color": "#2A1D15"
+    },
+    "distinguishing_features": [
+      "thick, very mobile eyebrows (carry most expressions)",
+      "slightly asymmetric smile, left corner higher",
+      "small gap between the front teeth, visible only in a grin"
+    ],
+    "silhouette_notes": "Swept hair wave on the left side, plus the boxy utility jacket with two chest flap pockets and a stand-up collar: recognisable as a black shape at 128 px. Arms read clear of the jacket in A-pose.",
+    "wardrobes": [
+      {
+        "id": "utility_jacket",
+        "items": [
+          "Ember Orange utility jacket, zipped to mid-chest, two chest flap pockets, stand-up collar with a Deep Teal stripe along the collar edge",
+          "Bone crew-neck t-shirt",
+          "Graphite slim trousers",
+          "Graphite and Bone low-top sneakers, no logos"
+        ],
+        "palette": ["#FF6A2B", "#0F6E78", "#F2EDE4", "#1E2126"]
+      },
+      {
+        "id": "spacesuit_white",
+        "items": [
+          "Generic white EVA-style suit with simplified panels, no insignia, flags, name tags or patches",
+          "Ember Orange shoulder panels (keeps Theo identifiable when suited)",
+          "Rounded helmet with a Deep Teal visor rim; visor can be raised to show his face"
+        ],
+        "palette": ["#F2EDE4", "#FF6A2B", "#0F6E78", "#1E2126"]
+      }
+    ],
+    "default_wardrobe": "utility_jacket"
+  },
+  "expressions": [
+    "neutral", "curious", "smile", "grin", "surprise", "awe", "fear", "wince", "thinking", "skeptical",
+    "blink_L", "blink_R", "brow_up_L", "brow_up_R", "brow_down_L", "brow_down_R", "eyes_wide", "jaw_open"
+  ],
+  "poses": [
+    "stand_neutral", "stand_confident", "hold_two_objects_up", "point_forward", "present_open", "shrug",
+    "thinking_chin", "hands_on_head", "recoil", "look_up_awe", "fall_flail", "float_spread"
+  ],
+  "rig": {
+    "type": "mixamo",
+    "skeleton": "mixamo_standard",
+    "facial": "shape_keys",
+    "shape_keys": [
+      "curious", "smile", "grin", "surprise", "awe", "fear", "wince", "thinking", "skeptical",
+      "blink_L", "blink_R", "brow_up_L", "brow_up_R", "brow_down_L", "brow_down_R", "eyes_wide", "jaw_open"
+    ],
+    "root_bone": "mixamorig:Hips",
+    "scale_note": "Planned. Keep the imported armature scale; place via a root empty, never apply scale on the animated armature."
+  },
+  "source": {
+    "tool": "mpfb_makehuman",
+    "files": {
+      "reference_sheet": "assets/characters/theo/reference_sheet.md"
+    },
+    "license": {
+      "name": "Original studio design; 3D build will use an MPFB/MakeHuman base mesh (stated CC0) and a Mixamo rig (Adobe terms)",
+      "commercial_use": "unknown",
+      "attribution_required": false,
+      "notes": "The design is original studio work. Set commercial_use to 'allowed' only after the MPFB assets and the Mixamo rig used in the build are verified and registered in assets/registry.json (Phase 4)."
+    }
+  },
+  "animations": [],
+  "continuity_rules": [
+    "Jacket is always Ember Orange and zipped to mid-chest; the Deep Teal collar stripe is always visible",
+    "Hair wave sweeps up and to the LEFT (character's left) in every shot",
+    "No other recurring character wears Ember Orange as a main colour",
+    "No logos, text or insignia on any Theo wardrobe",
+    "In spacesuit_white, the Ember Orange shoulder panels identify him; the visor is raised for close-ups that need his face"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "schema": "lighting",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "lighting-rendering",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "render_preset": "eevee_preview",
+  "color_management": { "view_transform": "AgX", "look": "AgX - Punchy", "exposure": 0, "gamma": 1 },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "preset": "house_three_point",
+      "lights": [
+        { "role": "key", "type": "SUN", "energy": 3.5, "color": "#FFD8B0", "direction": "camera left, 45° around, 40° up (backyard sun)" },
+        { "role": "fill", "type": "AREA", "energy": 120, "color": "#9FCFD4", "direction": "camera right, 30° around, 10° up, 3.5 m", "size": 2 },
+        { "role": "rim", "type": "AREA", "energy": 350, "color": "#FFF3E6", "direction": "behind Theo opposite the sun, 30° up, 2.5 m", "size": 1 }
+      ],
+      "world_strength": 0.5,
+      "volumetrics": false,
+      "notes": "Outdoor variant of house_three_point: bright, warm, inviting backyard daylight for the hook."
+    },
+    {
+      "scene_id": "s02",
+      "preset": "house_three_point",
+      "lights": [
+        { "role": "key", "type": "SUN", "energy": 3.5, "color": "#FFD8B0", "direction": "camera left, 45° around, 40° up (same sun as s01)" },
+        { "role": "fill", "type": "AREA", "energy": 120, "color": "#9FCFD4", "direction": "camera right, low, 3.5 m", "size": 2 },
+        { "role": "rim", "type": "AREA", "energy": 350, "color": "#FFF3E6", "direction": "behind the feather, 30° up, 2.5 m", "size": 1 }
+      ],
+      "world_strength": 0.5,
+      "volumetrics": false,
+      "notes": "Continuity with s01 (same place and time). The rim keeps the white feather separated from the bright sky in the 85 mm close-up."
+    },
+    {
+      "scene_id": "s03",
+      "preset": "space_hard_sun",
+      "lights": [
+        { "role": "sun", "type": "SUN", "energy": 7, "color": "#FFF6EA", "direction": "low from camera right, 15° up, for long lunar shadows" },
+        { "role": "fill", "type": "AREA", "energy": 20, "color": "#9FCFD4", "direction": "camera left, very large and weak (regolith bounce)", "size": 6 }
+      ],
+      "world_strength": 0.03,
+      "volumetrics": false,
+      "notes": "Stark, hard sunlight with deep Graphite shadows; sun angle 0.53° for knife-edge shadows. No pure black: faint bounce fill."
+    },
+    {
+      "scene_id": "s04",
+      "preset": "space_hard_sun",
+      "lights": [
+        { "role": "sun", "type": "SUN", "energy": 7, "color": "#FFF6EA", "direction": "low from camera right, 15° up (same sun as s03)" },
+        { "role": "fill", "type": "AREA", "energy": 25, "color": "#9FCFD4", "direction": "from the Earth side, very large (earthshine)", "size": 6 }
+      ],
+      "world_strength": 0.03,
+      "volumetrics": false,
+      "animated_lighting": "Earthshine fill rises from 15 W to 25 W across the pull-out as Earth enters frame (0.25 s → 6.25 s).",
+      "notes": "Quiet awe; continuity with s03. Earth's atmosphere glow is an emissive environment element, not a scene light."
+    }
+  ]
+}

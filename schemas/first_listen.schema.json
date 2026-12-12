@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/first_listen.schema.json",
+  "title": "First-listen review",
+  "description": "script/first_listen.json, written by first-listen-reviewer from an independent listener's report (subagent with access to the script text only). Mandatory gate before asset work.",
+  "type": "object",
+  "required": ["meta", "script_hash", "listener", "sentences", "understood_summary", "verdict"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "script_hash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "listener": { "type": "string", "enum": ["first_listen_subagent", "human", "audio_playback_human"], "description": "Who listened. The subagent sees only the narration text in order, once." },
+    "sentences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "understood", "can_picture", "subject_clear", "connects", "unnecessary_complexity", "pictured"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/sentence_id" },
+          "understood": { "type": "boolean" },
+          "can_picture": { "type": "boolean" },
+          "subject_clear": { "type": "boolean" },
+          "connects": { "type": "boolean" },
+          "unnecessary_complexity": { "type": "boolean" },
+          "pictured": { "type": "string", "description": "What the listener imagined, in their words." },
+          "confusion": { "type": "string" },
+          "suggested_rewrite": { "type": "string" }
+        }
+      }
+    },
+    "understood_summary": { "type": "string", "description": "The listener's one-sentence summary of what the video is about. Compare with story.central_concept." },
+    "summary_matches_concept": { "type": "boolean" },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "rewrite_required": { "type": "boolean" },
+    "verdict": { "$ref": "common.schema.json#/$defs/verdict" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verdict": { "enum": ["pass", "pass_with_warnings"] } }, "required": ["verdict"] },
+      "then": {
+        "properties": {
+          "rewrite_required": { "const": false },
+          "sentences": { "not": { "contains": { "type": "object", "properties": { "understood": { "const": false } }, "required": ["understood"] } } }
+        }
+      }
+    }
+  ]
+}

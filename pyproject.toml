@@ -1,0 +1,11 @@
+[project]
+name = "animation-studio"
+version = "0.1.0"
+description = "Claude Code driven 3D animation production pipeline (Blender + ElevenLabs + FFmpeg)"
+requires-python = ">=3.13"
+dependencies = [
+    "jsonschema>=4.23",
+]
+
+[tool.uv]
+package = false

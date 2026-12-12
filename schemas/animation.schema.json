@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/animation.schema.json",
+  "title": "Animation plan",
+  "description": "plans/animation.json, written by animation-director. Times are scene-local seconds. Each scene must contain at least one track that moves something other than the camera.",
+  "type": "object",
+  "required": ["meta", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "tracks"],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": { "$ref": "common.schema.json#/$defs/scene_id" },
+          "tracks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/track" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "keyframe": {
+      "type": "object",
+      "required": ["t"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "$ref": "common.schema.json#/$defs/seconds", "description": "Scene-local seconds." },
+        "location": { "$ref": "common.schema.json#/$defs/vec3" },
+        "rotation_deg": { "$ref": "common.schema.json#/$defs/vec3" },
+        "scale": { "$ref": "common.schema.json#/$defs/vec3" },
+        "value": { "type": "number", "description": "For shape keys or single properties." },
+        "interpolation": { "type": "string", "enum": ["constant", "linear", "bezier"] },
+        "easing": { "type": "string", "enum": ["auto", "ease_in", "ease_out", "ease_in_out"] }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": ["id", "target", "type", "start_s", "end_s"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^s[0-9]{2}_t[0-9]{2}$" },
+        "target": { "type": "string", "minLength": 1, "description": "Character ref, object name or environment element." },
+        "type": { "type": "string", "enum": ["mixamo_clip", "keyframes", "procedural", "physics", "shape_key", "path_follow", "constraint"] },
+        "beat_id": { "$ref": "common.schema.json#/$defs/beat_id" },
+        "start_s": { "$ref": "common.schema.json#/$defs/seconds" },
+        "end_s": { "$ref": "common.schema.json#/$defs/positive_seconds" },
+        "clip": { "$ref": "common.schema.json#/$defs/asset_id", "description": "Animation asset id for mixamo_clip tracks." },
+        "loop": { "type": "boolean" },
+        "speed": { "type": "number", "exclusiveMinimum": 0, "maximum": 10 },
+        "blend_in_s": { "$ref": "common.schema.json#/$defs/seconds" },
+        "blend_out_s": { "$ref": "common.schema.json#/$defs/seconds" },
+        "in_place": { "type": "boolean", "description": "Mixamo 'In Place' clip moved by root motion keyframes." },
+        "keyframes": { "type": "array", "items": { "$ref": "#/$defs/keyframe" } },
+        "shape_key": { "type": "string" },
+        "procedural": {
+          "type": "object",
+          "required": ["recipe"],
+          "additionalProperties": false,
+          "properties": {
+            "recipe": { "type": "string", "description": "Recipe name from animation-director/references/procedural-actions.md (e.g. ballistic_fall, float_bob, spin, shake, squash_bounce)." },
+            "params": { "type": "object" }
+          }
+        },
+        "physics": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "type": "string", "enum": ["rigid_body", "cloth", "particles", "soft_body", "fluid"] },
+            "params": { "type": "object" },
+            "bake": { "type": "boolean" }
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "mixamo_clip" } } }, "then": { "required": ["clip"] } },
+        { "if": { "properties": { "type": { "const": "keyframes" } } }, "then": { "required": ["keyframes"] } },
+        { "if": { "properties": { "type": { "const": "shape_key" } } }, "then": { "required": ["shape_key", "keyframes"] } },
+        { "if": { "properties": { "type": { "const": "procedural" } } }, "then": { "required": ["procedural"] } },
+        { "if": { "properties": { "type": { "const": "physics" } } }, "then": { "required": ["physics"] } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "schema": "claims",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "fact-checking-researcher",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist. Source URLs and access dates are filled in when a researcher actually opens each source; none were fetched for this fixture."
+  },
+  "topic": "Hammer and feather falling on Earth versus the Moon",
+  "status": "ready",
+  "claims": [
+    {
+      "id": "lc01",
+      "claim": "Apollo 15 commander David Scott dropped a hammer and a falcon feather on the Moon in 1971 and they landed together.",
+      "kind": "established_fact",
+      "sources": [
+        {
+          "title": "The Apollo 15 Hammer-Feather Drop",
+          "publisher": "NASA Space Science Data Coordinated Archive",
+          "type": "government_agency"
+        },
+        {
+          "title": "Apollo 15 Lunar Surface Journal: EVA-3 closeout",
+          "publisher": "NASA",
+          "type": "government_agency"
+        }
+      ],
+      "confidence": "high",
+      "disputed": false,
+      "needs_verification": false,
+      "safe_wording": "In 1971, an astronaut tried it on the Moon.",
+      "verified_by": "both"
+    },
+    {
+      "id": "lc02",
+      "claim": "Without air resistance, all objects fall with the same acceleration regardless of mass.",
+      "kind": "scientific_consensus",
+      "sources": [
+        {
+          "title": "Introductory mechanics textbook treatment of free fall and drag",
+          "type": "textbook"
+        }
+      ],
+      "confidence": "high",
+      "disputed": false,
+      "needs_verification": false,
+      "simplification_note": "'Gravity pulls on everything the same way' means equal acceleration, not equal force.",
+      "verified_by": "researcher"
+    },
+    {
+      "id": "lc03",
+      "claim": "The Moon has no substantial atmosphere.",
+      "kind": "measurement",
+      "sources": [
+        {
+          "title": "Moon Fact Sheet",
+          "publisher": "NASA Space Science Data Coordinated Archive",
+          "type": "government_agency"
+        }
+      ],
+      "confidence": "high",
+      "disputed": false,
+      "needs_verification": false,
+      "simplification_note": "The Moon has a tenuous exosphere; 'almost no air' is the accurate wording, not 'no air'.",
+      "safe_wording": "where there is almost no air",
+      "verified_by": "both"
+    },
+    {
+      "id": "lc04",
+      "claim": "On Earth, air resistance slows a feather far more than a hammer.",
+      "kind": "scientific_consensus",
+      "sources": [
+        {
+          "title": "Introductory mechanics textbook treatment of free fall and drag",
+          "type": "textbook"
+        }
+      ],
+      "confidence": "high",
+      "disputed": false,
+      "needs_verification": false,
+      "verified_by": "researcher"
+    }
+  ],
+  "unresolved_questions": []
+}

@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/narration.schema.json",
+  "title": "Narration manifest",
+  "description": "narration/narration.json, written by elevenlabs-voice-director (scripts/audio/elevenlabs_tts.py) or, for drafts, scripts/audio/local_tts.py. One audio file per script segment. Durations are measured from the files by decoding, never estimated. Never contains API keys. provider 'macos_say' is a local draft (macOS System Voices are licensed for personal, non-commercial use only) and is never deliverable.",
+  "type": "object",
+  "required": [
+    "meta",
+    "provider",
+    "voice",
+    "script_hash",
+    "segments",
+    "total_duration_s"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "elevenlabs",
+        "macos_say"
+      ],
+      "description": "elevenlabs = deliverable narration; macos_say = local draft for previews and tooling tests (QC blocks it in a final delivery)."
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "profile",
+        "voice_id",
+        "model_id",
+        "output_format",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "string",
+          "description": "Key in config/voices.json."
+        },
+        "voice_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice_name": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_format": {
+          "type": "string",
+          "description": "e.g. mp3_44100_128"
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "similarity_boost": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "style": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "use_speaker_boost": {
+              "type": "boolean"
+            },
+            "speed": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 2
+            }
+          }
+        }
+      }
+    },
+    "script_hash": {
+      "$ref": "common.schema.json#/$defs/sha256",
+      "description": "sha256 of script/script.json used; a mismatch means the audio is out of date."
+    },
+    "license_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plan": {
+          "type": "string",
+          "description": "ElevenLabs plan tier the audio was generated on."
+        },
+        "commercial_use": {
+          "$ref": "common.schema.json#/$defs/commercial_use"
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text_sent",
+          "file",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "text_sent": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact text sent to the API after pronunciation substitutions. The original stays in script.json."
+          },
+          "file": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "alignment_file": {
+            "$ref": "common.schema.json#/$defs/rel_path",
+            "description": "Character timing JSON from the with-timestamps endpoint, used for captions and beat timing."
+          },
+          "duration_s": {
+            "$ref": "common.schema.json#/$defs/positive_seconds"
+          },
+          "sample_rate": {
+            "type": "integer"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Characters billed."
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "failed",
+              "pending"
+            ]
+          },
+          "error": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "text_hash": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "sha256 of text_sent plus provider, voice, model, settings and output format. Unchanged hash = the file can be reused."
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When this take was generated (request ids older than two hours are not reused for stitching)."
+          },
+          "alignment_basis": {
+            "type": "string",
+            "enum": [
+              "measured",
+              "estimated"
+            ],
+            "description": "measured = from the provider's timestamps; estimated = distributed over measured sentence spans (local draft)."
+          },
+          "credits": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Credits billed for this take (character-cost header, else the documented per-character rate)."
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "ok"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "duration_s",
+            "sha256"
+          ]
+        }
+      }
+    },
+    "total_duration_s": {
+      "$ref": "common.schema.json#/$defs/seconds"
+    },
+    "total_characters": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "draft": {
+      "type": "boolean",
+      "description": "True when the audio is a draft that must be replaced before delivery."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "macos_say"
+          }
+        },
+        "required": [
+          "provider"
+        ]
+      },
+      "then": {
+        "required": [
+          "draft"
+        ],
+        "properties": {
+          "draft": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

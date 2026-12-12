@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/captions.schema.json",
+  "title": "Captions",
+  "description": "edit/captions.json, written by caption-designer. Chunks use GLOBAL seconds (video timeline), derived from narration alignment plus plans/timeline.json offsets. Chunks are ordered and never overlap.",
+  "type": "object",
+  "required": ["meta", "source", "style", "chunks"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "source": { "type": "string", "enum": ["elevenlabs_alignment", "script_estimate"] },
+    "timeline_hash": { "$ref": "common.schema.json#/$defs/sha256" },
+    "style": {
+      "type": "object",
+      "required": ["font_asset_id", "font_size_px", "position_y_pct", "max_words", "max_chars_per_line", "text_color", "box_color", "box_opacity"],
+      "additionalProperties": false,
+      "properties": {
+        "font_asset_id": { "$ref": "common.schema.json#/$defs/asset_id" },
+        "font_size_px": { "type": "integer", "minimum": 24, "maximum": 200 },
+        "position_y_pct": { "type": "number", "minimum": 40, "maximum": 85, "description": "Vertical centre of the caption, % from top." },
+        "max_words": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "max_chars_per_line": { "type": "integer", "minimum": 8, "maximum": 42 },
+        "max_lines": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "text_color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "highlight_color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "box_color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "box_opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "word_highlight": { "type": "boolean" },
+        "animation": { "type": "string", "enum": ["none", "pop_in_subtle"] }
+      }
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "scene_id", "start_s", "end_s", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^c[0-9]{3,4}$" },
+          "scene_id": { "$ref": "common.schema.json#/$defs/scene_id" },
+          "sentence_id": { "$ref": "common.schema.json#/$defs/sentence_id" },
+          "start_s": { "$ref": "common.schema.json#/$defs/seconds" },
+          "end_s": { "$ref": "common.schema.json#/$defs/positive_seconds" },
+          "text": { "type": "string", "minLength": 1, "maxLength": 84 },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["w", "start_s", "end_s"],
+              "additionalProperties": false,
+              "properties": {
+                "w": { "type": "string" },
+                "start_s": { "$ref": "common.schema.json#/$defs/seconds" },
+                "end_s": { "$ref": "common.schema.json#/$defs/seconds" }
+              }
+            }
+          },
+          "position_override_y_pct": { "type": "number", "minimum": 20, "maximum": 85, "description": "Moved to avoid covering key action in this shot." }
+        }
+      }
+    },
+    "srt_file": { "$ref": "common.schema.json#/$defs/rel_path" },
+    "overlay": { "$ref": "common.schema.json#/$defs/rel_path", "description": "Rendered transparent caption overlay (Phase 7)." }
+  }
+}

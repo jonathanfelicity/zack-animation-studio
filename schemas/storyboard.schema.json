@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/storyboard.schema.json",
+  "title": "Storyboard",
+  "description": "storyboard/storyboard.json, written by storyboard-director. Exactly one scene per script segment (same id). Every sentence must be covered by at least one beat. Approval gate: storyboard.",
+  "type": "object",
+  "required": [
+    "meta",
+    "title",
+    "aspect",
+    "fps",
+    "estimated_duration_s",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "title": {
+      "type": "string"
+    },
+    "aspect": {
+      "$ref": "common.schema.json#/$defs/aspect"
+    },
+    "fps": {
+      "$ref": "common.schema.json#/$defs/fps"
+    },
+    "estimated_duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "style_notes": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "narration",
+        "sentence_ids",
+        "estimated_duration_s",
+        "environment",
+        "characters",
+        "objects",
+        "beats",
+        "camera",
+        "lighting",
+        "animation",
+        "vfx",
+        "sfx",
+        "transition_out",
+        "feasibility"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/scene_id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "narration": {
+          "type": "string",
+          "description": "Copy of the segment narration for readability. script.json stays authoritative."
+        },
+        "sentence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/sentence_id"
+          }
+        },
+        "estimated_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "environment": {
+          "type": "object",
+          "required": [
+            "ref",
+            "description"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "$ref": "common.schema.json#/$defs/asset_id",
+              "description": "Environment id (library or project-defined)."
+            },
+            "variant": {
+              "type": "string"
+            },
+            "time_of_day": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "ref",
+              "role",
+              "actions"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ref": {
+                "$ref": "common.schema.json#/$defs/asset_id"
+              },
+              "role": {
+                "type": "string"
+              },
+              "wardrobe": {
+                "type": "string"
+              },
+              "start_state": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "$ref": "common.schema.json#/$defs/asset_id"
+              },
+              "description": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "procedural",
+                  "library",
+                  "new_asset"
+                ]
+              },
+              "interaction": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "beats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "sentence_ids",
+              "action",
+              "motion"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/beat_id"
+              },
+              "sentence_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/sentence_id"
+                }
+              },
+              "action": {
+                "type": "string",
+                "minLength": 5,
+                "description": "What visibly happens."
+              },
+              "motion": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "What moves. A beat with nothing moving is not allowed.",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "character",
+                    "object",
+                    "camera",
+                    "vfx",
+                    "environment",
+                    "text_graphic"
+                  ]
+                }
+              },
+              "visual_focus": {
+                "type": "string"
+              },
+              "est_start_s": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Estimated scene-local start, from word counts. Superseded by plans/timeline.json after narration."
+              },
+              "est_end_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Estimated scene-local end. Must be greater than est_start_s."
+              }
+            }
+          }
+        },
+        "camera": {
+          "type": "object",
+          "required": [
+            "shot_size",
+            "angle",
+            "movement",
+            "position"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shot_size": {
+              "type": "string",
+              "enum": [
+                "extreme_wide",
+                "wide",
+                "full",
+                "medium",
+                "medium_close",
+                "close_up",
+                "extreme_close_up",
+                "macro",
+                "pov",
+                "overhead"
+              ]
+            },
+            "angle": {
+              "type": "string",
+              "enum": [
+                "eye_level",
+                "low",
+                "high",
+                "birds_eye",
+                "worms_eye",
+                "dutch",
+                "over_shoulder"
+              ]
+            },
+            "movement": {
+              "type": "string",
+              "enum": [
+                "static",
+                "push_in",
+                "pull_out",
+                "pan",
+                "tilt",
+                "dolly",
+                "truck",
+                "orbit",
+                "crane",
+                "track",
+                "handheld",
+                "zoom",
+                "rack_focus",
+                "fly_through"
+              ]
+            },
+            "position": {
+              "type": "string",
+              "description": "Plain-language placement relative to the subject."
+            },
+            "lens_mm_hint": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 300
+            },
+            "focus_subject": {
+              "type": "string"
+            }
+          }
+        },
+        "lighting": {
+          "type": "object",
+          "required": [
+            "mood"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mood": {
+              "type": "string"
+            },
+            "preset": {
+              "type": "string",
+              "description": "Lighting preset name from lighting-rendering/references/lighting-recipes.md."
+            },
+            "key_direction": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "animation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "target",
+              "action",
+              "method"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "mixamo",
+                  "keyframe",
+                  "procedural",
+                  "physics",
+                  "shape_key",
+                  "path_follow",
+                  "constraint"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "vfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "particles",
+                  "smoke_fog",
+                  "fire",
+                  "fluid",
+                  "glow",
+                  "cutaway",
+                  "xray",
+                  "scale_ladder",
+                  "text_label",
+                  "shockwave",
+                  "debris",
+                  "cutaway_plane",
+                  "cross_section",
+                  "exploded_view",
+                  "ghost_trail",
+                  "motion_trail",
+                  "measure_line",
+                  "time_ticker",
+                  "sparks",
+                  "water",
+                  "liquid",
+                  "explosion",
+                  "deformation",
+                  "transparency",
+                  "impact",
+                  "other"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cue",
+              "description"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "cue": {
+                "type": "string",
+                "description": "Beat id or plain event the sound syncs to."
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "transition_out": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "cut",
+                "match_cut",
+                "smash_cut",
+                "whip_pan",
+                "dissolve",
+                "dip_to_black",
+                "zoom_through",
+                "morph",
+                "none"
+              ]
+            },
+            "duration_s": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "feasibility": {
+          "type": "object",
+          "required": [
+            "tier"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "tier": {
+              "type": "string",
+              "enum": [
+                "A_procedural",
+                "B_library_asset",
+                "C_custom_build"
+              ],
+              "description": "A: buildable from bpy primitives/procedurals today. B: needs an existing library or Mixamo asset. C: needs new modelling work."
+            },
+            "risks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required_assets": {
+          "type": "array",
+          "description": "Blender assets this scene needs (characters, props, environment kits) and whether they exist yet.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/asset_id"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "character",
+                  "environment",
+                  "prop",
+                  "animation_clip",
+                  "material",
+                  "vfx_setup"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "exists",
+                  "procedural",
+                  "to_build",
+                  "to_source"
+                ]
+              }
+            }
+          }
+        },
+        "palette": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "description": "Colour intent for the scene: house palette roles first. visual-style-director's design/style.json refines it after the gate.",
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "hex"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "What the colour does here: backdrop, key subject, accent, callout, fill…"
+              },
+              "hex": {
+                "$ref": "common.schema.json#/$defs/color_hex"
+              },
+              "name": {
+                "type": "string",
+                "description": "House palette name, e.g. Ember Orange."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

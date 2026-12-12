@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "schema": "style",
+    "version": 1,
+    "project": "example",
+    "created_by": "visual-style-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "house_style_version": 1,
+  "deviation": "none",
+  "approval_required": true,
+  "world_concept": "<the single 3D world this video lives in>",
+  "palette": {
+    "primary": [
+      "#1E2126",
+      "#F2EDE4",
+      "#0F6E78"
+    ],
+    "accent": "#FF6A2B",
+    "danger": "#E8735A"
+  },
+  "lighting_mood": "<mood>",
+  "intensity_arc": [],
+  "materials": [],
+  "camera_language": [],
+  "composition_rules": [
+    "keep the lower 30% of a vertical frame clear for captions"
+  ],
+  "signature_devices": [],
+  "captions": {
+    "font_asset_id": "font-caption-primary",
+    "position_y_pct": 72,
+    "max_words": 4,
+    "highlight_color": "#FFC83D"
+  },
+  "render_preset_final": "eevee_final",
+  "originality_check": "<why this look is the studio's own>",
+  "rationale": "<set approval_required to false only for deviation none/minor>"
+}

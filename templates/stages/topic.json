@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "schema": "topic",
+    "version": 1,
+    "project": "example",
+    "created_by": "viral-topic-researcher",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "seed": "<user's idea or category, if any>",
+  "candidates": [
+    {
+      "id": "t0001",
+      "working_title": "<working title>",
+      "premise": "<one-sentence premise>",
+      "hook": "<opening line>",
+      "hook_category": "hypothetical_scenario",
+      "curiosity_question": "<the question the viewer needs answered>",
+      "central_explanation": "<the one mechanism the video explains>",
+      "payoff": "<the satisfying answer>",
+      "visual_concept": "<one coherent 3D world and camera journey>",
+      "why_interesting": "<why a viewer would care>",
+      "fact_check_needs": [
+        "<claim to verify>"
+      ],
+      "similar_videos": [],
+      "originality_assessment": "<how this differs from what exists>",
+      "difficulty": "medium",
+      "category": "science",
+      "scores": {
+        "curiosity": 3,
+        "visual_potential": 3,
+        "originality": 3,
+        "story_potential": 3,
+        "simplicity": 3,
+        "factual_reliability": 3,
+        "payoff_surprise": 3,
+        "source_availability": 3,
+        "similarity_to_existing": 3,
+        "production_complexity": 3
+      },
+      "total": 30
+    }
+  ],
+  "selected_id": "t0001",
+  "selection_rationale": "<why this one; scores rank, they do not predict views>",
+  "backlog_ids": [
+    "t0001"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/analytics.schema.json",
+  "title": "Published video performance record",
+  "description": "analytics/videos/<slug>.json (studio level), written by analytics-improvement-director. Production attributes come from the project; performance numbers come ONLY from a stated source (YouTube Studio export, manual entry from Studio, or public counts). Never estimated or invented.",
+  "type": "object",
+  "required": ["meta", "slug", "title", "attributes", "snapshots"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
+    "slug": { "$ref": "common.schema.json#/$defs/slug" },
+    "title": { "type": "string" },
+    "video_url": { "type": "string" },
+    "published_at": { "type": "string", "format": "date" },
+    "platform": { "type": "string", "enum": ["youtube_shorts", "youtube", "tiktok", "instagram_reels"] },
+    "attributes": {
+      "type": "object",
+      "required": ["topic_category", "hook_category", "hook_device", "duration_s", "script_words"],
+      "additionalProperties": false,
+      "properties": {
+        "topic_category": { "type": "string" },
+        "hook_category": { "$ref": "common.schema.json#/$defs/hook_category" },
+        "hook_device": { "type": "string" },
+        "hook_text": { "type": "string" },
+        "opening_visual": { "type": "string" },
+        "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+        "script_words": { "type": "integer", "minimum": 0 },
+        "scene_count": { "type": "integer", "minimum": 0 },
+        "animation_complexity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "music_approach": { "type": "string" },
+        "signature_devices": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["captured_at", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": { "type": "string", "format": "date" },
+          "days_since_publish": { "type": "integer", "minimum": 0 },
+          "source": { "type": "string", "enum": ["youtube_studio_export", "youtube_studio_manual", "public_counts"] },
+          "source_file": { "$ref": "common.schema.json#/$defs/rel_path" },
+          "views": { "type": "integer", "minimum": 0 },
+          "likes": { "type": "integer", "minimum": 0 },
+          "comments": { "type": "integer", "minimum": 0 },
+          "shares": { "type": "integer", "minimum": 0 },
+          "subscribers_gained": { "type": "integer" },
+          "viewed_vs_swiped_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "avg_view_duration_s": { "type": "number", "minimum": 0 },
+          "avg_pct_viewed": { "type": "number", "minimum": 0, "maximum": 1000 },
+          "retention_curve": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["t_s", "pct"],
+              "additionalProperties": false,
+              "properties": { "t_s": { "type": "number", "minimum": 0 }, "pct": { "type": "number", "minimum": 0, "maximum": 1000 } }
+            }
+          }
+        },
+        "if": { "properties": { "source": { "const": "public_counts" } } },
+        "then": { "not": { "anyOf": [ { "required": ["viewed_vs_swiped_pct"] }, { "required": ["avg_view_duration_s"] }, { "required": ["avg_pct_viewed"] }, { "required": ["retention_curve"] }, { "required": ["subscribers_gained"] } ] } }
+      }
+    },
+    "drop_off_notes": { "type": "array", "items": { "type": "string" } },
+    "experiment": { "type": "string", "description": "What this video was deliberately testing, if anything." },
+    "lessons": { "type": "array", "items": { "type": "string" } }
+  }
+}

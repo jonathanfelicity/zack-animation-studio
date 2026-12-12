@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/project.schema.json",
+  "title": "Production state",
+  "description": "projects/<slug>/project.json. Owned by the production-manager and written only through scripts/pipeline/studio.py so stage state, hashes and approvals stay consistent.",
+  "type": "object",
+  "required": [
+    "meta",
+    "slug",
+    "title",
+    "brief",
+    "settings",
+    "stages",
+    "approvals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "slug": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "brief": {
+      "type": "object",
+      "required": [
+        "request",
+        "topic",
+        "duration_target_s",
+        "aspect",
+        "resolution",
+        "fps",
+        "language"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The user's original request, verbatim."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_target_s": {
+          "$ref": "common.schema.json#/$defs/duration_target"
+        },
+        "aspect": {
+          "$ref": "common.schema.json#/$defs/aspect"
+        },
+        "resolution": {
+          "$ref": "common.schema.json#/$defs/resolution"
+        },
+        "fps": {
+          "$ref": "common.schema.json#/$defs/fps"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string"
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "youtube_shorts",
+              "youtube",
+              "tiktok",
+              "instagram_reels",
+              "other"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "monetized": {
+          "type": "boolean",
+          "description": "If true, every asset and the voice must have commercial_use = allowed before final delivery."
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "render_preset",
+        "voice_profile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "render_preset": {
+          "type": "string",
+          "description": "Key in config/render_presets.json"
+        },
+        "voice_profile": {
+          "type": "string",
+          "description": "Key in config/voices.json"
+        },
+        "house_style_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "captions": {
+          "type": "boolean"
+        }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "description": "Keyed by stage name from config/pipeline.json.",
+      "additionalProperties": {
+        "$ref": "#/$defs/stage_state"
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "description": "Keyed by gate name from config/pipeline.json.",
+      "propertyNames": {
+        "enum": [
+          "topic",
+          "script",
+          "storyboard",
+          "style",
+          "final"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/approval"
+      }
+    }
+  },
+  "$defs": {
+    "stage_state": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "common.schema.json#/$defs/stage_status"
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "updated_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "note": {
+          "type": "string"
+        },
+        "output_hashes": {
+          "type": "object",
+          "description": "sha256 of each output file when the stage was marked done.",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          }
+        },
+        "input_hashes": {
+          "type": "object",
+          "description": "sha256 of each upstream output consumed when the stage was marked done. A mismatch later means this stage is stale.",
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          }
+        },
+        "finished_at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "changes_requested"
+          ]
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/datetime"
+        },
+        "note": {
+          "type": "string"
+        },
+        "artifact_hash": {
+          "$ref": "common.schema.json#/$defs/sha256",
+          "description": "Hash of the gated artifact at approval time. If the artifact changes afterwards the approval is void."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/delivery.schema.json",
+  "title": "Delivery manifest",
+  "description": "output/final/<slug>/manifest.json, written by `studio.py deliver` after the final gate. Lists every delivered file with its sha256. Delivery is a local copy only: the studio never uploads or publishes.",
+  "type": "object",
+  "required": ["meta", "slug", "title", "delivered_at", "final_approval", "qc", "files", "published"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "slug": { "$ref": "common.schema.json#/$defs/slug" },
+    "title": { "type": "string", "minLength": 1 },
+    "delivered_at": { "$ref": "common.schema.json#/$defs/datetime" },
+    "final_approval": {
+      "type": "object",
+      "required": ["at", "artifact_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "$ref": "common.schema.json#/$defs/datetime" },
+        "note": { "type": "string", "description": "The user's words when approving." },
+        "artifact_hash": { "$ref": "common.schema.json#/$defs/sha256", "description": "sha256 of qc/qc_report.json at approval time." }
+      }
+    },
+    "qc": {
+      "type": "object",
+      "required": ["verdict", "deliverable", "deliverable_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": { "type": "string", "enum": ["pass", "pass_with_warnings"] },
+        "deliverable": { "$ref": "common.schema.json#/$defs/rel_path" },
+        "deliverable_sha256": { "$ref": "common.schema.json#/$defs/sha256" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "sha256", "bytes"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "$ref": "common.schema.json#/$defs/rel_path", "description": "Relative to the delivery folder." },
+          "role": { "type": "string", "enum": ["video", "captions", "credits", "qc_report", "production_report", "research", "production_data"] },
+          "source": { "$ref": "common.schema.json#/$defs/rel_path", "description": "Where it was copied from, relative to the project folder." },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "attribution_lines": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Lines the user must paste into the upload description (CC-BY and similar)."
+    },
+    "published": { "const": false, "description": "Always false: publishing is the user's own action, never the studio's." },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/style.schema.json",
+  "title": "Project style sheet",
+  "description": "design/style.json, written by visual-style-director. The project's look relative to config/house-style.md. approval_required must be true for a new style or a major change; the style gate is then required.",
+  "type": "object",
+  "required": ["meta", "house_style_version", "deviation", "approval_required", "palette", "lighting_mood", "materials", "camera_language", "captions", "rationale"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "house_style_version": { "type": "integer", "minimum": 1 },
+    "deviation": { "type": "string", "enum": ["none", "minor", "major", "new_style"] },
+    "approval_required": { "type": "boolean" },
+    "world_concept": { "type": "string", "description": "The single coherent 3D world this video lives in." },
+    "palette": {
+      "type": "object",
+      "required": ["primary", "accent"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/color_hex" } },
+        "accent": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "danger": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "notes": { "type": "string" }
+      }
+    },
+    "lighting_mood": { "type": "string" },
+    "intensity_arc": { "type": "array", "items": { "type": "object", "required": ["scene_id", "level"], "additionalProperties": false, "properties": { "scene_id": { "$ref": "common.schema.json#/$defs/scene_id" }, "level": { "type": "integer", "minimum": 0, "maximum": 10 }, "note": { "type": "string" } } }, "description": "How visual intensity (colour, contrast, haze, shake) escalates per scene." },
+    "materials": { "type": "array", "items": { "type": "string" } },
+    "camera_language": { "type": "array", "items": { "type": "string" } },
+    "composition_rules": { "type": "array", "items": { "type": "string" } },
+    "signature_devices": { "type": "array", "items": { "type": "string", "enum": ["cutaway_plane", "scale_ladder", "ghost_trail", "time_ticker", "measure_line"] } },
+    "captions": {
+      "type": "object",
+      "required": ["font_asset_id", "position_y_pct"],
+      "additionalProperties": false,
+      "properties": {
+        "font_asset_id": { "$ref": "common.schema.json#/$defs/asset_id" },
+        "position_y_pct": { "type": "number", "minimum": 40, "maximum": 85 },
+        "max_words": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "highlight_color": { "$ref": "common.schema.json#/$defs/color_hex" }
+      }
+    },
+    "render_preset_final": { "type": "string" },
+    "lookdev_stills": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/rel_path" } },
+    "originality_check": { "type": "string", "description": "Why this look is not a copy of any existing channel." },
+    "rationale": { "type": "string" }
+  },
+  "allOf": [
+    { "if": { "properties": { "deviation": { "enum": ["major", "new_style"] } } }, "then": { "properties": { "approval_required": { "const": true } } } }
+  ]
+}

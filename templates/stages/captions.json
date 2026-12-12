@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "schema": "captions",
+    "version": 1,
+    "project": "example",
+    "created_by": "caption-designer",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "source": "elevenlabs_alignment",
+  "timeline_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "style": {
+    "font_asset_id": "font-caption-primary",
+    "font_size_px": 72,
+    "position_y_pct": 72,
+    "max_words": 4,
+    "max_chars_per_line": 18,
+    "max_lines": 2,
+    "text_color": "#F2EDE4",
+    "highlight_color": "#FFC83D",
+    "box_color": "#1E2126",
+    "box_opacity": 0.55,
+    "word_highlight": true,
+    "animation": "pop_in_subtle"
+  },
+  "chunks": [],
+  "srt_file": "edit/captions/captions.srt",
+  "overlay": "edit/captions/overlay"
+}

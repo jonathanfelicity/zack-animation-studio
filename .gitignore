@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# heavy build artefacts (regenerable from the JSON plans)
+projects/*/render/frames/
+projects/*/render/clips/
+projects/*/scenes/*.blend
+projects/*/scenes/*.blend1
+projects/*/sound/stems/
+projects/*/edit/captions/overlay/
+projects/*/edit/*.mp4
+projects/*
+output/
+
+# OS
+.DS_Store
+
+# reference video downloads (frame sampling only; regenerable with fetch_reference.py --with-video)
+research/references/*/
+
+# private channel data (YouTube Studio exports); the imported JSON in analytics/videos/ keeps the numbers
+analytics/imports/*
+!analytics/imports/README.md

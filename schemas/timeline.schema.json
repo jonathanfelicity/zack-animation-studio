@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/timeline.schema.json",
+  "title": "Timeline (timing lock)",
+  "description": "plans/timeline.json. Derived from measured narration durations plus per-scene pre/post roll. Every later stage animates and mixes to these numbers. Scenes are contiguous: scene N+1 frame_start = scene N frame_end + 1.",
+  "type": "object",
+  "required": ["meta", "fps", "total_frames", "total_duration_s", "narration_hash", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "fps": { "$ref": "common.schema.json#/$defs/fps" },
+    "total_frames": { "type": "integer", "minimum": 1 },
+    "total_duration_s": { "$ref": "common.schema.json#/$defs/positive_seconds" },
+    "narration_hash": { "$ref": "common.schema.json#/$defs/sha256", "description": "sha256 of narration/narration.json this timeline was computed from." },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "frame_start", "frame_end", "duration_s", "pre_roll_s", "post_roll_s", "audio"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/scene_id" },
+          "frame_start": { "type": "integer", "minimum": 1, "description": "Global, inclusive, 1-based (Blender convention)." },
+          "frame_end": { "type": "integer", "minimum": 1, "description": "Global, inclusive." },
+          "duration_s": { "$ref": "common.schema.json#/$defs/positive_seconds" },
+          "pre_roll_s": { "$ref": "common.schema.json#/$defs/seconds", "description": "Silence before the narration starts in this scene." },
+          "post_roll_s": { "$ref": "common.schema.json#/$defs/seconds", "description": "Hold after the narration ends (lets a visual land)." },
+          "audio": {
+            "type": "object",
+            "required": ["file", "offset_s", "duration_s"],
+            "additionalProperties": false,
+            "properties": {
+              "file": { "$ref": "common.schema.json#/$defs/rel_path" },
+              "offset_s": { "$ref": "common.schema.json#/$defs/seconds", "description": "Scene-local start of the narration audio (= pre_roll_s)." },
+              "duration_s": { "$ref": "common.schema.json#/$defs/positive_seconds" }
+            }
+          },
+          "sentences": {
+            "type": "array",
+            "description": "Scene-local sentence timing from the alignment data.",
+            "items": {
+              "type": "object",
+              "required": ["id", "start_s", "end_s"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "common.schema.json#/$defs/sentence_id" },
+                "start_s": { "$ref": "common.schema.json#/$defs/seconds" },
+                "end_s": { "$ref": "common.schema.json#/$defs/seconds" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

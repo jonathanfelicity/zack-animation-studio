@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "schema": "storyboard",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "storyboard-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 2,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "title": "The Hammer and the Feather",
+  "aspect": "vertical",
+  "fps": 30,
+  "estimated_duration_s": 30.93,
+  "style_notes": "Earth scenes are warm daylight with Theo's Ember Orange jacket as the accent; Moon scenes are cold Graphite with a hard sun. Ghost Trail is the recurring device (s02, s04) and pays off side by side in s04. Subjects sit in the upper-middle third; nothing important at 62-70% height (captions) or in the bottom 20%.",
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The challenge",
+      "narration": "Drop a hammer and a feather at the same time. Which one hits the ground first?",
+      "sentence_ids": [
+        "s01.1",
+        "s01.2"
+      ],
+      "estimated_duration_s": 6.67,
+      "environment": {
+        "ref": "backyard-lawn",
+        "time_of_day": "late morning",
+        "description": "Sunny backyard lawn with a low wooden fence and soft clouds, stylised diorama look."
+      },
+      "characters": [
+        {
+          "ref": "theo",
+          "role": "protagonist and experimenter",
+          "wardrobe": "default Ember Orange utility jacket",
+          "start_state": "standing centre lawn, arms lowered, hammer in right hand, feather in left",
+          "actions": [
+            "raises hammer and feather to shoulder height",
+            "glances from one to the other with eyebrows raised"
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "name": "hammer",
+          "description": "Steel claw hammer with a wooden handle, no branding.",
+          "source": "procedural",
+          "interaction": "held in Theo's right hand"
+        },
+        {
+          "name": "feather",
+          "description": "Large white-grey feather with soft barbs.",
+          "source": "procedural",
+          "interaction": "held in Theo's left hand"
+        }
+      ],
+      "beats": [
+        {
+          "id": "s01.b1",
+          "sentence_ids": [
+            "s01.1"
+          ],
+          "action": "Theo raises the hammer (right hand) and the feather (left hand) up into frame.",
+          "motion": [
+            "character",
+            "object",
+            "camera"
+          ],
+          "visual_focus": "both objects arriving at shoulder height",
+          "est_start_s": 0.0,
+          "est_end_s": 4.17
+        },
+        {
+          "id": "s01.b2",
+          "sentence_ids": [
+            "s01.2"
+          ],
+          "action": "Theo looks from the hammer to the feather, eyebrows raised, as the camera pushes in.",
+          "motion": [
+            "character",
+            "camera"
+          ],
+          "visual_focus": "Theo's face framed between the two objects",
+          "est_start_s": 4.17,
+          "est_end_s": 6.67
+        }
+      ],
+      "camera": {
+        "shot_size": "medium",
+        "angle": "eye_level",
+        "movement": "push_in",
+        "position": "In front of Theo at chest height about 2.5 m away, pushing in to about 1.6 m.",
+        "lens_mm_hint": 35,
+        "focus_subject": "theo"
+      },
+      "lighting": {
+        "mood": "bright, warm, inviting",
+        "preset": "house_three_point",
+        "key_direction": "sun from camera left, about 45 degrees up"
+      },
+      "animation": [
+        {
+          "target": "theo",
+          "action": "raise both arms holding the objects",
+          "method": "keyframe",
+          "notes": "Arm raise on the rig; a Mixamo lift clip is an alternative if it fits the timing."
+        },
+        {
+          "target": "theo",
+          "action": "head turn between objects with brow raise",
+          "method": "shape_key",
+          "notes": "Brow-raise expression plus head-turn keyframes."
+        },
+        {
+          "target": "hammer",
+          "action": "follows the right hand",
+          "method": "constraint",
+          "notes": "Child Of the right hand bone."
+        },
+        {
+          "target": "feather",
+          "action": "follows the left hand with a slight sway",
+          "method": "constraint",
+          "notes": "Child Of the left hand bone plus small noise on rotation."
+        }
+      ],
+      "vfx": [],
+      "sfx": [
+        {
+          "cue": "s01.b1",
+          "description": "Soft cloth whoosh as the arms rise; light birdsong ambience underneath."
+        }
+      ],
+      "transition_out": {
+        "type": "cut",
+        "duration_s": 0
+      },
+      "feasibility": {
+        "tier": "B_library_asset",
+        "risks": [
+          "Theo is concept-only in the library; needs a rigged build before scene_build.",
+          "Hand grip on the hammer needs a hand pose."
+        ]
+      },
+      "palette": [
+        {
+          "role": "backdrop",
+          "hex": "#F2EDE4",
+          "name": "Bone"
+        },
+        {
+          "role": "key subject (Theo)",
+          "hex": "#FF6A2B",
+          "name": "Ember Orange"
+        },
+        {
+          "role": "cool fill, science overlays",
+          "hex": "#0F6E78",
+          "name": "Deep Teal"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Earth: the feather loses",
+      "narration": "On Earth, the feather loses. Air pushes back on it far more than on the hammer.",
+      "sentence_ids": [
+        "s02.1",
+        "s02.2"
+      ],
+      "estimated_duration_s": 6.72,
+      "environment": {
+        "ref": "backyard-lawn",
+        "time_of_day": "late morning",
+        "description": "Same lawn, seen low from grass level."
+      },
+      "characters": [
+        {
+          "ref": "theo",
+          "role": "experimenter",
+          "wardrobe": "default Ember Orange utility jacket",
+          "start_state": "holding both objects at shoulder height",
+          "actions": [
+            "opens both hands to release the objects",
+            "watches the feather drift down"
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "name": "hammer",
+          "description": "Same steel claw hammer.",
+          "source": "procedural",
+          "interaction": "drops straight down and thuds into the lawn"
+        },
+        {
+          "name": "feather",
+          "description": "Same feather.",
+          "source": "procedural",
+          "interaction": "drifts and flutters slowly downward"
+        }
+      ],
+      "beats": [
+        {
+          "id": "s02.b1",
+          "sentence_ids": [
+            "s02.1"
+          ],
+          "action": "Theo opens both hands: the hammer drops straight down while the feather starts to drift.",
+          "motion": [
+            "character",
+            "object",
+            "camera"
+          ],
+          "visual_focus": "the two objects separating in height",
+          "est_start_s": 0.0,
+          "est_end_s": 2.1
+        },
+        {
+          "id": "s02.b2",
+          "sentence_ids": [
+            "s02.2"
+          ],
+          "action": "Air-flow streaks push up against the feather and a Ghost Trail traces its slow zig-zag; the hammer thuds into the lawn.",
+          "motion": [
+            "object",
+            "vfx",
+            "camera"
+          ],
+          "visual_focus": "the feather against the air streaks",
+          "est_start_s": 2.1,
+          "est_end_s": 6.72
+        }
+      ],
+      "camera": {
+        "shot_size": "full",
+        "angle": "low",
+        "movement": "tilt",
+        "position": "Two shots: a low full shot near grass level tilting down with the drop (24 mm), then an 85 mm close-up tracking the feather with shallow depth of field.",
+        "lens_mm_hint": 24,
+        "focus_subject": "hammer, then feather"
+      },
+      "lighting": {
+        "mood": "bright daylight, crisp shadows on the grass",
+        "preset": "house_three_point",
+        "key_direction": "sun from camera left, about 45 degrees up"
+      },
+      "animation": [
+        {
+          "target": "theo",
+          "action": "hands open to release",
+          "method": "keyframe"
+        },
+        {
+          "target": "hammer",
+          "action": "falls under Earth gravity and settles into the grass",
+          "method": "procedural",
+          "notes": "ballistic_fall, g = 9.81 m/s^2, small bounce-free landing."
+        },
+        {
+          "target": "feather",
+          "action": "slow flutter fall",
+          "method": "procedural",
+          "notes": "flutter_fall with noise on rotation and sideways sway."
+        }
+      ],
+      "vfx": [
+        {
+          "type": "particles",
+          "description": "Short air-flow streaks moving upward around the feather.",
+          "method": "emissive streak particles"
+        },
+        {
+          "type": "ghost_trail",
+          "description": "Ghost Trail: three fading copies of the feather along its path.",
+          "method": "ghost trail"
+        }
+      ],
+      "sfx": [
+        {
+          "cue": "s02.b1",
+          "description": "Soft release rustle."
+        },
+        {
+          "cue": "s02.b2",
+          "description": "Hammer thud into grass; faint air swish on the feather."
+        }
+      ],
+      "transition_out": {
+        "type": "smash_cut",
+        "duration_s": 0,
+        "note": "Daylight and birdsong cut hard to a silent starfield."
+      },
+      "feasibility": {
+        "tier": "B_library_asset",
+        "risks": [
+          "Feather flutter may look mechanical; use noise on rotation.",
+          "Depends on Theo's rigged build."
+        ]
+      },
+      "palette": [
+        {
+          "role": "backdrop",
+          "hex": "#F2EDE4",
+          "name": "Bone"
+        },
+        {
+          "role": "key subject (Theo)",
+          "hex": "#FF6A2B",
+          "name": "Ember Orange"
+        },
+        {
+          "role": "cool fill, science overlays",
+          "hex": "#0F6E78",
+          "name": "Deep Teal"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The Moon test",
+      "narration": "But in 1971, an astronaut tried it on the Moon, where there is almost no air. Both fell side by side and landed at the same instant.",
+      "sentence_ids": [
+        "s03.1",
+        "s03.2"
+      ],
+      "estimated_duration_s": 10.77,
+      "environment": {
+        "ref": "moon-surface",
+        "time_of_day": "lunar day, low sun",
+        "description": "Grey cratered regolith under a black starfield, stylised; Earth visible later in s04."
+      },
+      "characters": [
+        {
+          "ref": "astronaut",
+          "role": "anonymous astronaut re-enacting the 1971 demonstration",
+          "wardrobe": "plain white suit and gold visor, no flags, patches or insignia",
+          "start_state": "standing on the regolith holding the hammer (right) and feather (left) out at shoulder height",
+          "actions": [
+            "holds both objects out steadily",
+            "releases both at the same moment"
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "name": "hammer",
+          "description": "Steel hammer, slightly dusty.",
+          "source": "procedural",
+          "interaction": "falls side by side with the feather"
+        },
+        {
+          "name": "feather",
+          "description": "Feather, perfectly still in the airless setting until it falls.",
+          "source": "procedural",
+          "interaction": "falls exactly like the hammer"
+        }
+      ],
+      "beats": [
+        {
+          "id": "s03.b1",
+          "sentence_ids": [
+            "s03.1"
+          ],
+          "action": "The camera cranes down from the starfield to the grey lunar surface, finding the astronaut lifting the hammer and feather out to shoulder height.",
+          "motion": [
+            "camera",
+            "character"
+          ],
+          "visual_focus": "the astronaut's outstretched hands",
+          "est_start_s": 0.0,
+          "est_end_s": 6.38
+        },
+        {
+          "id": "s03.b2",
+          "sentence_ids": [
+            "s03.2"
+          ],
+          "action": "The astronaut lets go; hammer and feather fall side by side in slow motion and land together, raising one small dust puff.",
+          "motion": [
+            "character",
+            "object",
+            "vfx"
+          ],
+          "visual_focus": "the two objects falling level with each other",
+          "est_start_s": 6.38,
+          "est_end_s": 10.77
+        }
+      ],
+      "camera": {
+        "shot_size": "extreme_wide",
+        "angle": "high",
+        "movement": "crane",
+        "position": "Starts high, looking across the starfield, and cranes down to the astronaut (24 mm); then a side-on medium close-up of the fall with a slow push-in (50 mm).",
+        "lens_mm_hint": 24,
+        "focus_subject": "astronaut"
+      },
+      "lighting": {
+        "mood": "stark, hard sunlight with deep graphite shadows",
+        "preset": "space_hard_sun",
+        "key_direction": "low sun from camera right"
+      },
+      "animation": [
+        {
+          "target": "astronaut",
+          "action": "lift both arms, then open hands",
+          "method": "keyframe"
+        },
+        {
+          "target": "hammer",
+          "action": "fall under lunar gravity in slow motion",
+          "method": "procedural",
+          "notes": "ballistic_fall, g = 1.62 m/s^2, time-stretched to fit the sentence."
+        },
+        {
+          "target": "feather",
+          "action": "identical fall to the hammer",
+          "method": "procedural",
+          "notes": "Same ballistic_fall curve; no flutter (no air)."
+        },
+        {
+          "target": "dust",
+          "action": "single dust puff in ballistic arcs on landing",
+          "method": "physics",
+          "notes": "Short particle burst; no drag, no lingering cloud."
+        }
+      ],
+      "vfx": [
+        {
+          "type": "particles",
+          "description": "One small dust puff where both objects land; grains fly in clean arcs because there is no air.",
+          "method": "particle burst"
+        }
+      ],
+      "sfx": [
+        {
+          "cue": "s03.b1",
+          "description": "Near silence with a low sub hum (no air on the Moon)."
+        },
+        {
+          "cue": "s03.b2",
+          "description": "Muted contact thump, as if heard through the suit."
+        }
+      ],
+      "transition_out": {
+        "type": "cut",
+        "duration_s": 0
+      },
+      "feasibility": {
+        "tier": "A_procedural",
+        "risks": [
+          "Astronaut built from primitives must still read as a suit at medium-close.",
+          "Slow motion must stay identical for both objects."
+        ]
+      },
+      "palette": [
+        {
+          "role": "backdrop, shadows",
+          "hex": "#1E2126",
+          "name": "Graphite"
+        },
+        {
+          "role": "key subject (Theo)",
+          "hex": "#FF6A2B",
+          "name": "Ember Orange"
+        },
+        {
+          "role": "earthshine fill",
+          "hex": "#0F6E78",
+          "name": "Deep Teal"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Same pull",
+      "narration": "Gravity pulls on everything the same way. Air was the only thing holding the feather back.",
+      "sentence_ids": [
+        "s04.1",
+        "s04.2"
+      ],
+      "estimated_duration_s": 6.77,
+      "environment": {
+        "ref": "moon-surface",
+        "time_of_day": "lunar day, low sun",
+        "description": "Same lunar surface; Earth hangs above the horizon in the final frame."
+      },
+      "characters": [
+        {
+          "ref": "astronaut",
+          "role": "background figure",
+          "wardrobe": "plain white suit and gold visor, no insignia",
+          "start_state": "standing over the landed objects",
+          "actions": [
+            "looks down at the objects, then up toward Earth"
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "name": "hammer",
+          "description": "Hammer resting on the regolith.",
+          "source": "procedural",
+          "interaction": "Ghost Trail replay of its fall"
+        },
+        {
+          "name": "feather",
+          "description": "Feather resting on the regolith.",
+          "source": "procedural",
+          "interaction": "Ghost Trail replay of its fall"
+        }
+      ],
+      "beats": [
+        {
+          "id": "s04.b1",
+          "sentence_ids": [
+            "s04.1"
+          ],
+          "action": "A Signal Yellow Measure Line draws the drop height while two identical Ghost Trails replay the falls side by side.",
+          "motion": [
+            "vfx",
+            "text_graphic"
+          ],
+          "visual_focus": "the two matching trails",
+          "est_start_s": 0.0,
+          "est_end_s": 2.96
+        },
+        {
+          "id": "s04.b2",
+          "sentence_ids": [
+            "s04.2"
+          ],
+          "action": "The camera pulls out and up past the astronaut, who looks up, revealing Earth over the lunar horizon with its thin blue atmosphere glowing.",
+          "motion": [
+            "camera",
+            "character",
+            "environment"
+          ],
+          "visual_focus": "Earth's thin atmosphere glow",
+          "est_start_s": 2.96,
+          "est_end_s": 6.77
+        }
+      ],
+      "camera": {
+        "shot_size": "wide",
+        "angle": "low",
+        "movement": "pull_out",
+        "position": "Low, beside the landed objects, pulling back and rising until Earth sits above the horizon in the upper third.",
+        "lens_mm_hint": 35,
+        "focus_subject": "ghost trails, then Earth"
+      },
+      "lighting": {
+        "mood": "quiet awe; hard sun with soft earthshine fill",
+        "preset": "space_hard_sun",
+        "key_direction": "low sun from camera right"
+      },
+      "animation": [
+        {
+          "target": "ghost_trails",
+          "action": "replay both falls as fading copies",
+          "method": "procedural"
+        },
+        {
+          "target": "measure_line",
+          "action": "line draws on, value appears",
+          "method": "keyframe"
+        },
+        {
+          "target": "astronaut",
+          "action": "head tilts down, then up toward Earth",
+          "method": "keyframe"
+        }
+      ],
+      "vfx": [
+        {
+          "type": "text_label",
+          "description": "Measure Line in Signal Yellow showing the drop height.",
+          "method": "curve with animated bevel end"
+        },
+        {
+          "type": "ghost_trail",
+          "description": "Two identical Ghost Trails side by side.",
+          "method": "ghost trail"
+        },
+        {
+          "type": "glow",
+          "description": "Thin blue atmosphere rim glow on Earth.",
+          "method": "fresnel emission shell"
+        }
+      ],
+      "sfx": [
+        {
+          "cue": "s04.b1",
+          "description": "Soft tonal tick as the Measure Line draws."
+        },
+        {
+          "cue": "s04.b2",
+          "description": "Music swell resolving under the final line."
+        }
+      ],
+      "transition_out": {
+        "type": "none",
+        "duration_s": 0
+      },
+      "feasibility": {
+        "tier": "A_procedural",
+        "risks": [
+          "Earth surface texture must be procedural or a registered CC0 asset."
+        ]
+      },
+      "palette": [
+        {
+          "role": "backdrop, shadows",
+          "hex": "#1E2126",
+          "name": "Graphite"
+        },
+        {
+          "role": "key subject (Theo)",
+          "hex": "#FF6A2B",
+          "name": "Ember Orange"
+        },
+        {
+          "role": "earthshine fill",
+          "hex": "#0F6E78",
+          "name": "Deep Teal"
+        },
+        {
+          "role": "Measure Line callout",
+          "hex": "#FFC83D",
+          "name": "Signal Yellow"
+        }
+      ]
+    }
+  ]
+}

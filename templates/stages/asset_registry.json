@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "schema": "asset_registry",
+    "version": 1,
+    "created_by": "production-manager",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "notes": "Register every third-party or generated file here, with its licence, before it is used in a production."
+  },
+  "assets": []
+}

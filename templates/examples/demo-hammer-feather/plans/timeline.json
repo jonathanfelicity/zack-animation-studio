@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "schema": "timeline",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "elevenlabs-voice-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "fps": 30,
+  "total_frames": 864,
+  "total_duration_s": 28.8,
+  "narration_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scenes": [
+    {
+      "id": "s01",
+      "frame_start": 1,
+      "frame_end": 168,
+      "duration_s": 5.6,
+      "pre_roll_s": 0.25,
+      "post_roll_s": 0.35,
+      "audio": {
+        "file": "narration/audio/s01.mp3",
+        "offset_s": 0.25,
+        "duration_s": 5.0
+      },
+      "sentences": [
+        {
+          "id": "s01.1",
+          "start_s": 0.25,
+          "end_s": 2.7
+        },
+        {
+          "id": "s01.2",
+          "start_s": 2.95,
+          "end_s": 5.25
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "frame_start": 169,
+      "frame_end": 354,
+      "duration_s": 6.2,
+      "pre_roll_s": 0.25,
+      "post_roll_s": 0.35,
+      "audio": {
+        "file": "narration/audio/s02.mp3",
+        "offset_s": 0.25,
+        "duration_s": 5.6
+      },
+      "sentences": [
+        {
+          "id": "s02.1",
+          "start_s": 0.25,
+          "end_s": 1.95
+        },
+        {
+          "id": "s02.2",
+          "start_s": 2.25,
+          "end_s": 5.85
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "frame_start": 355,
+      "frame_end": 666,
+      "duration_s": 10.4,
+      "pre_roll_s": 0.25,
+      "post_roll_s": 0.35,
+      "audio": {
+        "file": "narration/audio/s03.mp3",
+        "offset_s": 0.25,
+        "duration_s": 9.8
+      },
+      "sentences": [
+        {
+          "id": "s03.1",
+          "start_s": 0.25,
+          "end_s": 6.1
+        },
+        {
+          "id": "s03.2",
+          "start_s": 6.45,
+          "end_s": 10.05
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "frame_start": 667,
+      "frame_end": 864,
+      "duration_s": 6.6,
+      "pre_roll_s": 0.25,
+      "post_roll_s": 0.35,
+      "audio": {
+        "file": "narration/audio/s04.mp3",
+        "offset_s": 0.25,
+        "duration_s": 6.0
+      },
+      "sentences": [
+        {
+          "id": "s04.1",
+          "start_s": 0.25,
+          "end_s": 2.65
+        },
+        {
+          "id": "s04.2",
+          "start_s": 3.0,
+          "end_s": 6.25
+        }
+      ]
+    }
+  ]
+}

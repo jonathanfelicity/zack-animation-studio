@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "schema": "script_quality",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "script-quality-checker",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T01:39:23Z",
+    "revision": 2,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "script_hash": "8f25d16c94b670c9484e199ef9c45bd233ef66600d30a7d9f3cc2f4d74fdd29a",
+  "metrics": {
+    "words": 75,
+    "sentences": 8,
+    "avg_sentence_words": 9.38,
+    "max_sentence_words": 16,
+    "first_sentence_words": 10,
+    "first_sentence_s": 3.64,
+    "estimated_duration_s": 30.93,
+    "words_per_second": 2.75,
+    "readability_grade": 2.4,
+    "unsupported_claim_sentences": 0
+  },
+  "flags": [
+    {
+      "sentence_id": "s03.1",
+      "rule": "number_not_tts_friendly",
+      "severity": "minor",
+      "detail": "Year 1971: years stay as digits (voice-and-style.md §5), but check the voice reads it as a year.",
+      "suggestion": "If the take misreads it, add a pronunciations entry (e.g. 'nineteen seventy-one')."
+    }
+  ],
+  "rubric": {
+    "hook_strength": 4,
+    "clarity": 5,
+    "curiosity": 4,
+    "story_progression": 4,
+    "visualizability": 5,
+    "factual_accuracy": 5,
+    "payoff": 4,
+    "natural_narration": 4
+  },
+  "scored_by": "checker_and_script_critic",
+  "verdict": "pass_with_warnings",
+  "summary": "Clear, short and fully sourced. One minor flag on s03.1 (check the voice reads 1971 as a year). No blockers."
+}

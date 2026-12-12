@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "schema": "qc",
+    "version": 1,
+    "project": "example",
+    "created_by": "quality-control-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "verdict": "fail",
+  "deliverable": "edit/example_vertical_1080.mp4",
+  "checks": [
+    {
+      "id": "render_complete",
+      "category": "render",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "<not checked yet: QC has not run>"
+    }
+  ],
+  "summary": "<2–4 sentence summary>",
+  "recommendations": []
+}

@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "schema": "environments",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "environment-designer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "environments": [
+    {
+      "ref": "backyard-lawn",
+      "scenes": ["s01", "s02"],
+      "definition": {
+        "id": "backyard-lawn",
+        "name": "Backyard lawn",
+        "category": "nature",
+        "style": "stylized",
+        "description": "An ordinary suburban lawn on a clear afternoon: short grass, a low wooden picket fence and a few round shrubs. Safe, familiar and slightly miniature (Diorama Realism) so the Moon later feels alien by contrast.",
+        "status": "concept",
+        "build": {
+          "method": "procedural_bpy",
+          "recipe": "backyard_lawn",
+          "params": { "lawn_size_m": 24, "grass_density": 400, "grass_height_m": 0.06, "fence": true, "shrub_count": 8, "hero_radius_m": 3 },
+          "seed": 1971
+        },
+        "world": {
+          "type": "sky_texture",
+          "strength": 1.0,
+          "params": { "sky_type": "MULTIPLE_SCATTERING", "sun_elevation_deg": 38, "sun_rotation_deg": 135, "air_density": 1.0, "aerosol_density": 1.0 }
+        },
+        "atmosphere": { "type": "mist_pass", "color": "#D6E6EE", "notes": "Mist start 6 m, depth 120 m, falloff QUADRATIC: gentle depth behind the fence." },
+        "scale_m": 24,
+        "palette": ["#5E8C3A", "#C9B79C", "#D6E6EE", "#5C9BC2"],
+        "props": [
+          { "id": "picket_fence", "description": "Low wooden picket fence along the back edge (ARRAY of pickets)", "source": "procedural", "count": 1 },
+          { "id": "shrub", "description": "Round displaced-icosphere shrubs at the lawn edge", "source": "procedural", "count": 8 }
+        ],
+        "hero_areas": [
+          "Lawn patch in front of Theo where the hammer lands (2 m radius, full grass detail plus a small divot)",
+          "Space between Theo's raised hands at head height (s01 push-in)"
+        ],
+        "performance": {
+          "heavy_features": ["instanced grass clumps inside the 3 m hero radius"],
+          "est_memory_gb": 1.5,
+          "notes": "Planning estimate; measure at eevee_final in Phase 4."
+        },
+        "license": { "name": "original procedural work", "commercial_use": "allowed", "attribution_required": false }
+      }
+    },
+    {
+      "ref": "moon-surface",
+      "scenes": ["s03", "s04"],
+      "definition": {
+        "id": "moon-surface",
+        "name": "Lunar surface",
+        "category": "planet_surface",
+        "style": "hybrid",
+        "description": "Grey regolith plain with soft craters and scattered rocks under a hard, low sun. Graphite starfield sky with Earth hanging above the horizon. Airless: hard-edged shadows, no haze, no billowing dust.",
+        "status": "concept",
+        "build": {
+          "method": "procedural_bpy",
+          "recipe": "lunar_surface",
+          "params": { "size_m": 200, "crater_count": 25, "crater_radius_range": [0.5, 12], "rock_count": 400, "regolith_color": "#8C8A86", "hero_radius_m": 6 },
+          "seed": 15
+        },
+        "world": {
+          "type": "starfield",
+          "strength": 1.0,
+          "colors": ["#1E2126"],
+          "params": { "method": "geometry_stars", "star_count": 3000, "milky_band": false, "reason": "camera cranes in s03 and pulls out in s04; shader stars would shimmer" }
+        },
+        "atmosphere": { "type": "none", "notes": "Vacuum: no mist, no light shafts. Dust moves in clean ballistic arcs." },
+        "scale_m": 200,
+        "palette": ["#8C8A86", "#5F5D59", "#1E2126", "#F2EDE4"],
+        "props": [
+          { "id": "earth", "description": "planet_sphere recipe (kind earth, procedural continents and clouds, thin #6FB7FF atmosphere rim) placed just above the horizon for the s04 reveal", "source": "procedural", "count": 1 },
+          { "id": "lunar_rock", "description": "Displaced-icosphere rocks scattered with density decaying away from the hero area", "source": "procedural", "count": 400 }
+        ],
+        "hero_areas": [
+          "Flat regolith patch at the astronaut's feet where hammer and feather land (6 m radius, full crater and grain detail)",
+          "Horizon line behind the astronaut where Earth sits in the s04 pull-out"
+        ],
+        "performance": {
+          "heavy_features": ["3k geometry star instances", "blended Earth atmosphere shell"],
+          "est_memory_gb": 2.0,
+          "notes": "Planning estimate; no volumes needed (vacuum)."
+        },
+        "license": { "name": "original procedural work", "commercial_use": "allowed", "attribution_required": false }
+      }
+    }
+  ]
+}

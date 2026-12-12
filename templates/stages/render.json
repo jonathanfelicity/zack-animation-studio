@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "schema": "render",
+    "version": 1,
+    "project": "example",
+    "created_by": "lighting-rendering",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "preset": "eevee_preview",
+  "engine": "BLENDER_EEVEE",
+  "device": "METAL",
+  "resolution": { "width": 1080, "height": 1920 },
+  "fps": 30,
+  "blender_version": "5.2.2 LTS",
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "status": "pending",
+      "frames_expected": 150,
+      "frames_rendered": 0,
+      "frames_dir": "render/frames/s01",
+      "attempts": 0,
+      "errors": []
+    }
+  ]
+}

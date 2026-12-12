@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/topic_backlog.schema.json",
+  "title": "Topic backlog",
+  "description": "research/topic-backlog/backlog.json (studio level). Every evaluated idea with its status, so ideas are reused and never accidentally repeated.",
+  "type": "object",
+  "required": ["meta", "next_id", "ideas"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
+    "next_id": { "type": "integer", "minimum": 1, "description": "Next free number for t-ids (t0001...)." },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["idea", "status", "added_at"],
+        "additionalProperties": false,
+        "properties": {
+          "idea": { "$ref": "topic.schema.json#/$defs/idea" },
+          "status": { "type": "string", "enum": ["proposed", "shortlisted", "selected", "in_production", "published", "rejected", "parked"] },
+          "added_at": { "type": "string", "format": "date" },
+          "project": { "$ref": "common.schema.json#/$defs/slug" },
+          "rejection_reason": { "type": "string" },
+          "keywords": { "type": "array", "items": { "type": "string" }, "description": "Normalised keywords used for duplicate detection." }
+        }
+      }
+    }
+  }
+}

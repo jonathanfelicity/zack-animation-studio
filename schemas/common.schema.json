@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/common.schema.json",
+  "title": "Shared definitions",
+  "description": "Reusable definitions referenced by every stage schema. Timing convention: plans use scene-local seconds; plans/timeline.json maps scenes to global frames.",
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "scene_id": {
+      "description": "Scene / script segment id: s01, s02, ...",
+      "type": "string",
+      "pattern": "^s[0-9]{2}$"
+    },
+    "sentence_id": {
+      "description": "Sentence id inside a segment: s01.1, s01.2, ...",
+      "type": "string",
+      "pattern": "^s[0-9]{2}\\.[0-9]{1,2}$"
+    },
+    "beat_id": {
+      "description": "Visual beat id inside a storyboard scene: s01.b1, s01.b2, ...",
+      "type": "string",
+      "pattern": "^s[0-9]{2}\\.b[0-9]{1,2}$"
+    },
+    "shot_id": {
+      "description": "Camera shot id inside a scene: s01_sh01, s01_sh02, ...",
+      "type": "string",
+      "pattern": "^s[0-9]{2}_sh[0-9]{2}$"
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "positive_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "frame": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ]
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color_hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "aspect": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ]
+    },
+    "resolution": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680
+        }
+      }
+    },
+    "rel_path": {
+      "description": "Path relative to the project directory (or the studio root for library assets). No absolute paths, no parent traversal.",
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "(^/)|(^~)|(\\.\\./)"
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "done",
+        "failed",
+        "skipped"
+      ]
+    },
+    "commercial_use": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "not_allowed",
+        "unknown"
+      ]
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "name",
+        "commercial_use",
+        "attribution_required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "e.g. CC0-1.0, CC-BY-4.0, Mixamo/Adobe terms, Pixabay Content License, original work"
+        },
+        "url": {
+          "type": "string"
+        },
+        "commercial_use": {
+          "$ref": "#/$defs/commercial_use"
+        },
+        "attribution_required": {
+          "type": "boolean"
+        },
+        "attribution_text": {
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "youtube",
+              "youtube_shorts",
+              "tiktok",
+              "instagram",
+              "facebook",
+              "x",
+              "any"
+            ]
+          },
+          "description": "Platforms the licence explicitly covers, as read in the terms. Leave out when the terms do not say."
+        },
+        "claim_system_registered": {
+          "type": "boolean",
+          "description": "True when the track is registered with a content-ID / claim system (videos using it can be claimed even when licensed)."
+        },
+        "proof_file": {
+          "$ref": "#/$defs/rel_path",
+          "description": "Saved copy of the licence page, certificate or receipt (relative to the studio root)."
+        }
+      }
+    },
+    "meta": {
+      "description": "Header present on every stage document.",
+      "type": "object",
+      "required": [
+        "schema",
+        "version",
+        "project",
+        "created_by",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "project": {
+          "$ref": "#/$defs/slug"
+        },
+        "created_by": {
+          "type": "string",
+          "description": "Skill or script that wrote the document."
+        },
+        "created_at": {
+          "$ref": "#/$defs/datetime"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/datetime"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Increment on every substantive edit."
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "library_meta": {
+      "description": "Header for library entries under assets/ (not tied to one project).",
+      "type": "object",
+      "required": [
+        "schema",
+        "version",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "created_at": {
+          "$ref": "#/$defs/datetime"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/datetime"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "duration_target": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 900,
+      "description": "Target running time in seconds. Shorts: 20–60."
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "pass_with_warnings",
+        "fail"
+      ]
+    },
+    "hook_category": {
+      "description": "What kind of curiosity the hook creates (research taxonomy).",
+      "type": "string",
+      "enum": [
+        "hypothetical_scenario",
+        "unexpected_consequence",
+        "hidden_mechanism",
+        "dangerous_situation",
+        "strange_discovery",
+        "common_object_unusual",
+        "body_mechanism",
+        "misconception_reversal",
+        "before_after_reveal"
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "required": [
+        "title",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "peer_reviewed",
+            "government_agency",
+            "university",
+            "research_institution",
+            "medical_institution",
+            "official_documentation",
+            "specialist_publication",
+            "textbook",
+            "news",
+            "other"
+          ]
+        },
+        "accessed": {
+          "type": "string",
+          "format": "date"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "The relevant evidence, quoted or closely paraphrased."
+        }
+      }
+    }
+  }
+}

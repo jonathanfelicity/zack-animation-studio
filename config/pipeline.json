@@ -1,0 +1,519 @@
+{
+  "version": 2,
+  "description": "Stage graph for a production. Single source of truth for stage order, owning skill, outputs, schemas, dependencies and approval gates. Read by scripts/pipeline/studio.py and referenced by every skill. Paths are relative to projects/<slug>/.",
+  "display_order": [
+    "brief",
+    "topic",
+    "research",
+    "story",
+    "script",
+    "script_qc",
+    "first_listen",
+    "storyboard",
+    "style",
+    "narration",
+    "characters",
+    "environments",
+    "shots",
+    "animation",
+    "vfx",
+    "lighting",
+    "scene_build",
+    "preview",
+    "preview_review",
+    "sound",
+    "music",
+    "render",
+    "captions",
+    "assembly",
+    "qc",
+    "final"
+  ],
+  "gates": {
+    "topic": {
+      "artifact": "research/topic.json",
+      "produced_by": "topic",
+      "description": "User approves the selected topic and angle before research time is spent."
+    },
+    "script": {
+      "artifact": "script/script.json",
+      "produced_by": "script",
+      "requires_stages": [
+        "script_qc",
+        "first_listen"
+      ],
+      "verdict_checks": [
+        {
+          "path": "script/quality_report.json",
+          "allowed": [
+            "pass",
+            "pass_with_warnings"
+          ]
+        },
+        {
+          "path": "script/first_listen.json",
+          "allowed": [
+            "pass",
+            "pass_with_warnings"
+          ]
+        }
+      ],
+      "description": "User approves the final script after automated script QC and the first-listen review pass. No storyboard or asset work starts before this."
+    },
+    "storyboard": {
+      "artifact": "storyboard/storyboard.json",
+      "produced_by": "storyboard",
+      "description": "User approves the shot-by-shot storyboard before narration credits or render time are spent."
+    },
+    "style": {
+      "artifact": "design/style.json",
+      "produced_by": "style",
+      "not_required_when": {
+        "path": "design/style.json",
+        "field": "approval_required",
+        "equals": false
+      },
+      "description": "User approves the visual style only for a new style or a major change to the house style; otherwise recorded as not required."
+    },
+    "final": {
+      "artifact": "qc/qc_report.json",
+      "produced_by": "qc",
+      "verdict_checks": [
+        {
+          "path": "qc/qc_report.json",
+          "allowed": [
+            "pass",
+            "pass_with_warnings"
+          ]
+        }
+      ],
+      "description": "User watches and approves the QC-passed video before it is copied to output/final/. Publishing is never automated."
+    }
+  },
+  "stages": {
+    "brief": {
+      "skill": "production-manager",
+      "description": "Capture the request: topic idea, duration, aspect, audience, platforms, monetization.",
+      "outputs": [
+        {
+          "path": "project.json",
+          "schema": "project"
+        }
+      ],
+      "depends_on": [],
+      "requires_gates": []
+    },
+    "topic": {
+      "skill": "viral-topic-researcher",
+      "description": "Shortlist and score candidate concepts (or sharpen the user's topic), check originality against existing videos and the backlog, select one.",
+      "outputs": [
+        {
+          "path": "research/topic.json",
+          "schema": "topic"
+        }
+      ],
+      "depends_on": [
+        "brief"
+      ],
+      "requires_gates": []
+    },
+    "research": {
+      "skill": "fact-checking-researcher",
+      "description": "Research the selected topic from credible sources and build the claim ledger.",
+      "outputs": [
+        {
+          "path": "research/claims.json",
+          "schema": "claims"
+        },
+        {
+          "path": "research/report.md",
+          "schema": null
+        }
+      ],
+      "depends_on": [
+        "topic"
+      ],
+      "requires_gates": [
+        "topic"
+      ]
+    },
+    "story": {
+      "skill": "story-director",
+      "description": "Angle, structure, scene progression, reversal, payoff; three hook candidates via hook-architect.",
+      "outputs": [
+        {
+          "path": "story/story.json",
+          "schema": "story"
+        },
+        {
+          "path": "story/hooks.json",
+          "schema": "hooks"
+        },
+        {
+          "path": "story/story.md",
+          "schema": null
+        }
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "requires_gates": []
+    },
+    "script": {
+      "skill": "script-writer",
+      "description": "Two or more script variations when the topic allows; the selected one becomes script.json with sentences, timing and ledger-linked claims.",
+      "outputs": [
+        {
+          "path": "script/script.json",
+          "schema": "script"
+        }
+      ],
+      "depends_on": [
+        "story"
+      ],
+      "requires_gates": []
+    },
+    "script_qc": {
+      "skill": "script-quality-checker",
+      "description": "Automated metrics and rubric scoring of the script (and variants); verdict.",
+      "outputs": [
+        {
+          "path": "script/quality_report.json",
+          "schema": "script_quality"
+        }
+      ],
+      "depends_on": [
+        "script",
+        "research"
+      ],
+      "requires_gates": []
+    },
+    "first_listen": {
+      "skill": "first-listen-reviewer",
+      "description": "Sentence-by-sentence comprehension review by an independent listener with no access to research or story notes.",
+      "outputs": [
+        {
+          "path": "script/first_listen.json",
+          "schema": "first_listen"
+        }
+      ],
+      "depends_on": [
+        "script"
+      ],
+      "requires_gates": []
+    },
+    "storyboard": {
+      "skill": "storyboard-director",
+      "description": "One storyboard scene per script segment, one or more visual beats per sentence, required Blender assets.",
+      "outputs": [
+        {
+          "path": "storyboard/storyboard.json",
+          "schema": "storyboard"
+        },
+        {
+          "path": "storyboard/storyboard.md",
+          "schema": null
+        }
+      ],
+      "depends_on": [
+        "script_qc",
+        "first_listen"
+      ],
+      "requires_gates": [
+        "script"
+      ]
+    },
+    "style": {
+      "skill": "visual-style-director",
+      "description": "Project style sheet relative to the house style; flags whether user approval is needed.",
+      "outputs": [
+        {
+          "path": "design/style.json",
+          "schema": "style"
+        }
+      ],
+      "depends_on": [
+        "storyboard"
+      ],
+      "requires_gates": [
+        "storyboard"
+      ]
+    },
+    "narration": {
+      "skill": "elevenlabs-voice-director",
+      "description": "ElevenLabs audio per scene with character alignment, measured durations, and the timing lock (plans/timeline.json).",
+      "outputs": [
+        {
+          "path": "narration/narration.json",
+          "schema": "narration"
+        },
+        {
+          "path": "plans/timeline.json",
+          "schema": "timeline"
+        }
+      ],
+      "depends_on": [
+        "storyboard"
+      ],
+      "requires_gates": [
+        "storyboard"
+      ]
+    },
+    "characters": {
+      "skill": "character-designer",
+      "description": "Cast mapped to the character library, wardrobe and per-scene state.",
+      "outputs": [
+        {
+          "path": "design/cast.json",
+          "schema": "cast"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "style"
+      ],
+      "requires_gates": [
+        "storyboard",
+        "style"
+      ]
+    },
+    "environments": {
+      "skill": "environment-designer",
+      "description": "Environment set mapped to library entries or inline procedural recipes.",
+      "outputs": [
+        {
+          "path": "design/environments.json",
+          "schema": "environments"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "style"
+      ],
+      "requires_gates": [
+        "storyboard",
+        "style"
+      ]
+    },
+    "shots": {
+      "skill": "cinematography-director",
+      "description": "Camera plan per scene timed to the timeline: shots, lenses, moves, DOF, composition.",
+      "outputs": [
+        {
+          "path": "plans/shots.json",
+          "schema": "shots"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "narration",
+        "environments"
+      ],
+      "requires_gates": []
+    },
+    "animation": {
+      "skill": "animation-director",
+      "description": "Animation tracks per scene timed to the timeline.",
+      "outputs": [
+        {
+          "path": "plans/animation.json",
+          "schema": "animation"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "narration",
+        "characters"
+      ],
+      "requires_gates": []
+    },
+    "vfx": {
+      "skill": "visual-effects-artist",
+      "description": "Effects per scene (particles, smoke, cutaways, x-ray, trails...) with method and performance budget.",
+      "outputs": [
+        {
+          "path": "plans/vfx.json",
+          "schema": "vfx"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "narration",
+        "environments"
+      ],
+      "requires_gates": []
+    },
+    "lighting": {
+      "skill": "lighting-rendering",
+      "description": "Lighting rig, colour management look and render preset per scene.",
+      "outputs": [
+        {
+          "path": "plans/lighting.json",
+          "schema": "lighting"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "environments",
+        "style"
+      ],
+      "requires_gates": []
+    },
+    "scene_build": {
+      "skill": "blender-technical-artist",
+      "description": "Deterministic .blend per scene rebuilt from the JSON plans, plus a validation report.",
+      "outputs": [
+        {
+          "path": "scenes/build_report.json",
+          "schema": "build_report"
+        }
+      ],
+      "depends_on": [
+        "characters",
+        "environments",
+        "shots",
+        "animation",
+        "vfx",
+        "lighting"
+      ],
+      "requires_gates": []
+    },
+    "preview": {
+      "skill": "lighting-rendering",
+      "description": "Low-resolution preview render of every scene (eevee_preview / workbench).",
+      "outputs": [
+        {
+          "path": "render/preview.json",
+          "schema": "render",
+          "key": "preview"
+        }
+      ],
+      "depends_on": [
+        "scene_build"
+      ],
+      "requires_gates": []
+    },
+    "preview_review": {
+      "skill": "quality-control-director",
+      "description": "Review of the preview for continuity, comprehension, animation, lighting, camera and pacing; issues fixed before the final render.",
+      "outputs": [
+        {
+          "path": "qc/preview_review.json",
+          "schema": "qc",
+          "key": "preview_review"
+        }
+      ],
+      "depends_on": [
+        "preview"
+      ],
+      "requires_gates": []
+    },
+    "sound": {
+      "skill": "sound-designer",
+      "description": "SFX, ambience and transition cues with licences, timed scene-locally, plus mix targets.",
+      "outputs": [
+        {
+          "path": "sound/sound.json",
+          "schema": "sound"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "narration"
+      ],
+      "requires_gates": []
+    },
+    "music": {
+      "skill": "music-director",
+      "description": "Music approach, mood map and licensed (or original) track placement, including deliberate silence.",
+      "outputs": [
+        {
+          "path": "sound/music.json",
+          "schema": "music"
+        }
+      ],
+      "depends_on": [
+        "storyboard",
+        "narration"
+      ],
+      "requires_gates": []
+    },
+    "render": {
+      "skill": "lighting-rendering",
+      "description": "Final resumable per-scene frame-sequence renders and the render manifest.",
+      "outputs": [
+        {
+          "path": "render/render.json",
+          "schema": "render"
+        }
+      ],
+      "depends_on": [
+        "preview_review"
+      ],
+      "requires_gates": []
+    },
+    "captions": {
+      "skill": "caption-designer",
+      "description": "Caption chunks from narration alignment, house typography, safe-zone placement, SRT.",
+      "outputs": [
+        {
+          "path": "edit/captions.json",
+          "schema": "captions"
+        }
+      ],
+      "depends_on": [
+        "narration",
+        "style"
+      ],
+      "requires_gates": []
+    },
+    "assembly": {
+      "skill": "video-editor",
+      "description": "FFmpeg assembly: clips, transitions, narration, SFX, music, caption overlay, loudness, export and previews.",
+      "outputs": [
+        {
+          "path": "edit/edit.json",
+          "schema": "edit"
+        }
+      ],
+      "depends_on": [
+        "render",
+        "narration",
+        "sound",
+        "music",
+        "captions"
+      ],
+      "requires_gates": []
+    },
+    "qc": {
+      "skill": "quality-control-director",
+      "description": "Automated and human-style checks of script, storyboard, Blender, audio and final video; QC report. A failed blocker means not complete.",
+      "outputs": [
+        {
+          "path": "qc/qc_report.json",
+          "schema": "qc"
+        },
+        {
+          "path": "qc/qc_report.md",
+          "schema": null
+        }
+      ],
+      "depends_on": [
+        "assembly"
+      ],
+      "requires_gates": []
+    },
+    "final": {
+      "skill": "production-manager",
+      "description": "After the user has watched and approved the QC-passed video, package deliverables, credits, production report and data into output/.",
+      "outputs": [],
+      "depends_on": [
+        "qc"
+      ],
+      "requires_gates": [
+        "final"
+      ]
+    }
+  },
+  "output_keys_note": "An output's document key defaults to its schema name; 'key' is set where two outputs share a schema (render/preview, qc/preview_review). Cross-checks and validation refer to documents by key."
+}

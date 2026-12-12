@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "schema": "animation",
+    "version": 1,
+    "project": "example",
+    "created_by": "animation-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "tracks": [
+        {
+          "id": "s01_t01",
+          "target": "<character ref or object name>",
+          "type": "procedural",
+          "beat_id": "s01.b1",
+          "start_s": 0,
+          "end_s": 1,
+          "procedural": { "recipe": "float_bob", "params": { "amplitude_m": 0.05, "period_s": 2.4 } },
+          "notes": "<why this motion; slow motion or dramatic licence stated here>"
+        }
+      ]
+    }
+  ]
+}

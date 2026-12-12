@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "schema": "qc",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "quality-control-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "kind": "preview_review",
+  "verdict": "fail",
+  "deliverable": "render/preview/demo-hammer-feather_preview.mp4",
+  "checks": [
+    {
+      "id": "preview_complete",
+      "category": "render",
+      "severity": "blocker",
+      "status": "fail",
+      "automated": true,
+      "detail": "0 of 4 scenes rendered at preview quality (fixture).",
+      "fix": "lighting-rendering: run the preview pass."
+    },
+    {
+      "id": "storyboard_match",
+      "category": "storyboard_match",
+      "severity": "major",
+      "status": "skipped",
+      "automated": false,
+      "detail": "Needs the preview contact sheet to compare against storyboard beats."
+    }
+  ],
+  "summary": "Preview not rendered yet; nothing to review.",
+  "recommendations": [
+    "Render the preview, build a contact sheet, then compare shot by shot with storyboard.md."
+  ]
+}

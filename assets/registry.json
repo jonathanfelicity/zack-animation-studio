@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "schema": "asset_registry",
+    "version": 1,
+    "created_by": "production-manager",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "notes": "Register every third-party or generated file here, with its licence, before it is used in a production."
+  },
+  "assets": [
+    {
+      "id": "font-caption-primary",
+      "type": "font",
+      "path": "assets/fonts/inter/Inter.woff2",
+      "source": {
+        "name": "Inter typeface (copied from Blender 5.2.2 bundled datafiles)",
+        "url": "https://github.com/rsms/inter",
+        "author": "The Inter Project Authors (Rasmus Andersson)",
+        "original_filename": "/Applications/Blender.app/Contents/Resources/5.2/datafiles/fonts/Inter.woff2"
+      },
+      "license": {
+        "name": "SIL Open Font License 1.1 (OFL-1.1)",
+        "url": "https://github.com/rsms/inter/blob/master/LICENSE.txt",
+        "commercial_use": "allowed",
+        "attribution_required": false,
+        "attribution_text": "Inter typeface by The Inter Project Authors, SIL Open Font License 1.1",
+        "verified_at": "2026-12-12",
+        "notes": "Licence text fetched from https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt on 2026-12-12 and stored next to the font as assets/fonts/inter/LICENSE.txt. It declares no Reserved Font Name. Blender's own licence list (Blender.app/Contents/Resources/text/license/license.md) also names Inter under OFL-1.1, Copyright 2020 The Inter Project Authors. The OFL allows use, embedding and redistribution with the licence text, but not selling the font by itself. Video frames rendered with the font are documents created with it, and the OFL places no restriction on them, commercial use included. Blender loads the woff2 directly (Inter Variable, default Regular instance), so no conversion was made.",
+        "platforms": ["any"],
+        "proof_file": "assets/fonts/inter/LICENSE.txt"
+      },
+      "added_at": "2026-12-12",
+      "sha256": "fb865a5087637ba194b14aef6f0558214f3c4b3ec939e3c0812c66de41036a47",
+      "tags": ["caption", "house", "ofl", "variable-font"],
+      "notes": "House caption font. The id is the role that design/style.json and captions.json use (font-caption-primary), so the role now points to Inter. Used by scripts/captions/render_overlay.py."
+    }
+  ]
+}

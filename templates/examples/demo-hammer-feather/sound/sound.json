@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "schema": "sound",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "sound-designer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 3,
+    "notes": "Illustrative example fixture. Every cue is studio-generated (scripts/audio/synth.py renders the 'generated' recipes into sound/generated/; original work, no third-party licence). No audio files are stored in the example."
+  },
+  "mix": {
+    "target_lufs": -14,
+    "true_peak_dbtp": -1.0,
+    "narration_gain_db": 0,
+    "music_bed_db": -20,
+    "ducking": {
+      "enabled": true,
+      "threshold": 0.05,
+      "ratio": 8,
+      "attack_ms": 20,
+      "release_ms": 350
+    }
+  },
+  "cues": [
+    {
+      "id": "amb01",
+      "kind": "ambience",
+      "scene_id": "s01",
+      "at_s": 0.0,
+      "asset_id": "bed-backyard-day",
+      "file": "sound/generated/bed-backyard-day.wav",
+      "gain_db": -8,
+      "duration_s": 11.8,
+      "fade_in_s": 0.5,
+      "fade_out_s": 0.0,
+      "loop": true,
+      "spans_scenes": [
+        "s01",
+        "s02"
+      ],
+      "description": "Light wind and distant birdsong under both Earth scenes. Ends hard (no fade) on the smash cut to the starfield.",
+      "generated": {
+        "recipe": "outdoor_day",
+        "seed": 11,
+        "params": {
+          "pitch": 1.0,
+          "density": 0.8,
+          "birds_gain": 0.45
+        }
+      }
+    },
+    {
+      "id": "sfx01",
+      "kind": "sfx",
+      "scene_id": "s01",
+      "at_s": 0.3,
+      "asset_id": "foley-cloth-raise",
+      "file": "sound/generated/foley-cloth-raise.wav",
+      "gain_db": -16,
+      "sync_to": "s01.b1",
+      "duration_s": 0.8,
+      "fade_out_s": 0.05,
+      "description": "Soft cloth whoosh as Theo's arms rise.",
+      "generated": {
+        "recipe": "rustle",
+        "seed": 2,
+        "params": {
+          "low_hz": 700,
+          "high_hz": 4500,
+          "flutter_hz": 16
+        }
+      }
+    },
+    {
+      "id": "sfx02",
+      "kind": "transition",
+      "scene_id": "s02",
+      "at_s": 0.0,
+      "asset_id": "house-tick-01",
+      "file": "sound/generated/house-tick-01.wav",
+      "gain_db": -18,
+      "duration_s": 0.04,
+      "description": "House tick on the s01→s02 cut (storyboard: cut, so tick only, no whoosh).",
+      "generated": {
+        "recipe": "tick",
+        "seed": 1,
+        "params": {
+          "freq": 1760
+        }
+      }
+    },
+    {
+      "id": "sfx03",
+      "kind": "sfx",
+      "scene_id": "s02",
+      "at_s": 0.3,
+      "asset_id": "foley-release-rustle",
+      "file": "sound/generated/foley-release-rustle.wav",
+      "gain_db": -16,
+      "sync_to": "s02.b1",
+      "duration_s": 0.4,
+      "fade_out_s": 0.03,
+      "description": "Soft release rustle as both objects are let go.",
+      "generated": {
+        "recipe": "rustle",
+        "seed": 5,
+        "params": {
+          "low_hz": 1200,
+          "high_hz": 6000,
+          "flutter_hz": 26
+        }
+      }
+    },
+    {
+      "id": "sfx04",
+      "kind": "sfx",
+      "scene_id": "s02",
+      "at_s": 2.4,
+      "asset_id": "thud-lawn-heavy",
+      "file": "sound/generated/thud-lawn-heavy.wav",
+      "gain_db": -4,
+      "sync_to": "s02.b2",
+      "duration_s": 0.9,
+      "description": "Hammer thud into the grass. Lands just after 'Air pushes back' begins, in a stressed-word gap.",
+      "generated": {
+        "recipe": "thud",
+        "seed": 3,
+        "params": {
+          "f0": 55,
+          "brightness_hz": 900,
+          "decay_s": 0.25
+        }
+      }
+    },
+    {
+      "id": "sfx05",
+      "kind": "sfx",
+      "scene_id": "s02",
+      "at_s": 3.1,
+      "asset_id": "air-swish-soft",
+      "file": "sound/generated/air-swish-soft.wav",
+      "gain_db": -18,
+      "sync_to": "s02.b2",
+      "duration_s": 1.6,
+      "fade_in_s": 0.2,
+      "fade_out_s": 0.4,
+      "description": "Faint air swish with the air-flow particles pushing up on the feather.",
+      "generated": {
+        "recipe": "whoosh",
+        "seed": 9,
+        "params": {
+          "low_hz": 400,
+          "high_hz": 3000,
+          "peak_at": 0.4,
+          "pan_hz": 0.8
+        }
+      }
+    },
+    {
+      "id": "amb02",
+      "kind": "ambience",
+      "scene_id": "s03",
+      "at_s": 0.0,
+      "asset_id": "house-subhum-01",
+      "file": "sound/generated/house-subhum-01.wav",
+      "gain_db": -14,
+      "duration_s": 10.4,
+      "fade_in_s": 0.0,
+      "fade_out_s": 1.0,
+      "loop": true,
+      "description": "Smash cut into near silence: low sub hum only (no airborne sound on the Moon).",
+      "generated": {
+        "recipe": "drone",
+        "seed": 4,
+        "params": {
+          "f0": 41,
+          "cutoff_hz": 300
+        }
+      }
+    },
+    {
+      "id": "sfx06",
+      "kind": "stinger",
+      "scene_id": "s03",
+      "at_s": 4.9,
+      "asset_id": "house-subswell-01",
+      "file": "sound/generated/house-subswell-01.wav",
+      "gain_db": -10,
+      "sync_to": "s03.b2",
+      "duration_s": 1.5,
+      "description": "Reveal swell into ~0.3 s near-silence before the payoff line 'Both fell side by side…'.",
+      "generated": {
+        "recipe": "subswell",
+        "seed": 1,
+        "params": {
+          "f0": 45
+        }
+      }
+    },
+    {
+      "id": "sfx07",
+      "kind": "sfx",
+      "scene_id": "s03",
+      "at_s": 9.3,
+      "asset_id": "thump-contact-low",
+      "file": "sound/generated/thump-contact-low.wav",
+      "gain_db": -12,
+      "sync_to": "s03.b2",
+      "duration_s": 0.6,
+      "description": "Muted contact-borne thump at the landing frame, as if felt through the suit and boots. Low-passed ≤400 Hz, no air.",
+      "generated": {
+        "recipe": "thud",
+        "seed": 6,
+        "params": {
+          "f0": 50,
+          "brightness_hz": 400,
+          "decay_s": 0.2
+        }
+      }
+    },
+    {
+      "id": "sfx08",
+      "kind": "transition",
+      "scene_id": "s04",
+      "at_s": 0.0,
+      "asset_id": "house-tick-01",
+      "file": "sound/generated/house-tick-01.wav",
+      "gain_db": -18,
+      "duration_s": 0.04,
+      "description": "House tick on the s03→s04 cut.",
+      "generated": {
+        "recipe": "tick",
+        "seed": 1,
+        "params": {
+          "freq": 1760
+        }
+      }
+    },
+    {
+      "id": "sfx09",
+      "kind": "sfx",
+      "scene_id": "s04",
+      "at_s": 0.4,
+      "asset_id": "house-measure-draw",
+      "file": "sound/generated/house-measure-draw.wav",
+      "gain_db": -18,
+      "sync_to": "s04.b1",
+      "duration_s": 1.2,
+      "description": "Thin rising tone while the Measure Line draws; tick when the value appears.",
+      "generated": {
+        "recipe": "rise",
+        "seed": 1,
+        "params": {
+          "f_start": 900,
+          "f_end": 1400
+        }
+      }
+    }
+  ],
+  "missing": []
+}

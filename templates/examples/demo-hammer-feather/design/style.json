@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "schema": "style",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "visual-style-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 2,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+  },
+  "house_style_version": 1,
+  "deviation": "none",
+  "approval_required": false,
+  "world_concept": "A sunlit backyard diorama that the camera leaves through the sky and re-enters as a grey lunar diorama under black sky.",
+  "palette": {
+    "primary": [
+      "#1E2126",
+      "#F2EDE4",
+      "#0F6E78"
+    ],
+    "accent": "#FF6A2B",
+    "danger": "#E8735A",
+    "notes": "Earth scenes warm; Moon scenes neutral grey with Ember Orange only on Theo. The Measure Line is Signal Yellow, as the house style specifies for measurement callouts."
+  },
+  "lighting_mood": "Crisp daylight on Earth; single hard sun and black sky on the Moon.",
+  "intensity_arc": [
+    {
+      "scene_id": "s01",
+      "level": 4
+    },
+    {
+      "scene_id": "s02",
+      "level": 4
+    },
+    {
+      "scene_id": "s03",
+      "level": 7,
+      "note": "contrast and silence peak at the drop"
+    },
+    {
+      "scene_id": "s04",
+      "level": 3
+    }
+  ],
+  "materials": [
+    "matte diorama ground",
+    "brushed steel hammer",
+    "soft translucent feather"
+  ],
+  "camera_language": [
+    "slow push-ins on questions",
+    "low angle for drops",
+    "crane between worlds"
+  ],
+  "composition_rules": [
+    "subject in the middle third of the vertical frame",
+    "keep the lower 30% clear for captions"
+  ],
+  "signature_devices": [
+    "ghost_trail",
+    "measure_line"
+  ],
+  "captions": {
+    "font_asset_id": "font-caption-primary",
+    "position_y_pct": 66,
+    "max_words": 4,
+    "highlight_color": "#FF6A2B"
+  },
+  "render_preset_final": "eevee_final",
+  "originality_check": "Uses the studio's Diorama Realism palette, Theo and its own signature devices; no reference to any other channel's look.",
+  "rationale": "House style unchanged; the only project-specific choice is the warm-to-neutral shift between Earth and Moon."
+}

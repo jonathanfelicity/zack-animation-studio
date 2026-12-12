@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/render.schema.json",
+  "title": "Render manifest",
+  "description": "render/render.json (final) and render/preview.json (preview), written by scripts/rendering/render_scene.py (lighting-rendering). Frames are rendered as PNG sequences so an interrupted render resumes from the last missing frame.",
+  "type": "object",
+  "required": [
+    "meta",
+    "preset",
+    "engine",
+    "resolution",
+    "fps",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "preset": {
+      "type": "string"
+    },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "BLENDER_EEVEE",
+        "CYCLES",
+        "BLENDER_WORKBENCH"
+      ]
+    },
+    "device": {
+      "type": "string",
+      "enum": [
+        "METAL",
+        "CPU"
+      ]
+    },
+    "resolution": {
+      "$ref": "common.schema.json#/$defs/resolution"
+    },
+    "fps": {
+      "$ref": "common.schema.json#/$defs/fps"
+    },
+    "blender_version": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "status",
+          "frames_expected",
+          "frames_rendered",
+          "frames_dir"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": {
+            "$ref": "common.schema.json#/$defs/scene_id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "rendering",
+              "done",
+              "partial",
+              "failed"
+            ]
+          },
+          "frames_expected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frames_rendered": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frames_dir": {
+            "$ref": "common.schema.json#/$defs/rel_path"
+          },
+          "preset": {
+            "type": "string",
+            "description": "Preset these frames were rendered with (config/render_presets.json). A different preset makes existing frames stale."
+          },
+          "blend_file": {
+            "$ref": "common.schema.json#/$defs/rel_path",
+            "description": "Scene file rendered (scenes/<sNN>.blend)."
+          },
+          "blend_sha256": {
+            "$ref": "common.schema.json#/$defs/sha256",
+            "description": "Hash of the .blend the frames came from. If the scene is rebuilt the runner discards the old frames before rendering."
+          },
+          "missing_frames": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "invalid_frames": {
+            "type": "array",
+            "description": "Frames that exist but failed checks (zero bytes, unreadable, fully black when not expected).",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "clip_file": {
+            "$ref": "common.schema.json#/$defs/rel_path",
+            "description": "Encoded intermediate clip for this scene."
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "render_time_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "avg_frame_s": {
+            "$ref": "common.schema.json#/$defs/seconds"
+          },
+          "peak_memory_mb": {
+            "type": "number",
+            "minimum": 0
+          },
+          "started_at": {
+            "$ref": "common.schema.json#/$defs/datetime"
+          },
+          "finished_at": {
+            "$ref": "common.schema.json#/$defs/datetime"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "done"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "missing_frames": {
+              "maxItems": 0
+            },
+            "invalid_frames": {
+              "maxItems": 0
+            }
+          }
+        }
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "preview",
+        "final"
+      ]
+    },
+    "resolution_percentage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Blender resolution percentage; resolution is the base size."
+    }
+  }
+}

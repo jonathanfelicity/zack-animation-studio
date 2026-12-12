@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/shots.schema.json",
+  "title": "Camera plan",
+  "description": "plans/shots.json, written by cinematography-director. Times are scene-local seconds. Shots inside a scene must cover the scene without gaps; a cut is a new shot.",
+  "type": "object",
+  "required": ["meta", "sensor_width_mm", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "sensor_width_mm": { "type": "number", "minimum": 1, "maximum": 100, "description": "Default 36 (full frame). Blender sensor fit is set per aspect by the build script." },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "shots"],
+        "additionalProperties": false,
+        "properties": {
+          "scene_id": { "$ref": "common.schema.json#/$defs/scene_id" },
+          "shots": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/shot" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "camera_key": {
+      "type": "object",
+      "required": ["position", "look_at"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "$ref": "common.schema.json#/$defs/vec3" },
+        "look_at": {
+          "description": "World point or the name of an object/character to aim at.",
+          "oneOf": [
+            { "$ref": "common.schema.json#/$defs/vec3" },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
+        "lens_mm": { "type": "number", "minimum": 8, "maximum": 300 },
+        "roll_deg": { "type": "number", "minimum": -45, "maximum": 45 }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": ["id", "start_s", "end_s", "shot_size", "angle", "lens_mm", "movement", "start", "purpose"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/shot_id" },
+        "start_s": { "$ref": "common.schema.json#/$defs/seconds" },
+        "end_s": { "$ref": "common.schema.json#/$defs/positive_seconds" },
+        "shot_size": { "type": "string", "enum": ["extreme_wide", "wide", "full", "medium", "medium_close", "close_up", "extreme_close_up", "macro", "pov", "overhead"] },
+        "angle": { "type": "string", "enum": ["eye_level", "low", "high", "birds_eye", "worms_eye", "dutch", "over_shoulder"] },
+        "lens_mm": { "type": "number", "minimum": 8, "maximum": 300 },
+        "movement": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "type": "string", "enum": ["static", "push_in", "pull_out", "pan", "tilt", "dolly", "truck", "orbit", "crane", "track", "handheld", "zoom", "rack_focus", "fly_through"] },
+            "easing": { "type": "string", "enum": ["linear", "ease_in", "ease_out", "ease_in_out", "constant_then_snap"] },
+            "follow_target": { "type": "string", "description": "Object/character the camera tracks." },
+            "shake": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "amplitude": { "type": "number", "minimum": 0, "maximum": 1 },
+                "frequency_hz": { "type": "number", "minimum": 0, "maximum": 30 }
+              }
+            }
+          }
+        },
+        "start": { "$ref": "#/$defs/camera_key" },
+        "end": { "$ref": "#/$defs/camera_key", "description": "Omit for static shots." },
+        "dof": {
+          "type": "object",
+          "required": ["enabled"],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "focus_target": { "type": "string" },
+            "f_stop": { "type": "number", "minimum": 0.5, "maximum": 64 },
+            "rack_to": { "type": "string", "description": "Second focus target for a rack focus." }
+          }
+        },
+        "composition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rule": { "type": "string", "enum": ["centered", "rule_of_thirds", "leading_lines", "symmetry", "frame_within_frame", "negative_space"] },
+            "subject_screen_pos": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0, "maximum": 1 },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Normalised (x, y) from the top-left."
+            }
+          }
+        },
+        "purpose": { "type": "string", "description": "Why this shot: what it reveals or emphasises." }
+      }
+    }
+  }
+}

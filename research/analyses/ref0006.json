@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "schema": "reference_analysis",
+    "version": 1,
+    "created_by": "reference-video-analyst",
+    "created_at": "2026-12-12T07:39:31Z",
+    "updated_at": "2026-12-12T07:39:31Z",
+    "revision": 1,
+    "notes": "Captions-only analysis: no video was downloaded or viewed. Script numbers from scripts/research/transcript_metrics.py after de-duplicating rolling caption lines. Same genre as our Jupiter video, so its framing is recorded mainly to stay clearly different."
+  },
+  "id": "ref0006",
+  "url": "https://www.youtube.com/shorts/xAb-Bisuc1w",
+  "title": "What If You Fell Into Neptune? #Shorts #Neptune",
+  "channel": "What If",
+  "published_at": "2026-11-14",
+  "captured_at": "2026-12-12",
+  "public_views": 50802,
+  "duration_s": 179,
+  "transcript_file": "research/transcripts/ref0006.txt",
+  "transcript_source": "auto_captions",
+  "hook": {
+    "basis": "measured",
+    "first_sentence": "This is Neptune, the windiest, most brutal planet you'll see in the solar system.",
+    "first_sentence_duration_s": 7.1,
+    "first_frame": "Not observed (no video viewed). The captions carry no speech for the first 10.6 s (measured).",
+    "first_second": "No narration in the first 10.6 s; the opening relies on picture and music (presence of speech measured, picture not observed).",
+    "places_viewer_in_situation": false,
+    "subject_named_immediately": false,
+    "surprising_scenario": true,
+    "unresolved_problem": true,
+    "categories": [
+      "hypothetical_scenario",
+      "dangerous_situation"
+    ],
+    "curiosity_gap": "What is at the core of Neptune, and what makes it violent and 'valuable'? The host lists three promised payoffs up front.",
+    "why_it_works": "A spoken roadmap ('all the way to its core… violent winds… why it can make you rich') promises three payoffs, so the viewer waits for each."
+  },
+  "script": {
+    "basis": "measured",
+    "words": 307,
+    "sentences": 32,
+    "spoken_duration_s": 165.6,
+    "words_per_second": 1.85,
+    "central_ideas": 3,
+    "progression": [
+      "0–10.6 s: no narration",
+      "10.6–25 s: subject named with a superlative, then a self-deprecating joke",
+      "25–44 s: host introduction and a roadmap of three promised payoffs",
+      "59–79 s: a companion device states facts wrongly and the host corrects them",
+      "91–115 s: basic facts (ice giant, no solid surface, cold, dark, far from the Sun)",
+      "115–134 s: admits the visuals are colour-corrected, with a before/after",
+      "134–165 s: magnetic field disables the ship, so the host must 'dive in'",
+      "165–176 s: list of obstacles ahead (wind, crystal rain, molten mantle); ends without reaching them"
+    ],
+    "transitions": [
+      "'Today, I'm taking a deep dive…'",
+      "'Not to worry, though.'",
+      "'So, the problem is…'",
+      "'If you're planning to reach the core…'"
+    ],
+    "curiosity_gaps": [
+      "What is at the core?",
+      "Why can Neptune make you rich?"
+    ],
+    "reversals": [
+      "Wrong facts corrected",
+      "The ship fails, so the dive becomes forced"
+    ],
+    "payoff": "No payoff inside the Short (estimated from the captions): it ends on the obstacles still ahead, apparently as a teaser for a longer video.",
+    "ending": "A cliffhanger listing what lies deeper."
+  },
+  "shots": [],
+  "editing": {
+    "basis": "assumed",
+    "notes": "Not observed (captions only). The captions show long stretches without narration (10.6 s at the start, about 15 s around 0:45–0:59), suggesting music- or SFX-led visual passages."
+  },
+  "sound": {
+    "basis": "estimated",
+    "delivery": "First-person comedic host with a companion voice; 1.85 words per second over the narrated span (measured).",
+    "pauses": "Long non-narrated passages (measured from caption timing).",
+    "music": "Music tagged in the captions (presence measured)."
+  },
+  "visual_style_notes": "Recorded only to AVOID: a named first-person comedic host with a catchphrase greeting, an AI sidekick that gets facts wrong as a running gag, and a ship-failure 'forced dive' tour structure. Our Jupiter video uses a silent protagonist (Theo), a calm narrator, no catchphrases and no sidekick, and one central mechanism instead of a multi-stop tour.",
+  "lessons": [
+    "If the hook promises several payoffs, the video must deliver them inside the same Short. Ending on a list of what is still ahead leaves the viewer's question unanswered.",
+    "State a wrong intuition out loud, then correct it; the correction makes the viewer feel they learned something.",
+    "Say when visuals are enhanced or simplified ('colour-corrected'); honesty about the picture builds trust and fits our labelling of simplifications.",
+    "Name the subject in the first second of narration. Ten seconds without narration is a long time to hold a viewer on a question that hasn't been asked yet (a principle from our hook rules, not measured retention).",
+    "A multi-stop tour needs minutes. A 40-second Short has room for one mechanism, carried by one continuous journey."
+  ],
+  "confidence": "low",
+  "tags": [
+    "same_genre",
+    "planet_fall",
+    "host_format_avoid",
+    "teaser_ending"
+  ]
+}

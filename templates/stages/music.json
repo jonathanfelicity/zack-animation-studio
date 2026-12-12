@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "schema": "music",
+    "version": 1,
+    "project": "example",
+    "created_by": "music-director",
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-01-01T00:00:00Z",
+    "revision": 1
+  },
+  "approach": "none",
+  "mood_map": [
+    {
+      "scene_id": "s01",
+      "energy": 5,
+      "tension": 5,
+      "mood": "curiosity",
+      "music_on": false
+    }
+  ],
+  "tracks": [],
+  "silences": [],
+  "rationale": "<why this approach; every track needs a registered licence>"
+}

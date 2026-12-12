@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/topic.schema.json",
+  "title": "Topic selection",
+  "description": "research/topic.json, written by viral-topic-researcher. Shortlist of evaluated concepts and the selected one. Approval gate: topic. Scores rank ideas; they do not predict virality.",
+  "type": "object",
+  "required": ["meta", "candidates", "selected_id", "selection_rationale"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/meta" },
+    "seed": { "type": "string", "description": "The user's starting idea or category, if any." },
+    "candidates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/idea" } },
+    "selected_id": { "type": "string", "pattern": "^t[0-9]{2,4}$" },
+    "selection_rationale": { "type": "string", "minLength": 10 },
+    "backlog_ids": { "type": "array", "items": { "type": "string", "pattern": "^t[0-9]{2,4}$" }, "description": "Ids also recorded in research/topic-backlog/backlog.json." }
+  },
+  "$defs": {
+    "similar_video": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "channel": { "type": "string" },
+        "url": { "type": "string" },
+        "public_views": { "type": "integer", "minimum": 0 },
+        "views_captured_at": { "type": "string", "format": "date" },
+        "how_ours_differs": { "type": "string" }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "description": "1–5 per criterion, rubric in viral-topic-researcher/references/scoring-model.md. production_complexity and similarity_to_existing: 5 = simplest / most different.",
+      "required": ["curiosity", "visual_potential", "originality", "story_potential", "simplicity", "factual_reliability", "payoff_surprise", "source_availability", "similarity_to_existing", "production_complexity"],
+      "additionalProperties": false,
+      "properties": {
+        "curiosity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "visual_potential": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "originality": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "story_potential": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "simplicity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "factual_reliability": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "payoff_surprise": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "source_availability": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "similarity_to_existing": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "production_complexity": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "idea": {
+      "type": "object",
+      "required": ["id", "working_title", "premise", "hook", "curiosity_question", "central_explanation", "payoff", "visual_concept", "why_interesting", "fact_check_needs", "similar_videos", "originality_assessment", "difficulty", "category", "scores"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^t[0-9]{2,4}$" },
+        "working_title": { "type": "string", "minLength": 3 },
+        "premise": { "type": "string", "minLength": 10, "description": "One sentence." },
+        "hook": { "type": "string" },
+        "hook_category": { "$ref": "common.schema.json#/$defs/hook_category" },
+        "curiosity_question": { "type": "string" },
+        "central_explanation": { "type": "string" },
+        "payoff": { "type": "string" },
+        "visual_concept": { "type": "string", "description": "The one coherent 3D world and camera journey." },
+        "why_interesting": { "type": "string" },
+        "fact_check_needs": { "type": "array", "items": { "type": "string" } },
+        "similar_videos": { "type": "array", "items": { "$ref": "#/$defs/similar_video" } },
+        "originality_assessment": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["low", "medium", "high"] },
+        "category": { "type": "string", "enum": ["human_biology", "medical_mechanism", "everyday_object", "hidden_engineering", "science", "physics", "space", "animals", "history", "survival", "technology", "natural_phenomenon", "unexpected_consequence", "misconception", "other"] },
+        "scores": { "$ref": "#/$defs/scores" },
+        "total": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

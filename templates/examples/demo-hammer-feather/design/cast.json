@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "schema": "cast",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "character-designer",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "characters": [
+    {
+      "ref": "theo",
+      "library_id": "theo",
+      "role": "Audience stand-in who poses the question and runs the drop on Earth",
+      "wardrobe": "utility_jacket",
+      "scenes": ["s01", "s02"],
+      "per_scene_state": [
+        {
+          "scene_id": "s01",
+          "state": "Standing centre lawn; hammer in right hand, feather in left; raises both to head height",
+          "expression": "curious",
+          "props": ["hammer", "feather"]
+        },
+        {
+          "scene_id": "s02",
+          "state": "Holds both objects at head height, then opens both hands to release them",
+          "expression": "surprise",
+          "props": ["hammer", "feather"]
+        }
+      ],
+      "notes": "Library status is 'concept': Theo needs the Phase 4 build (MPFB + Mixamo + shape keys) or a procedural stand-in before s01/s02 can render. Face only matters in s01 (push-in to medium close)."
+    }
+  ],
+  "requests": [
+    {
+      "ref": "astronaut",
+      "description": "Generic 1970s-style lunar EVA suit silhouette: plain white suit with simplified panels, backpack box, rounded helmet with a gold visor always lowered so no face is visible. No flags, mission patches, name tags, agency insignia or likeness of any real astronaut. Proportions 6.5 heads (suit-inflated). Only needs to lift both arms, open the hands and tilt the head; seen extreme-wide to medium-close.",
+      "plan": "procedural_bpy"
+    }
+  ]
+}

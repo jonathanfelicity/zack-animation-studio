@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "schema": "story",
+    "version": 1,
+    "project": "demo-hammer-feather",
+    "created_by": "story-director",
+    "created_at": "2026-12-12T12:00:00Z",
+    "updated_at": "2026-12-12T12:00:00Z",
+    "revision": 1,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+  },
+  "title": "The Hammer and the Feather",
+  "logline": "Theo drops a hammer and a feather on Earth and the feather loses, but on the airless Moon the same race ends in a perfect tie.",
+  "central_concept": "If you drop a hammer and a feather together, which lands first, and why does the answer change on the Moon?",
+  "format": "short",
+  "target_duration_s": 30,
+  "audience": "general, 13+",
+  "tone": ["curious", "playful", "awe"],
+  "hook": {
+    "text": "Drop a hammer and a feather at the same time.",
+    "type": "direct_question",
+    "visual": "Theo's hands are already rising into frame, a steel hammer in the right and a white feather in the left, as the camera starts a slow push-in on a sunny lawn.",
+    "alternatives": [
+      "You'd think the hammer wins. On the Moon, it doesn't.",
+      "This feather fell as fast as a hammer, and it wasn't a trick."
+    ]
+  },
+  "structure": {
+    "model": "comparison",
+    "acts": [
+      { "name": "The question", "purpose": "Pose the race and let the viewer guess", "approx_share": 0.2 },
+      { "name": "Earth result", "purpose": "Confirm the expected answer and name the culprit: air", "approx_share": 0.2 },
+      { "name": "Moon test", "purpose": "Remove the air and show the tie", "approx_share": 0.35 },
+      { "name": "The principle", "purpose": "Gravity treats both the same; air made the difference", "approx_share": 0.25 }
+    ]
+  },
+  "scene_progression": [
+    {
+      "order": 1,
+      "summary": "Theo lifts a hammer and a feather and asks which lands first.",
+      "purpose": "hook",
+      "tension": 5,
+      "visual_idea": "Both objects rise into frame; Theo glances between them as the camera pushes in."
+    },
+    {
+      "order": 2,
+      "summary": "On Earth the feather drifts while the hammer thuds into the lawn; air is the reason.",
+      "purpose": "setup",
+      "tension": 4,
+      "visual_idea": "Low shot of the drop, then a close tracking shot of the feather with air-flow streaks and a Ghost Trail."
+    },
+    {
+      "order": 3,
+      "summary": "On the airless Moon, an anonymous astronaut repeats the drop and both land together.",
+      "purpose": "reveal",
+      "tension": 8,
+      "visual_idea": "Crane down from the stars to the astronaut; slow-motion side view of both falling side by side and one shared dust puff."
+    },
+    {
+      "order": 4,
+      "summary": "Gravity pulls equally; air was the only thing holding the feather back.",
+      "purpose": "resolution",
+      "tension": 3,
+      "visual_idea": "Measure Line and two identical Ghost Trails, then pull out to Earth's thin blue atmosphere over the lunar horizon."
+    }
+  ],
+  "open_loops": [
+    {
+      "setup": "Which one hits the ground first?",
+      "payoff": "On the Moon they land at the same instant; on Earth only air made the feather lose.",
+      "payoff_at_order": 3
+    }
+  ],
+  "climax": {
+    "description": "With no air to slow it, the feather falls exactly as fast as the hammer and both touch down together.",
+    "visual": "Slow-motion side view of hammer and feather falling in parallel; a single dust puff rises where both land at once."
+  },
+  "ending": {
+    "type": "payoff",
+    "description": "Reframe the result: gravity was never unfair; air was the difference all along.",
+    "final_line": "Air was the only thing holding the feather back."
+  },
+  "narration_draft": "Drop a hammer and a feather at the same time. Which one hits the ground first? On Earth, the feather loses. Air pushes back on it far more than on the hammer. But in 1971, an astronaut tried it on the Moon, where there is almost no air. Both fell side by side and landed at the same instant. Gravity pulls on everything the same way. Air was the only thing holding the feather back.",
+  "science": {
+    "key_facts": [
+      { "fact": "Apollo 15 commander David Scott dropped a hammer and a falcon feather on the Moon in 1971 and they landed together.", "source": "NASA Apollo 15 mission records (Apollo Lunar Surface Journal)", "confidence": "high" },
+      { "fact": "Without air resistance, all objects fall with the same acceleration regardless of mass.", "source": "Physics textbook consensus (equivalence of gravitational and inertial mass)", "confidence": "high" },
+      { "fact": "The Moon has no substantial atmosphere.", "source": "NASA Moon fact sheet", "confidence": "high" },
+      { "fact": "On Earth, air resistance slows a feather far more than a hammer.", "source": "Physics textbook consensus (drag relative to weight)", "confidence": "high" },
+      { "fact": "Falling 1.5 m takes about 0.55 s on Earth (g = 9.81 m/s²) and about 1.36 s on the Moon (g = 1.62 m/s²), ignoring air.", "source": "t = sqrt(2h/g); NASA lunar surface gravity value", "confidence": "high" }
+    ],
+    "uncertainties": [],
+    "dramatic_licence": [
+      "The astronaut is a generic, unbadged figure, not a likeness of the real crew member.",
+      "The Moon fall is shown in slow motion; in real time it takes about 1.4 s from shoulder height.",
+      "Air-flow streaks around the feather are a visual metaphor for air resistance, not visible air."
+    ]
+  },
+  "feasibility": {
+    "risk": "low",
+    "notes": "All environments and props are procedural. Theo needs his library build (rig + hand pose); the astronaut is a simple procedural suit.",
+    "needs_new_assets": ["astronaut (procedural suit, no insignia)", "theo rigged build (library entry is concept only)"]
+  },
+  "concept_scores": {
+    "curiosity": 4,
+    "visual_potential": 5,
+    "scientific_grounding": 5,
+    "emotional_stakes": 3,
+    "feasibility": 5,
+    "originality": 3
+  }
+}

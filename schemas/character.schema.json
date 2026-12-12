@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/character.schema.json",
+  "title": "Character library entry",
+  "description": "assets/characters/<id>/character.json, owned by character-designer. One reusable character with its look, rig and source files.",
+  "type": "object",
+  "required": ["meta", "id", "name", "status", "archetype", "appearance", "rig", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "common.schema.json#/$defs/library_meta" },
+    "id": { "$ref": "common.schema.json#/$defs/asset_id" },
+    "name": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["concept", "modeled", "rigged", "production_ready"],
+      "description": "concept = spec only, no 3D file yet. production_ready = rigged, expressions working, tested in a render."
+    },
+    "archetype": { "type": "string", "description": "Story function, e.g. 'everyman protagonist', 'expert guide'." },
+    "description": { "type": "string" },
+    "appearance": {
+      "type": "object",
+      "required": ["age_range", "build", "height_m", "head_heights", "skin_tone", "hair", "wardrobes", "default_wardrobe"],
+      "additionalProperties": false,
+      "properties": {
+        "age_range": { "type": "string" },
+        "build": { "type": "string" },
+        "height_m": { "type": "number", "minimum": 0.1, "maximum": 50 },
+        "head_heights": { "type": "number", "minimum": 2, "maximum": 9, "description": "Body height in head units (house style: 6.5)." },
+        "skin_tone": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "eye_color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "hair": {
+          "type": "object",
+          "required": ["style", "color"],
+          "additionalProperties": false,
+          "properties": {
+            "style": { "type": "string" },
+            "color": { "$ref": "common.schema.json#/$defs/color_hex" }
+          }
+        },
+        "distinguishing_features": { "type": "array", "items": { "type": "string" } },
+        "silhouette_notes": { "type": "string" },
+        "wardrobes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "items", "palette"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "common.schema.json#/$defs/asset_id" },
+              "items": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "palette": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/color_hex" } }
+            }
+          }
+        },
+        "default_wardrobe": { "$ref": "common.schema.json#/$defs/asset_id" }
+      }
+    },
+    "expressions": {
+      "type": "array",
+      "description": "Supported facial expressions, named from the standard set in character-designer/references/expressions-and-poses.md.",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "poses": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "rig": {
+      "type": "object",
+      "required": ["type", "facial"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["mixamo", "rigify", "mpfb", "custom", "none"] },
+        "skeleton": { "type": "string", "description": "e.g. 'mixamo_standard' so Mixamo clips can be shared across characters." },
+        "facial": { "type": "string", "enum": ["shape_keys", "bones", "texture_swap", "none"] },
+        "shape_keys": { "type": "array", "items": { "type": "string" } },
+        "root_bone": { "type": "string" },
+        "scale_note": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["tool", "license"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "type": "string", "enum": ["mpfb_makehuman", "makehuman_app", "mixamo_character", "blender_custom", "procedural_bpy"] },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blend": { "$ref": "common.schema.json#/$defs/rel_path" },
+            "fbx": { "$ref": "common.schema.json#/$defs/rel_path" },
+            "reference_sheet": { "$ref": "common.schema.json#/$defs/rel_path" },
+            "turnaround_renders": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/rel_path" } }
+          }
+        },
+        "license": { "$ref": "common.schema.json#/$defs/license" }
+      }
+    },
+    "animations": {
+      "type": "array",
+      "description": "Animation clip ids (assets/animations) verified to work on this rig.",
+      "items": { "$ref": "common.schema.json#/$defs/asset_id" },
+      "uniqueItems": true
+    },
+    "continuity_rules": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.studio.local/script.schema.json",
+  "title": "Narration script",
+  "description": "script/script.json, written by script-writer. Each segment becomes one storyboard scene, one narration audio file and one render clip; segment ids are scene ids.",
+  "type": "object",
+  "required": [
+    "meta",
+    "title",
+    "target_duration_s",
+    "words_per_minute",
+    "word_count",
+    "estimated_duration_s",
+    "segments"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "common.schema.json#/$defs/meta"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_duration_s": {
+      "$ref": "common.schema.json#/$defs/duration_target"
+    },
+    "words_per_minute": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 220,
+      "description": "Assumed narration rate used for estimates (see script-writer/references/pacing-and-duration.md)."
+    },
+    "word_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "estimated_duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Speech time plus planned pauses."
+    },
+    "voice_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "persona": {
+          "type": "string"
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "measured",
+            "brisk",
+            "fast"
+          ]
+        },
+        "energy": {
+          "type": "string",
+          "enum": [
+            "calm",
+            "warm",
+            "curious",
+            "intense"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "description": "Every factual claim the narration makes, with its source and the sentences that make it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "sentence_ids",
+          "confidence"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^c[0-9]{2}$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "sentence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "common.schema.json#/$defs/sentence_id"
+            }
+          },
+          "source": {
+            "type": "string",
+            "description": "Publication, agency or textbook; URL when available."
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "hedged": {
+            "type": "boolean",
+            "description": "True when the wording signals uncertainty (\"probably\", \"scientists think\")."
+          },
+          "ledger_id": {
+            "type": "string",
+            "pattern": "^lc[0-9]{2,3}$",
+            "description": "Claim id in research/claims.json. Required once a ledger exists."
+          }
+        }
+      }
+    },
+    "pronunciations": {
+      "type": "array",
+      "description": "Terms the TTS voice may mispronounce, with the spelling to send instead.",
+      "items": {
+        "type": "object",
+        "required": [
+          "term",
+          "say_as"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "term": {
+            "type": "string"
+          },
+          "say_as": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "variant_of": {
+      "type": "string",
+      "description": "Variant id this script was selected from (script/variants/<id>.json)."
+    }
+  },
+  "$defs": {
+    "segment": {
+      "type": "object",
+      "required": [
+        "id",
+        "purpose",
+        "sentences",
+        "word_count",
+        "estimated_duration_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/scene_id"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "hook",
+            "setup",
+            "escalation",
+            "reveal",
+            "twist",
+            "climax",
+            "resolution",
+            "loop"
+          ]
+        },
+        "sentences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/sentence_id"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "emphasis": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Words to stress."
+              },
+              "pause_after_s": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "delivery": {
+                "type": "string",
+                "description": "Short direction, e.g. 'hushed', 'deadpan', 'build'."
+              },
+              "visual_hint": {
+                "type": "string",
+                "description": "What should be on screen while this is said."
+              }
+            }
+          }
+        },
+        "word_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estimated_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}
