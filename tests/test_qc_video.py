@@ -247,12 +247,17 @@ class ProjectCheckTests(unittest.TestCase):
         self.assertEqual(checks["facts_disputed_hedged"]["status"], "warn")
 
     def test_licensing_blocks_monetized_and_accepts_generated_media(self):
-        c = by_id(pc.licensing_checks(self.ctx))["licensing_assets"]
+        # Fixture: one character with no library entry and no registry entry (licence unknown).
+        cast = copy.deepcopy(self.ctx.doc("cast"))
+        cast["characters"][0]["library_id"] = "zz-unlicensed-test-character"
+        ctx = self.ctx_with("cast", cast)
+        c = by_id(pc.licensing_checks(ctx))["licensing_assets"]
         self.assertEqual((c["status"], c["severity"]), ("warn", "major"))
         self.project.data["brief"]["monetized"] = True
-        c = by_id(pc.licensing_checks(self.ctx))["licensing_assets"]
+        c = by_id(pc.licensing_checks(ctx))["licensing_assets"]
         self.assertEqual((c["status"], c["severity"]), ("fail", "blocker"))
-        self.assertEqual(by_id(pc.licensing_checks(self.ctx))["licensing_voice"]["status"], "fail")
+        self.assertIn("zz-unlicensed-test-character", c["detail"])
+        self.assertEqual(by_id(pc.licensing_checks(ctx))["licensing_voice"]["status"], "fail")
         sound = copy.deepcopy(self.ctx.doc("sound"))
         sound["cues"] = sound["cues"][:1]
         sound["cues"][0]["file"] = "sound/generated/whoosh_01.wav"

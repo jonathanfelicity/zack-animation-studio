@@ -101,10 +101,12 @@ Tell the production manager: the approach, the tracks with their licences and sc
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI validate / stage / status (incl. music cross-checks) | available | `scripts/pipeline/studio.py` |
-| House stings synthesised with ffmpeg (sub swell, tick) | tested (sound-designer, 2026-12-12) | sound-designer `references/sfx-vocabulary.md` |
-| Music stem + ducking + drop-outs in the mix | planned, Phase 6 | `scripts/audio/mix.py` |
-| Licensed or original music tracks | **none in `assets/music/` yet** | n/a |
-| Automated licence audit of the registry | planned, Phase 8 (QC) | n/a |
+| Procedural music beds: `pad` (sustained chords) and `pulse` (plucked arpeggio over a pad); key, mode, progression, tempo, octave, brightness | exists, tested: deterministic, prepared to −23 LUFS | `scripts/audio/synth.py` |
+| Music stem in the mix: bed level `mix.music_bed_db` under narration, sidechain ducking, `silences` drop-outs with short ramps, looping of short tracks | exists, tested (example mix: narration 26 LU over music) | `scripts/audio/mix.py` |
+| Licensed or composed music tracks | **none in `assets/music/` yet** | n/a |
+| Automated licence audit of the registry | Phase 8 (QC) | n/a |
+
+**Generated tracks.** A track with `"generated": {"recipe": "pad"|"pulse", "seed", "params"}` and `"file": "sound/generated/<asset_id>.wav"` is studio-original and needs no registry entry. *Current gap:* `studio.py validate` does not yet recognise `generated` and reports `music_unregistered`, an error on monetized projects, until the cross-check is patched (pipeline owner). Keep `gain_db: 0`: the bed is prepared at −23 LUFS and the mixer sets its level. The procedural beds are deliberately simple; use a licensed or composed track when a film needs a real score. A silence must end inside its scene, or `mix.py` refuses the plan and asks for re-timing.
 
 ## References
 

@@ -60,6 +60,20 @@
         "steady_s_per_frame": 0.126,
         "peak_memory_mb": 396.0,
         "method": "scripts/rendering/benchmark.py: frames 1..N through the render_scene job; steady = mean of frames 2..N"
+      },
+      "measured_production": {
+        "date": "2026-12-12",
+        "scene": "projects/demo-hammer-feather (4 scenes, 738 frames)",
+        "output": "540x960",
+        "device": "METAL",
+        "s_per_frame_by_scene": {
+          "s01": 0.196,
+          "s02": 0.233,
+          "s03": 0.165,
+          "s04": 0.245
+        },
+        "total_render_s": 153,
+        "peak_memory_mb": 488.1
       }
     },
     "eevee_final": {
@@ -84,6 +98,21 @@
         "steady_s_per_frame": 0.88,
         "peak_memory_mb": 494.0,
         "method": "scripts/rendering/benchmark.py: frames 1..N through the render_scene job; steady = mean of frames 2..N"
+      },
+      "measured_production": {
+        "date": "2026-12-12",
+        "scene": "projects/demo-hammer-feather (4 scenes, 738 frames, Theo/astronaut, lawn + lunar environments, VFX)",
+        "output": "1080x1920",
+        "device": "METAL",
+        "s_per_frame_by_scene": {
+          "s01": 1.99,
+          "s02": 1.95,
+          "s03": 1.3,
+          "s04": 1.51
+        },
+        "total_render_s": 1200,
+        "peak_memory_mb": 671.4,
+        "note": "Real production scenes ran 1.5–2.3x slower than the synthetic bench; budget about 1.5–2 s per final frame (a 40 s Short: about 20–40 min). total_render_s is wall time including the killed first attempt of s01."
       }
     },
     "cycles_final": {

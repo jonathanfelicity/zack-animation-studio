@@ -233,6 +233,13 @@ class RenderRunnerTest(unittest.TestCase):
         missing = render(project, "--scene", "s02", "--kind", "final")
         self.assertEqual(missing.returncode, 2)
         self.assertIn("missing scenes/s02.blend", missing.stderr)
+        # A .blend left over from an earlier build is not rendered when the last build of that scene failed.
+        shutil.copy(project / "scenes" / "s01.blend", project / "scenes" / "s02.blend")
+        (project / "scenes" / "build_report.json").write_text(json.dumps(
+            {"scenes": [{"scene_id": "s01", "status": "ok"}, {"scene_id": "s02", "status": "failed"}]}))
+        refused = render(project, "--scene", "s02", "--kind", "final")
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("last build failed", refused.stderr)
 
     def test_scaffolded_skeleton_is_brought_to_the_contract(self):
         project = make_project(self.tmp, [4])

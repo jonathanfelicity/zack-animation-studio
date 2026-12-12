@@ -15,7 +15,7 @@
   "status": "concept",
   "build": { "method": "procedural_bpy", "recipe": "studio_void", "params": { "cyclorama_radius": 3.0, "size_m": 40 }, "seed": 1 },
   "world": { "type": "gradient", "strength": 1.0, "colors": ["#F2EDE4", "#D9D2C7"] },
-  "atmosphere": { "type": "none" },
+  "atmosphere": { "type": "mist_pass", "color": "#F2EDE4", "start_m": 8, "depth_m": 60, "falloff": "QUADRATIC", "intensity": 0.3, "notes": "<or { \"type\": \"none\" }>" },
   "scale_m": 40,
   "palette": ["#F2EDE4", "#D9D2C7"],
   "props": [],

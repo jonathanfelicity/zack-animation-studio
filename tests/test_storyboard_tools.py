@@ -58,7 +58,8 @@ class RenderMarkdownTest(ExampleProjectMixin, unittest.TestCase):
         self.assertEqual(text, self.run_md())
         sb = json.loads((self.dir / "storyboard" / "storyboard.json").read_text())
         self.assertTrue(text.startswith(f"# Storyboard: {sb['title']}\n"))
-        self.assertIn("**For approval** · vertical 1080×1920 · 30 fps · 4 scenes · est. 30.9 s · revision 2", text)
+        rev = sb["meta"]["revision"]
+        self.assertIn(f"**For approval** · vertical 1080×1920 · 30 fps · 4 scenes · est. 30.9 s · revision {rev}", text)
         self.assertIn("**Places:** backyard-lawn (s01–s02), moon-surface (s03–s04)", text)
         self.assertIn("**Characters:** theo; astronaut ✱ (new)", text)  # theo is in assets/characters/
         for scene in sb["scenes"]:
@@ -67,7 +68,7 @@ class RenderMarkdownTest(ExampleProjectMixin, unittest.TestCase):
                 self.assertIn(f"**{beat['id']}**", text)
         for row in ("Where", "Who", "Camera", "Light & colour", "Effects", "Sound", "Out", "Build", "Assets"):
             self.assertEqual(text.count(f"| **{row}** |"), 4, row)
-        self.assertIn("revision 3", text)  # the decision prompt offers the next revision
+        self.assertIn(f"revision {rev + 1}", text)  # the decision prompt offers the next revision
         self.assertNotIn("contact_sheets/", text)  # no image link until a sheet exists
 
     def test_links_existing_contact_sheet_and_escapes_pipes(self):

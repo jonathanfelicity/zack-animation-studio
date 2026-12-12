@@ -5,9 +5,9 @@
     "project": "demo-hammer-feather",
     "created_by": "animation-director",
     "created_at": "2026-12-12T12:00:00Z",
-    "updated_at": "2026-12-12T12:00:00Z",
-    "revision": 1,
-    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist. Times are scene-local seconds from plans/timeline.json (s01 5.60, s02 6.20, s03 10.40, s04 6.60). Clip 'idle_breathing' is a planned Mixamo download, not yet registered."
+    "updated_at": "2026-12-12T08:29:31Z",
+    "revision": 7,
+    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist. Times are scene-local seconds from plans/timeline.json (s01 5.60, s02 6.20, s03 10.40, s04 6.60). Phase 5: updated by fork H so the procedural scene build runs (holds name their hand, procedural idle, placements)."
   },
   "scenes": [
     {
@@ -16,14 +16,17 @@
         {
           "id": "s01_t01",
           "target": "theo",
-          "type": "mixamo_clip",
+          "type": "procedural",
           "start_s": 0,
           "end_s": 5.6,
-          "clip": "idle_breathing",
-          "loop": true,
-          "blend_in_s": 0,
-          "blend_out_s": 0,
-          "notes": "Base layer under the arm keys. Planned download (assets/animations/README.md)."
+          "procedural": {
+            "recipe": "breathing_idle",
+            "params": {
+              "period_s": 4.0,
+              "amount": 0.012
+            }
+          },
+          "notes": "Procedural breathing idle under the arm keys (replaces the planned Mixamo clip; the procedural Theo rig is custom)."
         },
         {
           "id": "s01_t02",
@@ -33,13 +36,58 @@
           "start_s": 0.15,
           "end_s": 1.4,
           "keyframes": [
-            { "t": 0.15, "location": [0.25, -0.05, 0.95], "interpolation": "bezier", "easing": "auto" },
-            { "t": 0.5, "location": [0.25, -0.05, 0.9], "interpolation": "bezier", "easing": "ease_in" },
-            { "t": 1.05, "location": [0.32, -0.25, 1.6], "interpolation": "bezier", "easing": "ease_out" },
-            { "t": 1.2, "location": [0.32, -0.25, 1.63], "interpolation": "bezier", "easing": "auto" },
-            { "t": 1.4, "location": [0.32, -0.25, 1.6], "interpolation": "bezier", "easing": "auto" }
+            {
+              "t": 0.15,
+              "location": [
+                -0.24,
+                -0.05,
+                0.95
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 0.5,
+              "location": [
+                -0.24,
+                -0.05,
+                0.9
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_in"
+            },
+            {
+              "t": 1.05,
+              "location": [
+                -0.25,
+                -0.45,
+                1.624
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 1.2,
+              "location": [
+                -0.25,
+                -0.45,
+                1.6540000000000001
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.4,
+              "location": [
+                -0.25,
+                -0.45,
+                1.624
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            }
           ],
-          "notes": "Right hand raises the hammer: 0.35 s anticipation dip, peak near 'hammer' (~1.0 s), 2–3 frame overshoot, settle. Pose hold_two_objects_up. IK controls are added with the Phase 4 rig."
+          "notes": "Right hand (character right = -X) raises the hammer: 0.35 s anticipation dip, peak near 'hammer' (~1.0 s), 2-3 frame overshoot, settle. IK control in character space."
         },
         {
           "id": "s01_t03",
@@ -49,13 +97,58 @@
           "start_s": 1.1,
           "end_s": 2.1,
           "keyframes": [
-            { "t": 1.1, "location": [-0.25, -0.05, 0.95], "interpolation": "bezier", "easing": "auto" },
-            { "t": 1.3, "location": [-0.25, -0.05, 0.9], "interpolation": "bezier", "easing": "ease_in" },
-            { "t": 1.8, "location": [-0.32, -0.25, 1.6], "interpolation": "bezier", "easing": "ease_out" },
-            { "t": 1.92, "location": [-0.32, -0.25, 1.63], "interpolation": "bezier", "easing": "auto" },
-            { "t": 2.1, "location": [-0.32, -0.25, 1.6], "interpolation": "bezier", "easing": "auto" }
+            {
+              "t": 1.1,
+              "location": [
+                0.24,
+                -0.05,
+                0.95
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.3,
+              "location": [
+                0.24,
+                -0.05,
+                0.9
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_in"
+            },
+            {
+              "t": 1.8,
+              "location": [
+                0.25,
+                -0.45,
+                1.583
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 1.92,
+              "location": [
+                0.25,
+                -0.45,
+                1.613
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 2.1,
+              "location": [
+                0.25,
+                -0.45,
+                1.583
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            }
           ],
-          "notes": "Left hand raises the feather, offset after the right hand (overlap), peaking near 'feather' (~1.8 s)."
+          "notes": "Left hand (+X) raises the feather, offset after the right hand (overlap), peaking near 'feather' (~1.8 s)."
         },
         {
           "id": "s01_t04",
@@ -63,7 +156,16 @@
           "type": "constraint",
           "start_s": 0,
           "end_s": 5.6,
-          "notes": "CHILD_OF Theo's right hand bone, influence 1 for the whole scene."
+          "notes": "CHILD_OF Theo's right hand bone, influence 1 for the whole scene.",
+          "constraint": {
+            "type": "CHILD_OF",
+            "parent": "theo.hand_R",
+            "rotation_deg": [
+              0,
+              0,
+              75
+            ]
+          }
         },
         {
           "id": "s01_t05",
@@ -71,7 +173,16 @@
           "type": "constraint",
           "start_s": 0,
           "end_s": 5.6,
-          "notes": "CHILD_OF Theo's left hand bone, influence 1 for the whole scene."
+          "notes": "CHILD_OF Theo's left hand bone, influence 1 for the whole scene.",
+          "constraint": {
+            "type": "CHILD_OF",
+            "parent": "theo.hand_L",
+            "rotation_deg": [
+              0,
+              0,
+              -75
+            ]
+          }
         },
         {
           "id": "s01_t06",
@@ -79,7 +190,16 @@
           "type": "procedural",
           "start_s": 0,
           "end_s": 5.6,
-          "procedural": { "recipe": "shake", "params": { "strength": 0.03, "frequency_hz": 1.5, "blend_s": 0.3, "data_path": "rotation_euler", "seed": 3 } },
+          "procedural": {
+            "recipe": "shake",
+            "params": {
+              "strength": 0.03,
+              "frequency_hz": 1.5,
+              "blend_s": 0.3,
+              "data_path": "rotation_euler",
+              "seed": 3
+            }
+          },
           "notes": "Gentle sway of the feather in the breeze (secondary motion) on top of the hand constraint."
         },
         {
@@ -89,7 +209,26 @@
           "beat_id": "s01.b2",
           "start_s": 2.95,
           "end_s": 5.25,
-          "procedural": { "recipe": "look_at_switch", "params": { "targets": [[2.95, "hammer"], [3.85, "feather"], [4.75, "camera"]], "turn_s": 0.25 } },
+          "procedural": {
+            "recipe": "look_at_switch",
+            "params": {
+              "targets": [
+                [
+                  2.95,
+                  "hammer"
+                ],
+                [
+                  3.85,
+                  "feather"
+                ],
+                [
+                  4.75,
+                  "camera"
+                ]
+              ],
+              "turn_s": 0.25
+            }
+          },
           "notes": "Head looks hammer -> feather -> camera across 'Which one hits the ground first?', ending on the viewer."
         },
         {
@@ -101,9 +240,24 @@
           "end_s": 5.4,
           "shape_key": "curious",
           "keyframes": [
-            { "t": 2.8, "value": 0, "interpolation": "bezier", "easing": "auto" },
-            { "t": 3.05, "value": 1, "interpolation": "bezier", "easing": "ease_out" },
-            { "t": 5.4, "value": 0.95, "interpolation": "bezier", "easing": "auto" }
+            {
+              "t": 2.8,
+              "value": 0,
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 3.05,
+              "value": 1,
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 5.4,
+              "value": 0.95,
+              "interpolation": "bezier",
+              "easing": "auto"
+            }
           ],
           "notes": "One brow up (curious), moving hold to 0.95 so the face never freezes. Readable: the camera pushes in to medium close."
         },
@@ -115,10 +269,22 @@
           "end_s": 4.03,
           "shape_key": "blink_L",
           "keyframes": [
-            { "t": 3.8, "value": 0 },
-            { "t": 3.87, "value": 1 },
-            { "t": 3.93, "value": 1 },
-            { "t": 4.03, "value": 0 }
+            {
+              "t": 3.8,
+              "value": 0
+            },
+            {
+              "t": 3.87,
+              "value": 1
+            },
+            {
+              "t": 3.93,
+              "value": 1
+            },
+            {
+              "t": 4.03,
+              "value": 0
+            }
           ],
           "notes": "Blink on the head turn to the feather (2 close, 2 closed, 3 open frames)."
         },
@@ -130,10 +296,22 @@
           "end_s": 4.03,
           "shape_key": "blink_R",
           "keyframes": [
-            { "t": 3.8, "value": 0 },
-            { "t": 3.87, "value": 1 },
-            { "t": 3.93, "value": 1 },
-            { "t": 4.03, "value": 0 }
+            {
+              "t": 3.8,
+              "value": 0
+            },
+            {
+              "t": 3.87,
+              "value": 1
+            },
+            {
+              "t": 3.93,
+              "value": 1
+            },
+            {
+              "t": 4.03,
+              "value": 0
+            }
           ]
         },
         {
@@ -142,8 +320,33 @@
           "type": "procedural",
           "start_s": 0,
           "end_s": 5.6,
-          "procedural": { "recipe": "shake", "params": { "strength": 0.02, "frequency_hz": 0.5, "blend_s": 0, "data_path": "rotation_euler", "seed": 11 } },
+          "procedural": {
+            "recipe": "shake",
+            "params": {
+              "strength": 0.02,
+              "frequency_hz": 0.5,
+              "blend_s": 0,
+              "data_path": "rotation_euler",
+              "seed": 11
+            }
+          },
           "notes": "Wind sway on the hero-area grass instances (environment life)."
+        }
+      ],
+      "placements": [
+        {
+          "target": "theo",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "notes": "Centre lawn, facing the camera (-Y)."
         }
       ]
     },
@@ -153,12 +356,17 @@
         {
           "id": "s02_t01",
           "target": "theo",
-          "type": "mixamo_clip",
+          "type": "procedural",
           "start_s": 0,
           "end_s": 6.2,
-          "clip": "idle_breathing",
-          "loop": true,
-          "notes": "Base layer; Theo is only on screen in s02_sh01 (0–2.10 s)."
+          "procedural": {
+            "recipe": "breathing_idle",
+            "params": {
+              "period_s": 4.0,
+              "amount": 0.012
+            }
+          },
+          "notes": "Procedural breathing idle under the arm keys (replaces the planned Mixamo clip; the procedural Theo rig is custom)."
         },
         {
           "id": "s02_t02",
@@ -168,8 +376,18 @@
           "start_s": 1.33,
           "end_s": 1.45,
           "keyframes": [
-            { "t": 1.33, "value": 1, "interpolation": "bezier", "easing": "ease_in" },
-            { "t": 1.45, "value": 0, "interpolation": "bezier", "easing": "ease_out" }
+            {
+              "t": 1.33,
+              "value": 1,
+              "interpolation": "bezier",
+              "easing": "ease_in"
+            },
+            {
+              "t": 1.45,
+              "value": 0,
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            }
           ],
           "notes": "Both hands open (finger curl 1 -> 0) on 'loses', releasing the objects at 1.40 s."
         },
@@ -180,10 +398,27 @@
           "start_s": 0,
           "end_s": 1.4,
           "keyframes": [
-            { "t": 1.39, "value": 1, "interpolation": "constant" },
-            { "t": 1.4, "value": 0, "interpolation": "constant" }
+            {
+              "t": 1.39,
+              "value": 1,
+              "interpolation": "constant"
+            },
+            {
+              "t": 1.4,
+              "value": 0,
+              "interpolation": "constant"
+            }
           ],
-          "notes": "CHILD_OF right hand; influence 1 -> 0 at 1.40 s. Apply the visual transform before release so nothing jumps."
+          "notes": "CHILD_OF right hand; influence 1 -> 0 at 1.40 s. Apply the visual transform before release so nothing jumps.",
+          "constraint": {
+            "type": "CHILD_OF",
+            "parent": "theo.hand_R",
+            "rotation_deg": [
+              0,
+              0,
+              75
+            ]
+          }
         },
         {
           "id": "s02_t04",
@@ -192,10 +427,27 @@
           "start_s": 0,
           "end_s": 1.4,
           "keyframes": [
-            { "t": 1.39, "value": 1, "interpolation": "constant" },
-            { "t": 1.4, "value": 0, "interpolation": "constant" }
+            {
+              "t": 1.39,
+              "value": 1,
+              "interpolation": "constant"
+            },
+            {
+              "t": 1.4,
+              "value": 0,
+              "interpolation": "constant"
+            }
           ],
-          "notes": "CHILD_OF left hand; released together with the hammer."
+          "notes": "CHILD_OF left hand; released together with the hammer.",
+          "constraint": {
+            "type": "CHILD_OF",
+            "parent": "theo.hand_L",
+            "rotation_deg": [
+              0,
+              0,
+              -75
+            ]
+          }
         },
         {
           "id": "s02_t05",
@@ -204,7 +456,15 @@
           "beat_id": "s02.b1",
           "start_s": 1.4,
           "end_s": 1.98,
-          "procedural": { "recipe": "ballistic_fall", "params": { "g": 9.81, "drop_height_m": 1.6, "ground_z": 0, "time_scale": 1.0 } },
+          "procedural": {
+            "recipe": "ballistic_fall",
+            "params": {
+              "g": 9.81,
+              "drop_height_m": 1.6,
+              "ground_z": 0,
+              "time_scale": 1.0
+            }
+          },
           "notes": "Real time. Earth 1.6 m drop = 0.571 s, so it lands at 1.97 s, 0.13 s before the cut to s02_sh02 (cut on impact). The storyboard lists the thud under s02.b2 (s02.2 starts 2.25 s); physics cannot hold it that long, so the thud SFX and settling debris carry over into s02.2. No bounce (rigid, lands in grass)."
         },
         {
@@ -214,8 +474,18 @@
           "beat_id": "s02.b1",
           "start_s": 1.4,
           "end_s": 6.2,
-          "procedural": { "recipe": "flutter_fall", "params": { "v_terminal": 0.45, "g": 9.81, "sway_m": 0.15, "sway_hz": 0.8, "tilt_deg": 25, "ground_z": 0 } },
-          "notes": "Drag-limited descent at ~0.45 m/s with zig-zag sway; lands on the grass at ~5.0 s and rests. Real time."
+          "procedural": {
+            "recipe": "flutter_fall",
+            "params": {
+              "v_terminal": 0.45,
+              "g": 9.81,
+              "sway_m": 0.15,
+              "sway_hz": 0.8,
+              "tilt_deg": 25,
+              "ground_z": 0.03
+            }
+          },
+          "notes": "Drag-limited descent at ~0.45 m/s with zig-zag sway; comes to rest on top of the mowed grass (ground_z 0.03 m) at ~4.9 s. Real time."
         },
         {
           "id": "s02_t07",
@@ -224,28 +494,19 @@
           "beat_id": "s02.b2",
           "start_s": 1.98,
           "end_s": 3.0,
-          "physics": { "kind": "particles", "params": { "count": 30, "emit_at_s": 1.98, "lifetime_s": 0.6, "velocity_mps": 1.2, "gravity": 9.81, "emitter": "hammer impact point" }, "bake": true },
-          "notes": "Small burst of grass bits and soil on the hammer impact; still settling as s02.2 begins."
-        },
-        {
-          "id": "s02_t08",
-          "target": "airflow_streaks",
-          "type": "physics",
-          "beat_id": "s02.b2",
-          "start_s": 2.1,
-          "end_s": 6.2,
-          "physics": { "kind": "particles", "params": { "count": 250, "direction": "+Z", "speed_mps": 0.6, "lifetime_s": 0.8, "follow": "feather", "render_as": "short Deep Teal streaks" }, "bake": true },
-          "notes": "Visualises air pushing up on the feather during 'Air pushes back on it…'."
-        },
-        {
-          "id": "s02_t09",
-          "target": "feather",
-          "type": "procedural",
-          "beat_id": "s02.b2",
-          "start_s": 2.1,
-          "end_s": 5.85,
-          "procedural": { "recipe": "ghost_trail", "params": { "copies": 3, "lag_s": 0.12, "alphas": [0.55, 0.32, 0.15] } },
-          "notes": "House device Ghost Trail traces the feather's slow zig-zag in the close-up."
+          "physics": {
+            "kind": "particles",
+            "params": {
+              "count": 30,
+              "emit_at_s": 1.98,
+              "lifetime_s": 0.6,
+              "gravity": 9.81,
+              "emitter": "hammer",
+              "velocity_mps": 1.2
+            },
+            "bake": true
+          },
+          "notes": "Small burst of soil and grass bits at the hammer's landing point (closed-form ballistic particles, no bake); still settling as s02.2 begins."
         },
         {
           "id": "s02_t10",
@@ -255,9 +516,20 @@
           "end_s": 2.1,
           "shape_key": "surprise",
           "keyframes": [
-            { "t": 1.9, "value": 0 },
-            { "t": 2.02, "value": 1, "interpolation": "bezier", "easing": "ease_out" },
-            { "t": 2.1, "value": 1 }
+            {
+              "t": 1.9,
+              "value": 0
+            },
+            {
+              "t": 2.02,
+              "value": 1,
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 2.1,
+              "value": 1
+            }
           ],
           "notes": "Quick reaction to the thud before the cut (full shot, so it is a body-plus-face read)."
         },
@@ -267,8 +539,115 @@
           "type": "procedural",
           "start_s": 0,
           "end_s": 6.2,
-          "procedural": { "recipe": "shake", "params": { "strength": 0.02, "frequency_hz": 0.5, "blend_s": 0, "data_path": "rotation_euler", "seed": 11 } },
+          "procedural": {
+            "recipe": "shake",
+            "params": {
+              "strength": 0.02,
+              "frequency_hz": 0.5,
+              "blend_s": 0,
+              "data_path": "rotation_euler",
+              "seed": 11
+            }
+          },
           "notes": "Wind sway continues from s01 (same seed for continuity)."
+        },
+        {
+          "id": "s02_t12",
+          "target": "theo.ik_hand_R",
+          "type": "keyframes",
+          "beat_id": "s02.b1",
+          "start_s": 0,
+          "end_s": 2.1,
+          "keyframes": [
+            {
+              "t": 0,
+              "location": [
+                -0.25,
+                -0.45,
+                1.624
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.45,
+              "location": [
+                -0.25,
+                -0.45,
+                1.624
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 2.1,
+              "location": [
+                -0.2375,
+                -0.4,
+                1.504
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            }
+          ],
+          "notes": "Continuity from s01: hands start where s01 ended, stay up through the release, then relax slightly."
+        },
+        {
+          "id": "s02_t13",
+          "target": "theo.ik_hand_L",
+          "type": "keyframes",
+          "beat_id": "s02.b1",
+          "start_s": 0,
+          "end_s": 2.1,
+          "keyframes": [
+            {
+              "t": 0,
+              "location": [
+                0.25,
+                -0.45,
+                1.583
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.45,
+              "location": [
+                0.25,
+                -0.45,
+                1.583
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 2.1,
+              "location": [
+                0.2375,
+                -0.4,
+                1.463
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            }
+          ],
+          "notes": "Continuity from s01: hands start where s01 ended, stay up through the release, then relax slightly."
+        }
+      ],
+      "placements": [
+        {
+          "target": "theo",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "notes": "Centre lawn, facing the camera (-Y)."
         }
       ]
     },
@@ -281,24 +660,75 @@
           "type": "procedural",
           "start_s": 0,
           "end_s": 10.4,
-          "procedural": { "recipe": "breathing_idle", "params": { "period_s": 4.0, "amount": 0.01 } },
+          "procedural": {
+            "recipe": "breathing_idle",
+            "params": {
+              "period_s": 4.0,
+              "amount": 0.01
+            }
+          },
           "notes": "Subtle suit breathing so the figure never freezes."
         },
         {
           "id": "s03_t02",
-          "target": "astronaut.ik_hands",
+          "target": "astronaut.ik_hand_R",
           "type": "keyframes",
           "beat_id": "s03.b1",
           "start_s": 0.4,
           "end_s": 6.4,
           "keyframes": [
-            { "t": 0.4, "location": [0, -0.2, 1.0], "interpolation": "bezier", "easing": "auto" },
-            { "t": 1.6, "location": [0, -0.45, 1.6], "interpolation": "bezier", "easing": "ease_out" },
-            { "t": 1.75, "location": [0, -0.45, 1.62], "interpolation": "bezier", "easing": "auto" },
-            { "t": 1.95, "location": [0, -0.45, 1.6], "interpolation": "bezier", "easing": "auto" },
-            { "t": 6.4, "location": [0, -0.45, 1.6], "interpolation": "bezier", "easing": "auto" }
+            {
+              "t": 0.4,
+              "location": [
+                -0.26,
+                -0.2,
+                0.912
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.6,
+              "location": [
+                -0.26,
+                -0.45,
+                1.622
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 1.75,
+              "location": [
+                -0.26,
+                -0.45,
+                1.642
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.95,
+              "location": [
+                -0.26,
+                -0.45,
+                1.622
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 6.4,
+              "location": [
+                -0.26,
+                -0.45,
+                1.622
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            }
           ],
-          "notes": "Both arms lift the objects to shoulder height while the camera cranes down; held steady until the release."
+          "notes": "Right arm lifts the hammer to shoulder height while the camera cranes down; held steady until the release. Held slightly higher than the feather hand so both objects' lowest points start 1.6 m above the ground."
         },
         {
           "id": "s03_t03",
@@ -308,8 +738,18 @@
           "start_s": 6.38,
           "end_s": 6.47,
           "keyframes": [
-            { "t": 6.38, "value": 1, "interpolation": "bezier", "easing": "ease_in" },
-            { "t": 6.47, "value": 0, "interpolation": "bezier", "easing": "ease_out" }
+            {
+              "t": 6.38,
+              "value": 1,
+              "interpolation": "bezier",
+              "easing": "ease_in"
+            },
+            {
+              "t": 6.47,
+              "value": 0,
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            }
           ],
           "notes": "Gloves open on 'Both fell…'."
         },
@@ -320,10 +760,22 @@
           "start_s": 0,
           "end_s": 6.45,
           "keyframes": [
-            { "t": 6.44, "value": 1, "interpolation": "constant" },
-            { "t": 6.45, "value": 0, "interpolation": "constant" }
+            {
+              "t": 6.44,
+              "value": 1,
+              "interpolation": "constant"
+            },
+            {
+              "t": 6.45,
+              "value": 0,
+              "interpolation": "constant"
+            }
           ],
-          "notes": "CHILD_OF the astronaut's right glove; released at 6.45 s."
+          "notes": "CHILD_OF the astronaut's right glove; released at 6.45 s.",
+          "constraint": {
+            "type": "CHILD_OF",
+            "parent": "astronaut.hand_R"
+          }
         },
         {
           "id": "s03_t05",
@@ -332,10 +784,22 @@
           "start_s": 0,
           "end_s": 6.45,
           "keyframes": [
-            { "t": 6.44, "value": 1, "interpolation": "constant" },
-            { "t": 6.45, "value": 0, "interpolation": "constant" }
+            {
+              "t": 6.44,
+              "value": 1,
+              "interpolation": "constant"
+            },
+            {
+              "t": 6.45,
+              "value": 0,
+              "interpolation": "constant"
+            }
           ],
-          "notes": "CHILD_OF the astronaut's left glove; released at 6.45 s."
+          "notes": "CHILD_OF the astronaut's left glove; released at 6.45 s.",
+          "constraint": {
+            "type": "CHILD_OF",
+            "parent": "astronaut.hand_L"
+          }
         },
         {
           "id": "s03_t06",
@@ -344,7 +808,15 @@
           "beat_id": "s03.b2",
           "start_s": 6.45,
           "end_s": 9.26,
-          "procedural": { "recipe": "ballistic_fall", "params": { "g": 1.62, "drop_height_m": 1.6, "ground_z": 0, "time_scale": 0.5 } },
+          "procedural": {
+            "recipe": "ballistic_fall",
+            "params": {
+              "g": 1.62,
+              "drop_height_m": 1.6,
+              "ground_z": 0,
+              "time_scale": 0.5
+            }
+          },
           "notes": "SLOW MOTION (half speed): the real lunar fall from 1.6 m takes 1.405 s; shown over 2.81 s so the side-by-side fall reads. Narration makes no timing claim. s04 replays it in real time."
         },
         {
@@ -354,18 +826,16 @@
           "beat_id": "s03.b2",
           "start_s": 6.45,
           "end_s": 9.26,
-          "procedural": { "recipe": "ballistic_fall", "params": { "g": 1.62, "drop_height_m": 1.6, "ground_z": 0, "time_scale": 0.5 } },
+          "procedural": {
+            "recipe": "ballistic_fall",
+            "params": {
+              "g": 1.62,
+              "drop_height_m": 1.6,
+              "ground_z": 0,
+              "time_scale": 0.5
+            }
+          },
           "notes": "Identical curve to the hammer: no air, so no flutter, no sway, no tilt. Same slow motion as s03_t06."
-        },
-        {
-          "id": "s03_t08",
-          "target": "dust",
-          "type": "physics",
-          "beat_id": "s03.b2",
-          "start_s": 9.26,
-          "end_s": 10.4,
-          "physics": { "kind": "particles", "params": { "count": 120, "emit_at_s": 9.26, "speed_mps": 0.8, "drag": 0, "gravity": 1.62, "time_scale": 0.5 }, "bake": true },
-          "notes": "One small dust puff where both land together. Vacuum: grains fly in clean parabolas and all fall back; no billowing cloud. Still in slow motion to match."
         },
         {
           "id": "s03_t09",
@@ -373,8 +843,105 @@
           "type": "procedural",
           "start_s": 6.45,
           "end_s": 9.6,
-          "procedural": { "recipe": "look_at_switch", "params": { "targets": [[6.45, "hammer"], [9.1, "dust"]], "turn_s": 0.35 } },
-          "notes": "Helmet tilts down following the fall (visor stays lowered)."
+          "procedural": {
+            "recipe": "look_at_switch",
+            "params": {
+              "targets": [
+                [
+                  6.45,
+                  "hammer"
+                ],
+                [
+                  9.1,
+                  "feather"
+                ]
+              ],
+              "turn_s": 0.35
+            }
+          },
+          "notes": "Helmet tilts down following the fall, settling on the landing spot (visor stays lowered)."
+        },
+        {
+          "id": "s03_t10",
+          "target": "astronaut.ik_hand_L",
+          "type": "keyframes",
+          "beat_id": "s03.b1",
+          "start_s": 0.4,
+          "end_s": 6.4,
+          "keyframes": [
+            {
+              "t": 0.4,
+              "location": [
+                0.26,
+                -0.2,
+                0.912
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.6,
+              "location": [
+                0.26,
+                -0.45,
+                1.58
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 1.75,
+              "location": [
+                0.26,
+                -0.45,
+                1.6
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 1.95,
+              "location": [
+                0.26,
+                -0.45,
+                1.58
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 6.4,
+              "location": [
+                0.26,
+                -0.45,
+                1.58
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            }
+          ],
+          "notes": "Left arm lifts the feather in step with the right arm; held until the release."
+        }
+      ],
+      "placements": [
+        {
+          "target": "astronaut",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            90
+          ],
+          "notes": "Faces +X so the side-on camera sees both hands."
+        },
+        {
+          "target": "earth",
+          "visible": false,
+          "notes": "Earth is revealed in s04 only."
         }
       ]
     },
@@ -388,7 +955,15 @@
           "beat_id": "s04.b1",
           "start_s": 0.4,
           "end_s": 1.81,
-          "procedural": { "recipe": "ballistic_fall", "params": { "g": 1.62, "drop_height_m": 1.6, "ground_z": 0, "time_scale": 1.0 } },
+          "procedural": {
+            "recipe": "ballistic_fall",
+            "params": {
+              "g": 1.62,
+              "drop_height_m": 1.6,
+              "ground_z": 0,
+              "time_scale": 1.0
+            }
+          },
           "notes": "Replay copy of the hammer, REAL TIME this time (1.405 s), beside the landed originals."
         },
         {
@@ -398,7 +973,15 @@
           "beat_id": "s04.b1",
           "start_s": 0.4,
           "end_s": 1.81,
-          "procedural": { "recipe": "ballistic_fall", "params": { "g": 1.62, "drop_height_m": 1.6, "ground_z": 0, "time_scale": 1.0 } },
+          "procedural": {
+            "recipe": "ballistic_fall",
+            "params": {
+              "g": 1.62,
+              "drop_height_m": 1.6,
+              "ground_z": 0,
+              "time_scale": 1.0
+            }
+          },
           "notes": "Replay copy of the feather, identical curve, real time."
         },
         {
@@ -408,7 +991,22 @@
           "beat_id": "s04.b1",
           "start_s": 0.4,
           "end_s": 2.65,
-          "procedural": { "recipe": "ghost_trail", "params": { "sources": ["hammer_replay", "feather_replay"], "copies": 3, "lag_s": 0.12, "alphas": [0.55, 0.32, 0.15] } },
+          "procedural": {
+            "recipe": "ghost_trail",
+            "params": {
+              "sources": [
+                "hammer_replay",
+                "feather_replay"
+              ],
+              "copies": 3,
+              "lag_s": 0.12,
+              "alphas": [
+                0.55,
+                0.32,
+                0.15
+              ]
+            }
+          },
           "notes": "Two identical Ghost Trails side by side: equal spacing proves equal acceleration on 'Gravity pulls on everything the same way.'"
         },
         {
@@ -419,8 +1017,18 @@
           "start_s": 0.25,
           "end_s": 1.2,
           "keyframes": [
-            { "t": 0.25, "value": 0, "interpolation": "bezier", "easing": "ease_out" },
-            { "t": 1.2, "value": 1, "interpolation": "bezier", "easing": "ease_out" }
+            {
+              "t": 0.25,
+              "value": 0,
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            },
+            {
+              "t": 1.2,
+              "value": 1,
+              "interpolation": "bezier",
+              "easing": "ease_out"
+            }
           ],
           "notes": "Signal Yellow Measure Line draws on (curve bevel end factor 0 -> 1) showing the 1.6 m drop height, then holds."
         },
@@ -432,10 +1040,46 @@
           "start_s": 0,
           "end_s": 6.6,
           "keyframes": [
-            { "t": 0, "rotation_deg": [-25, 0, 0], "interpolation": "bezier", "easing": "auto" },
-            { "t": 3.0, "rotation_deg": [-25, 0, 0], "interpolation": "bezier", "easing": "ease_in_out" },
-            { "t": 3.6, "rotation_deg": [18, 0, 0], "interpolation": "bezier", "easing": "ease_in_out" },
-            { "t": 6.6, "rotation_deg": [20, 0, 0], "interpolation": "bezier", "easing": "auto" }
+            {
+              "t": 0,
+              "rotation_deg": [
+                -25,
+                0,
+                0
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            },
+            {
+              "t": 3.0,
+              "rotation_deg": [
+                -25,
+                0,
+                0
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_in_out"
+            },
+            {
+              "t": 3.6,
+              "rotation_deg": [
+                18,
+                0,
+                0
+              ],
+              "interpolation": "bezier",
+              "easing": "ease_in_out"
+            },
+            {
+              "t": 6.6,
+              "rotation_deg": [
+                20,
+                0,
+                0
+              ],
+              "interpolation": "bezier",
+              "easing": "auto"
+            }
           ],
           "notes": "Helmet looks down at the objects, then up toward Earth on 'Air…' as the camera pulls out; moving hold to the end."
         },
@@ -447,9 +1091,22 @@
           "start_s": 3.0,
           "end_s": 6.6,
           "keyframes": [
-            { "t": 3.0, "value": 0.6, "interpolation": "bezier", "easing": "ease_in_out" },
-            { "t": 4.2, "value": 1.0, "interpolation": "bezier", "easing": "ease_in_out" },
-            { "t": 6.6, "value": 1.0 }
+            {
+              "t": 3.0,
+              "value": 0.6,
+              "interpolation": "bezier",
+              "easing": "ease_in_out"
+            },
+            {
+              "t": 4.2,
+              "value": 1.0,
+              "interpolation": "bezier",
+              "easing": "ease_in_out"
+            },
+            {
+              "t": 6.6,
+              "value": 1.0
+            }
           ],
           "notes": "Earth's thin blue atmosphere rim brightens on 'Air was the only thing…' to point at what made the difference."
         },
@@ -459,7 +1116,13 @@
           "type": "procedural",
           "start_s": 0,
           "end_s": 6.6,
-          "procedural": { "recipe": "spin", "params": { "turns_per_s": 0.01, "axis": 2 } },
+          "procedural": {
+            "recipe": "spin",
+            "params": {
+              "turns_per_s": 0.01,
+              "axis": 2
+            }
+          },
           "notes": "DRAMATIC LICENCE: Earth's real rotation is invisible over 6.6 s; a 0.01 turns/s spin keeps the planet alive in the reveal."
         },
         {
@@ -468,8 +1131,89 @@
           "type": "procedural",
           "start_s": 0,
           "end_s": 6.6,
-          "procedural": { "recipe": "breathing_idle", "params": { "period_s": 4.0, "amount": 0.01 } },
+          "procedural": {
+            "recipe": "breathing_idle",
+            "params": {
+              "period_s": 4.0,
+              "amount": 0.01
+            }
+          },
           "notes": "Continues from s03."
+        }
+      ],
+      "placements": [
+        {
+          "target": "astronaut",
+          "location": [
+            0,
+            0,
+            0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "target": "hammer",
+          "location": [
+            0.538,
+            -0.231,
+            0.0
+          ],
+          "rotation_deg": [
+            90,
+            0,
+            270
+          ],
+          "on_ground": true,
+          "notes": "Where it landed in s03 (lying on its side)."
+        },
+        {
+          "target": "feather",
+          "location": [
+            0.538,
+            0.231,
+            0.0
+          ],
+          "rotation_deg": [
+            90,
+            0,
+            90
+          ],
+          "on_ground": true,
+          "notes": "Where it landed in s03."
+        },
+        {
+          "target": "hammer_replay",
+          "copy_of": "hammer",
+          "location": [
+            0.55,
+            -0.75,
+            1.6785
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "notes": "Replay double in front of the landed objects; origin height puts its lowest point 1.6 m up."
+        },
+        {
+          "target": "feather_replay",
+          "copy_of": "feather",
+          "location": [
+            1.05,
+            -0.75,
+            1.6365
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            0
+          ],
+          "notes": "Origin height puts its lowest point 1.6 m up, level with the hammer's."
         }
       ]
     }

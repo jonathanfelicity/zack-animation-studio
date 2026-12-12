@@ -25,7 +25,7 @@ from studio_core.log import redact
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 MAX_RETRY_AFTER_S = 120
 
-# API credit cost per character (https://elevenlabs.io/pricing, FAQ, read 2026-12-12): "Through the API,
+# API credit cost per character (https://elevenlabs.io/pricing, FAQ, re-read 2026-12-12): "Through the API,
 # Eleven v4, v3, and Multilingual v2 also cost 1 credit, while Turbo, Flash, and v3 Conversational models
 # cost 0.5." GET /v1/models → model_rates.character_cost_multiplier is preferred when available.
 CREDITS_PER_CHAR = {
@@ -40,7 +40,8 @@ CREDITS_PER_CHAR = {
     "eleven_turbo_v2_5": 0.5,
     "eleven_turbo_v2": 0.5,
 }
-# Request stitching is not available for eleven_v3 (request-stitching cookbook, read 2026-12-12).
+# https://elevenlabs.io/docs/developers/guides/cookbooks/text-to-speech/request-stitching (2026-12-12): not available
+# for eleven_v3; at most 3 previous_request_ids (more → 400); ids no older than two hours.
 NO_STITCHING_MODELS = {"eleven_v3"}
 MAX_STITCH_IDS = 3
 STITCH_MAX_AGE_S = 2 * 3600
@@ -96,7 +97,8 @@ def commercial_terms(subscription: dict[str, Any] | None, today: str) -> dict[st
     status = str(subscription.get("status") or "unknown")
     if tier.lower() == "free" or status in ("free", "free_disabled"):
         use, attribution = "not_allowed", True
-        note = f"Plan '{tier}' (status {status}) is a free plan: non-commercial use only; credit ElevenLabs. "
+        note = (f"Plan '{tier}' (status {status}) is a free plan: non-commercial use only. No attribution rule was found in "
+                "the terms or pricing (2026-12-12); credit ElevenLabs anyway as a conservative default. ")
     elif status in ("active", "trialing"):
         use, attribution = "allowed", False
         note = f"Plan '{tier}' (status {status}) is a paid plan: commercial use permitted; no attribution requirement found. "

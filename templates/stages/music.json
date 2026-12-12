@@ -20,5 +20,5 @@
   ],
   "tracks": [],
   "silences": [],
-  "rationale": "<why this approach; every track needs a registered licence>"
+  "rationale": "<why this approach; every track needs a registered licence, or a 'generated' block rendered by scripts/audio/synth.py>"
 }

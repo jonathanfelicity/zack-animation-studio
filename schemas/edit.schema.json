@@ -239,6 +239,7 @@
           "type": "string",
           "enum": [
             "elevenlabs_alignment",
+            "draft_alignment",
             "script_estimate"
           ]
         }

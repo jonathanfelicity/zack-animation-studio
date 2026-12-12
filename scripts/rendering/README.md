@@ -27,7 +27,7 @@ uv run scripts/rendering/render_scene.py --project <slug> --scene s03 --kind pre
 - **Black frames:** after the render, frames that are ≥99 % pixels at luma ≤12 (`blackframe`, full-range grey) count as invalid. The scene goes `failed` or `partial`, and the black frames stay on disk for inspection. `--redo-black` deletes them before rendering; `--allow-black` accepts them (for example, a deliberate fade).
 - **Manifest:** per scene: `status` (pending → rendering → done/partial/failed), `frames_expected`, `frames_rendered` (valid frames on disk), `missing_frames`, `invalid_frames`, `attempts` (only counted when something had to be rendered), `errors`, `avg_frame_s`, `render_time_s` (accumulated), `peak_memory_mb` (Blender process max RSS via `wait4`), `preset`, `blend_file`, `blend_sha256`, `started_at`, `finished_at`. A scene left at `rendering` means the run was interrupted. The runner also accepts the skeleton that `studio.py stage start` scaffolds: it sets `kind` and `frames_dir` to the contract and keeps only timeline scenes.
 - **Logs:** to the console (stderr, through the shared redacting logger) and `logs/production.log`, plus one `render_scene` event per scene in `logs/events.jsonl`.
-- **Exit codes:** 0 = every requested scene complete; 1 = a scene is partial or failed (manifest written); 2 = bad arguments or missing input (no project, no .blend, `--frames` outside 1..N, unknown preset); 130 = interrupted.
+- **Exit codes:** 0 = every requested scene complete; 1 = a scene is partial or failed (manifest written); 2 = bad arguments or missing input (no project, no .blend, a scene whose last build failed in `scenes/build_report.json`, `--frames` outside 1..N, unknown preset); 130 = interrupted.
 
 ## check_frames.py
 

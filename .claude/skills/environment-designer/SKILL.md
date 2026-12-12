@@ -125,12 +125,13 @@ Earth is a `planet_sphere` prop placed above the horizon for the s04 reveal, wit
 | Studio CLI: validate, validate-file, stage, status, next | Phase 1, available | `uv run scripts/pipeline/studio.py …` |
 | Environment and environments schemas | Phase 1, available | `schemas/environment.schema.json`, `schemas/environments.schema.json` |
 | Recipe catalogue (documented) | Phase 1, available | `references/procedural-recipes.md` |
-| Recipe build scripts | planned (Phase 4) | `scripts/blender/environments/<recipe>.py` |
-| Scene build integration (applies recipes and variants) | planned (Phase 3) | `scripts/blender/build_scene.py`, `scripts/blender/lib/` |
-| Scene inspection | planned (Phase 3) | `scripts/blender/inspect_scene.py` |
+| Recipe build scripts: backyard_lawn, lunar_surface | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/environments/` |
+| Recipe build scripts: studio_void, gas_giant_bands, cloud_deck | exists, untested in a project build | `scripts/blender/environments/space_recipes.py` |
+| Scene build integration (applies recipes and variants) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/build_scene.py`, `scripts/blender/lib/environment.py` |
+| Scene inspection | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/inspect_scene.py` |
 | Blender node, modifier and sky identifiers | verified on 5.2.2 headless (2026-12-12) | — |
 
-No environment has been built in Blender yet. The library is empty.
+Environments are built per scene from recipes; nothing is saved to the asset library yet.
 
 ## References
 

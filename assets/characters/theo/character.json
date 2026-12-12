@@ -4,12 +4,12 @@
     "version": 1,
     "created_by": "character-designer",
     "created_at": "2026-12-12T12:00:00Z",
-    "updated_at": "2026-12-12T12:00:00Z",
-    "notes": "Concept spec only (Phase 1). No mesh, rig or shape keys exist yet. Build plan: MPFB base mesh -> stylise to 6.5 heads -> Mixamo auto-rig -> shape-key face (Phase 4)."
+    "updated_at": "2026-12-12T08:31:36Z",
+    "notes": "Phase 5: built procedurally by scripts/blender/characters/theo.py (no third-party mesh or rig). Rigid body parts skinned to a custom 20-bone armature with 2-bone IK hands, an aim target for the head, and 17 face shape keys; tested in headless EEVEE renders of the demo-hammer-feather example (Phase 5 exit test). Built so far: utility_jacket wardrobe only, poses stand_neutral / point_forward / look_up_awe / fall_flail / float_spread / recoil plus IK holds. Not built yet: spacesuit_white wardrobe, the teeth gap, the other listed poses, a 128 px silhouette test. The earlier MPFB + Mixamo plan stays an option; Mixamo clips cannot drive this rig (no retargeting), so mixamo_clip tracks are refused by the build."
   },
   "id": "theo",
   "name": "Theo",
-  "status": "concept",
+  "status": "rigged",
   "archetype": "everyman protagonist / audience stand-in",
   "description": "The studio's house protagonist: a curious, good-humoured man in his late twenties who tries the 'what would happen if' experiments on the viewer's behalf. Approachable, slightly lanky, expressive brows; reacts the way the audience would.",
   "appearance": {
@@ -38,7 +38,12 @@
           "Graphite slim trousers",
           "Graphite and Bone low-top sneakers, no logos"
         ],
-        "palette": ["#FF6A2B", "#0F6E78", "#F2EDE4", "#1E2126"]
+        "palette": [
+          "#FF6A2B",
+          "#0F6E78",
+          "#F2EDE4",
+          "#1E2126"
+        ]
       },
       {
         "id": "spacesuit_white",
@@ -47,40 +52,86 @@
           "Ember Orange shoulder panels (keeps Theo identifiable when suited)",
           "Rounded helmet with a Deep Teal visor rim; visor can be raised to show his face"
         ],
-        "palette": ["#F2EDE4", "#FF6A2B", "#0F6E78", "#1E2126"]
+        "palette": [
+          "#F2EDE4",
+          "#FF6A2B",
+          "#0F6E78",
+          "#1E2126"
+        ]
       }
     ],
     "default_wardrobe": "utility_jacket"
   },
   "expressions": [
-    "neutral", "curious", "smile", "grin", "surprise", "awe", "fear", "wince", "thinking", "skeptical",
-    "blink_L", "blink_R", "brow_up_L", "brow_up_R", "brow_down_L", "brow_down_R", "eyes_wide", "jaw_open"
+    "neutral",
+    "curious",
+    "smile",
+    "grin",
+    "surprise",
+    "awe",
+    "fear",
+    "wince",
+    "thinking",
+    "skeptical",
+    "blink_L",
+    "blink_R",
+    "brow_up_L",
+    "brow_up_R",
+    "brow_down_L",
+    "brow_down_R",
+    "eyes_wide",
+    "jaw_open"
   ],
   "poses": [
-    "stand_neutral", "stand_confident", "hold_two_objects_up", "point_forward", "present_open", "shrug",
-    "thinking_chin", "hands_on_head", "recoil", "look_up_awe", "fall_flail", "float_spread"
+    "stand_neutral",
+    "stand_confident",
+    "hold_two_objects_up",
+    "point_forward",
+    "present_open",
+    "shrug",
+    "thinking_chin",
+    "hands_on_head",
+    "recoil",
+    "look_up_awe",
+    "fall_flail",
+    "float_spread"
   ],
   "rig": {
-    "type": "mixamo",
-    "skeleton": "mixamo_standard",
+    "type": "custom",
+    "skeleton": "studio_procedural_v1",
     "facial": "shape_keys",
     "shape_keys": [
-      "curious", "smile", "grin", "surprise", "awe", "fear", "wince", "thinking", "skeptical",
-      "blink_L", "blink_R", "brow_up_L", "brow_up_R", "brow_down_L", "brow_down_R", "eyes_wide", "jaw_open"
+      "curious",
+      "smile",
+      "grin",
+      "surprise",
+      "awe",
+      "fear",
+      "wince",
+      "thinking",
+      "skeptical",
+      "blink_L",
+      "blink_R",
+      "brow_up_L",
+      "brow_up_R",
+      "brow_down_L",
+      "brow_down_R",
+      "eyes_wide",
+      "jaw_open"
     ],
-    "root_bone": "mixamorig:Hips",
-    "scale_note": "Planned. Keep the imported armature scale; place via a root empty, never apply scale on the animated armature."
+    "root_bone": "root",
+    "scale_note": "Armature is built at 1.78 m (scale 1.0); place it with animation.json placements, never by applying scale."
   },
   "source": {
-    "tool": "mpfb_makehuman",
+    "tool": "procedural_bpy",
     "files": {
       "reference_sheet": "assets/characters/theo/reference_sheet.md"
     },
     "license": {
-      "name": "Original studio design; 3D build will use an MPFB/MakeHuman base mesh (stated CC0) and a Mixamo rig (Adobe terms)",
-      "commercial_use": "unknown",
+      "name": "original procedural work (studio code)",
+      "commercial_use": "allowed",
       "attribution_required": false,
-      "notes": "The design is original studio work. Set commercial_use to 'allowed' only after the MPFB assets and the Mixamo rig used in the build are verified and registered in assets/registry.json (Phase 4)."
+      "notes": "Geometry, rig and materials are generated by scripts/blender/characters/theo.py from this file; no third-party assets. If a future build switches to MPFB/Mixamo, re-check and register those licences first."
     }
   },
   "animations": [],

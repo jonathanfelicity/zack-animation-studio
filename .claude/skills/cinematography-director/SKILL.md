@@ -135,8 +135,8 @@ Give a scene description (or a storyboard scene) and a duration, and you can pro
 | Studio CLI validate / stage / status | exists (Phase 1) | `scripts/pipeline/studio.py` |
 | Camera rig identifiers (DAMPED_TRACK, TRACK_TO, FOLLOW_PATH, NOISE modifier via channelbag, marker camera binding, DOF focus_object) | verified headless on Blender 5.2.2 | `references/camera-moves.md` |
 | FOV table for 9:16 / 16:9 | measured in Blender 5.2.2 | `references/shot-language.md` |
-| Camera build pass (shots.json → cameras, markers) | planned (Phase 3) | `scripts/blender/lib/` (camera pass) via `scripts/blender/build_scene.py` |
-| Framing / safe-zone check (V20/V21) | planned (Phase 3) | `scripts/blender/inspect_scene.py` |
+| Camera build pass (shots.json → cameras, markers, lens/DOF, moves incl. handheld noise) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/cameras/rigs.py`, `scripts/blender/lib/camera.py` |
+| Framing / safe-zone check | partial: the validate pass checks cameras and frame ranges; framing is judged on rendered stills, no automatic safe-zone check yet | `scripts/blender/lib/validate.py` |
 | Shot-list Markdown generator | not planned; fill the template by hand | `templates/shot-list.md` |
 
 ## References

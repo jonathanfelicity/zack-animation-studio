@@ -21,12 +21,31 @@
             "type": "array",
             "minItems": 1,
             "items": { "$ref": "#/$defs/track" }
+          },
+          "placements": {
+            "type": "array",
+            "description": "Optional scene set-up for the build: where characters and objects start, which ones are hidden, and copies (e.g. a replay double). Applied before any track.",
+            "items": { "$ref": "#/$defs/placement" }
           }
         }
       }
     }
   },
   "$defs": {
+    "placement": {
+      "type": "object",
+      "required": ["target"],
+      "additionalProperties": false,
+      "properties": {
+        "target": { "type": "string", "minLength": 1, "description": "Character ref, storyboard object, environment element, or the name of a new copy." },
+        "location": { "$ref": "common.schema.json#/$defs/vec3", "description": "World metres." },
+        "rotation_deg": { "$ref": "common.schema.json#/$defs/vec3", "description": "World Euler XYZ degrees (characters face -Y at 0)." },
+        "copy_of": { "type": "string", "description": "Build target as a new copy of this storyboard object." },
+        "visible": { "type": "boolean", "description": "false hides the target (render and viewport) for the whole scene." },
+        "on_ground": { "type": "boolean", "description": "Drop the object so its lowest point sits at location z." },
+        "notes": { "type": "string" }
+      }
+    },
     "keyframe": {
       "type": "object",
       "required": ["t"],
@@ -79,6 +98,17 @@
             "bake": { "type": "boolean" }
           }
         },
+        "constraint": {
+          "type": "object",
+          "required": ["parent"],
+          "additionalProperties": false,
+          "description": "For constraint tracks: what holds the target. The build bakes the target to the parent's grip until the keyframes drop the influence to 0.",
+          "properties": {
+            "type": { "type": "string", "enum": ["CHILD_OF"] },
+            "parent": { "type": "string", "minLength": 1, "description": "<character>.hand_L or <character>.hand_R" },
+            "rotation_deg": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "Extra rotation of the held object in the character's frame (XYZ degrees). Default [0,0,0]: long axis points sideways out of the hand; e.g. Z +60 (right hand) / -60 (left hand) angles it towards the character's front." }
+          }
+        },
         "notes": { "type": "string" }
       },
       "allOf": [
@@ -86,7 +116,8 @@
         { "if": { "properties": { "type": { "const": "keyframes" } } }, "then": { "required": ["keyframes"] } },
         { "if": { "properties": { "type": { "const": "shape_key" } } }, "then": { "required": ["shape_key", "keyframes"] } },
         { "if": { "properties": { "type": { "const": "procedural" } } }, "then": { "required": ["procedural"] } },
-        { "if": { "properties": { "type": { "const": "physics" } } }, "then": { "required": ["physics"] } }
+        { "if": { "properties": { "type": { "const": "physics" } } }, "then": { "required": ["physics"] } },
+        { "if": { "properties": { "type": { "const": "constraint" } } }, "then": { "required": ["constraint"] } }
       ]
     }
   }

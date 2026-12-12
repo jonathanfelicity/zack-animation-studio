@@ -97,6 +97,8 @@ class BuildContext:
         self.errors: list[str] = []
         self.missing: list[str] = []
         self.deferred_tracks: list[dict] = []
+        self.applied_tracks: list[str] = []
+        self.applied_effects: list[str] = []
         self.env_info: dict[str, Any] = {}
         self.started = time.time()
 

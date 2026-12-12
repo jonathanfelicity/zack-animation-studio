@@ -1,162 +1,108 @@
 # ElevenLabs REST API: working notes
 
-> **Status: unverified.** These notes come from prior knowledge of the public ElevenLabs API. Every endpoint, parameter, limit and error shape below must be **verified against current docs in Phase 5** (https://elevenlabs.io/docs/api-reference) before code depends on it. When the docs disagree with this file, the docs win: update this file in the same change.
+> **Status: verified 2026-12-12** against the official pages listed in §Sources (each opened on that date). The studio client is `scripts/audio/elevenlabs_api.py` with `scripts/audio/elevenlabs_tts.py`, tested against mocked HTTP (`tests/test_audio.py`). **No billed call has been made yet.** When the docs disagree with this file, the docs win: update this file and the client in the same change.
 
-The studio client (`scripts/audio/elevenlabs_tts.py`, Phase 5) uses Python's standard library (`urllib.request`, `json`, `base64`), not the official SDK. That keeps dependencies at zero and the request/response handling explicit and testable.
+The client uses Python's standard library (`urllib.request`, `json`, `base64`), not the official SDK. That keeps dependencies at zero and the request/response handling explicit and testable.
 
 ## Basics
 
 | Item | Value |
 |---|---|
 | Base URL | `https://api.elevenlabs.io` (from `config/voices.json → api.base_url`) |
-| Auth header | `xi-api-key: <key>` |
+| Auth header | `xi-api-key: <key>` (verified). Keys can carry a **scope restriction** (endpoints the key may call), a **credit quota** and an **IP allowlist** |
 | Content type | `application/json` for request bodies |
 | Timeout | `config/voices.json → api.timeout_s` (120 s) |
-| Retries | `api.max_retries` (4) with `api.retry_backoff_s` `[2, 5, 15, 40]` |
+| Retries | `api.max_retries` (4) with `api.retry_backoff_s` `[2, 5, 15, 40]`. `Retry-After` raises the next wait (capped at 120 s) |
 
-## Endpoints the studio uses
+**This studio's key (checked 2026-12-12 with free reads):** a key is configured and accepted, but it is scoped. `GET /v1/user/subscription`, `GET /v1/models` and `GET /v2/voices` return `401 missing_permissions` (the key lacks `user_read`, `models_read` and `voices_read`). The scripts carry on without these reads. The plan and commercial use are then recorded as `unknown` and remaining credits are not checked, which blocks monetized projects. To enable the checks, the user can widen the key's scope in the ElevenLabs dashboard. Text-to-speech permission itself has not been exercised, because no billed call was made.
 
-### Text to speech (audio bytes)
+## Text to speech with timestamps (the only billed call)
 
 ```
-POST /v1/text-to-speech/{voice_id}?output_format=mp3_44100_128
+POST /v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128
 xi-api-key: <key>
 Content-Type: application/json
 
 {
   "text": "Drop a hammer and a feather at the same time. Which one hits the ground first?",
   "model_id": "eleven_multilingual_v2",
-  "voice_settings": {
-    "stability": 0.45,
-    "similarity_boost": 0.8,
-    "style": 0.15,
-    "use_speaker_boost": true,
-    "speed": 1.0
-  },
-  "previous_text": "",
-  "next_text": "On Earth, the feather loses. Air pushes back on it far more than on the hammer.",
-  "previous_request_ids": []
+  "voice_settings": { "stability": 0.45, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": true, "speed": 1.0 },
+  "apply_text_normalization": "auto",
+  "next_text": "On Earth, the feather loses. Air pushes back on it far more than on the hammer."
 }
 ```
 
-The response body is raw audio in the requested `output_format`. A request id comes back in a response header (believed to be `request-id`; verify) and is needed for stitching. Store it as `narration.json → segments[].request_id`.
+- `output_format` is a query parameter with default `mp3_44100_128`. The client supports `mp3_*`, `wav_*` and `opus_*`; raw `pcm_*`/`ulaw`/`alaw` would need a header.
+- Response JSON: `audio_base64` (required), `alignment` and `normalized_alignment` (both optional and nullable; each has `characters`, `character_start_times_seconds`, `character_end_times_seconds`).
+- Response headers: `request-id` (store it as `segments[].request_id`, for stitching) and `character-cost` (the generation's cost in characters; logged as the credits billed). Both header names come from the request-stitching guide's code samples.
+- The client writes `narration/audio/sNN.<ext>` and stores the JSON minus `audio_base64` (plus provider, voice, model, request id and `text_sent`) as `narration/alignment/sNN.json`. Sentence timing prefers the block whose characters reproduce `text_sent`, then maps normalised text back with a character diff.
 
-### Text to speech with timestamps (studio default)
+### Body fields the studio sends
 
-```
-POST /v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128
-```
+| Field | Studio use |
+|---|---|
+| `text` | `text_sent` for one segment (one scene), after `script.json → pronunciations` |
+| `model_id` | From the voice profile. Studio default `eleven_multilingual_v2`. `eleven_v4`, `eleven_v4_turbo`, `eleven_v3` and the Flash models also exist; Turbo is superseded by Flash |
+| `voice_settings` | From the profile (`stability`, `similarity_boost`, `style`, `use_speaker_boost`, `speed`) |
+| `seed` | Only if the profile sets one (best-effort repeatability) |
+| `language_code` | Only if the profile sets one; not for `eleven_multilingual_v2` |
+| `apply_text_normalization` | `auto` (the studio pre-normalises numbers itself) |
+| `previous_request_ids` / `next_request_ids` | Request stitching, see below |
+| `previous_text` / `next_text` | Fallback when no fresh neighbouring request id exists |
 
-Same body. The response is JSON:
+## Request stitching (per-scene continuity)
 
-```json
-{
-  "audio_base64": "<base64 mp3>",
-  "alignment": {
-    "characters": ["D", "r", "o", "p", " ", "a", "..."],
-    "character_start_times_seconds": [0.0, 0.07, 0.12, "..."],
-    "character_end_times_seconds": [0.07, 0.12, 0.19, "..."]
-  },
-  "normalized_alignment": { "...": "same shape, for the text after the service's own normalisation" }
-}
-```
+Verified rules: at most **3** request ids per side (more gives HTTP 400). Ids should be **no older than two hours**. Stitching is **not available for `eleven_v3`**. When both `previous_text` and `previous_request_ids` are sent, the text is ignored (same for `next_*`).
 
-- Decode `audio_base64` to `narration/audio/sNN.mp3`.
-- Save the whole JSON *minus* `audio_base64` to `narration/alignment/sNN.json`. It is the source for caption word timing and sentence timing in `plans/timeline.json`.
-- Use `alignment` (matches `text_sent`), not `normalized_alignment`, for mapping back to sentences. Fall back to `normalized_alignment` only if the characters do not match `text_sent`.
+The studio's implementation (`elevenlabs_tts.stitching`):
 
-### Supporting endpoints
+- Segments are generated in order, one request at a time.
+- previous side: ids of up to 3 contiguous preceding segments with a fresh `request_id` (generated < 2 h ago), closest last. Else `previous_text` of the preceding segment.
+- next side: ids of following segments that are kept (not about to be regenerated) and fresh. Else `next_text`.
+- Regenerating one segment alone therefore stitches to its neighbours' existing takes when they are recent, and to their text otherwise.
+
+## Free, read-only endpoints
 
 | Purpose | Call | Notes |
 |---|---|---|
-| List voices | `GET /v1/voices` (older) or `GET /v2/voices` (paginated, searchable) | Returns `voice_id`, `name`, `category`, `labels`, preview URL |
-| One voice | `GET /v1/voices/{voice_id}` | Check it still exists before a production |
-| Voice default settings | `GET /v1/voices/{voice_id}/settings` | Baseline for tuning |
-| Models | `GET /v1/models` | `model_id`, languages, `can_do_text_to_speech`, per-request character limits |
-| Subscription / quota | `GET /v1/user/subscription` | Plan tier, `character_count`, `character_limit`, reset date: feeds the licence and cost checks |
-| History | `GET /v1/history` | Recover a lost file by request id instead of paying again |
+| Subscription / quota | `GET /v1/user/subscription` | `tier`, `character_count`, `character_limit`, `status` ∈ trialing, active, incomplete, past_due, free, free_disabled. Feeds `license_check` and the remaining-credit check |
+| Models | `GET /v1/models` | `model_rates.character_cost_multiplier` (the client prefers it over the built-in rate table) |
+| List voices | `GET /v2/voices` | `page_size` ≤ 100 (default 10), `next_page_token`, `has_more`; filters `search`, `category`, `voice_type` |
+| One voice | `GET /v1/voices/{voice_id}` | `list_voices.py --set-profile` uses it to prove the voice exists in the account |
 
-## Body and query parameters
+## Errors and retry policy (as implemented)
 
-| Field | Where | Studio use |
-|---|---|---|
-| `text` | body | `text_sent` for one segment (one scene) |
-| `model_id` | body | From the voice profile. Candidates (verify availability): `eleven_multilingual_v2` (quality, stable: studio default), `eleven_turbo_v2_5` / `eleven_flash_v2_5` (faster, cheaper per character), `eleven_v3` (more expressive; may not support every parameter below) |
-| `voice_settings.stability` | body | 0–1. Lower = more varied and emotional, higher = more even and monotone |
-| `voice_settings.similarity_boost` | body | 0–1. How closely to stick to the original voice. High values can reproduce artefacts in the source recording |
-| `voice_settings.style` | body | 0–1. Style exaggeration. Raises expressiveness and latency. Keep ≤ 0.35 |
-| `voice_settings.use_speaker_boost` | body | Boolean. Slightly stronger similarity |
-| `voice_settings.speed` | body | Around 0.7–1.2 (verify range). Studio keeps 0.95–1.08 |
-| `previous_text` / `next_text` | body | Neighbouring segments' text, for natural intonation across scene cuts |
-| `previous_request_ids` / `next_request_ids` | body | Request ids of neighbouring generations (a small maximum, believed to be 3), for prosody continuity ("request stitching"). Verify model support |
-| `seed` | body | Integer for best-effort repeatability of a take. Record it if used |
-| `language_code` | body | Only for models that accept it; leave unset for `eleven_multilingual_v2` unless the docs say otherwise |
-| `apply_text_normalization` | body | `auto` / `on` / `off`. The studio pre-normalises numbers itself, so use `auto` |
-| `output_format` | query | `mp3_44100_128` default. `pcm_44100` / `pcm_48000` produce raw PCM with no header and need wrapping. Some formats require higher tiers |
-| `enable_logging` | query | Leave at the default unless the user asks for zero-retention mode (plan-dependent) |
+| HTTP | Action |
+|---|---|
+| 429, 500, 502, 503, 504, network errors, timeouts | Retry with backoff; honour `Retry-After` |
+| 401, 403 | Fatal: stop the run (bad key, or a scoped key missing a permission). The message names the missing permission; no key is ever included |
+| quota in the error detail (status or message contains "quota") | Fatal: stop and report |
+| 400, 404, 422 and others | Not retried. The segment is marked `failed` with a short redacted `error` (422 `detail` lists are flattened to `field: message`) |
 
-Per-request character limits depend on the model (thousands of characters; verify via `GET /v1/models`). A studio segment is 50–600 characters, far below any limit. Never batch a whole long-form script into one request: per-scene files are what make retakes cheap and timing precise.
+A failed segment gets `status: "failed"`, `attempts`, `error` in `narration.json`, and the run continues with the next segment unless the error was fatal. Re-running regenerates only failed, changed or missing segments. The stage is not done while any segment is failed.
 
-## Request stitching recipe (per-scene continuity)
+## Cost
 
-Generate segments **in order**. For segment *i*:
-
-```
-previous_text        = text_sent[i-1]   (or omit for i = 0)
-next_text            = text_sent[i+1]   (or omit for the last)
-previous_request_ids = [request_id[i-1]] (up to the last 3 if supported)
-```
-
-When regenerating segment *i* alone, pass the same neighbours and the neighbours' **existing** request ids, so the new take still matches the old ones. If the chosen model rejects stitching parameters (422), drop them, note it in `narration.json → meta.notes`, and rely on identical settings plus a short listen-through.
-
-## Errors and retry policy
-
-| HTTP | Typical cause | Action |
-|---|---|---|
-| 400 | Malformed request, unsupported format for the plan | Do not retry. Fix and log the error `detail` |
-| 401 | Missing or invalid key; some quota/permission failures also surface here | Do not retry. Stop and tell the user (no key in the message) |
-| 404 | Unknown `voice_id` (voice deleted or not in the account) | Do not retry. Re-cast the voice |
-| 422 | Validation error: the body has a `detail` list naming the bad field | Do not retry. Fix the field |
-| 429 | Rate limit or too many concurrent requests | Retry with backoff `[2, 5, 15, 40]` s. Honour `Retry-After` if present. Generate sequentially (concurrency 1) |
-| 5xx | Server-side | Retry with the same backoff |
-| Network / timeout | Connectivity | Retry with backoff. After `max_retries`, mark the segment `failed` with `error` and continue with the others |
-
-Quota exhaustion is reported in the error body (a `detail.status` such as `quota_exceeded`; verify the code). Treat it as non-retryable and report the remaining quota to the user.
-
-After all retries, a failed segment gets `status: "failed"`, `attempts: N`, `error: "<short reason, no secrets>"` in `narration.json`. The stage is **not** done while any segment is failed.
+API credit cost per character (pricing FAQ): Eleven v4, v3 and Multilingual v2 **1 credit/char**; Turbo, Flash and v3 Conversational **0.5 credit/char**. The API price list gives the same 2:1 ratio in USD: $0.08 per 1K characters for v4, v3 and Multilingual v2, and $0.04 for v4 Turbo, v3 Conversational and Flash/Turbo. Self-serve plans deduct credits at a plan-specific rate. See `licensing-and-cost.md` for the estimate and approval flow.
 
 ## Key handling
 
-1. The client gets the key with `studio_core.secrets.get_secret("ELEVENLABS_API_KEY")` (variable name from `config/voices.json → api.key_env_var`). It checks the process environment first, then a git-ignored studio-root `.env` with plain `KEY=VALUE` lines. Nothing else ever reads or prints `.env`.
-2. `studio_core.secrets.secret_source(name)` reports *where* a key came from (env / .env / missing) without revealing it. `uv run scripts/pipeline/studio.py doctor` uses it.
-3. The key goes into the `xi-api-key` header only: never into URLs, logs, exceptions, JSON or command lines (command lines are visible in `ps` and shell history).
-4. Log lines and stored errors go through `studio_core.log.get_logger()` (its `RedactingFilter` masks known secret values) or `studio_core.log.redact(text)` before being written to `narration.json → segments[].error`.
-5. Checking presence is allowed: `test -n "$ELEVENLABS_API_KEY" && echo set`. Printing, `cat .env`, `env | grep ELEVEN` and `echo $ELEVENLABS_API_KEY` are not.
+1. The client gets the key with `studio_core.secrets.get_secret("ELEVENLABS_API_KEY")` (variable name from `config/voices.json → api.key_env_var`): process environment first, then the git-ignored studio-root env file. Nothing else reads or prints that file.
+2. `uv run scripts/pipeline/studio.py doctor` reports presence only.
+3. The key goes into the `xi-api-key` header only: never into URLs, logs, exceptions, JSON or command lines. `ElevenLabsClient.__repr__` hides it. Every error message passes through `studio_core.log.redact`. Tests check that an echoed key is redacted and that `costs.jsonl` never contains it.
 
-## Minimal stdlib client shape (Phase 5 reference, untested)
+## Sources (opened 2026-12-12)
 
-```python
-import base64, json, os, time, urllib.error, urllib.request
+| Page | URL | Used for |
+|---|---|---|
+| Convert with timestamps | https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps | path, `output_format` default, response fields, 3-id limit, text ignored when ids are also sent |
+| Authentication | https://elevenlabs.io/docs/api-reference/authentication | `xi-api-key`, scope restriction, credit quota, IP allowlist |
+| Get user subscription | https://elevenlabs.io/docs/api-reference/user/subscription/get | fields and status enum |
+| List voices (v2) | https://elevenlabs.io/docs/api-reference/voices/search | pagination |
+| List models | https://elevenlabs.io/docs/api-reference/models/list | `model_rates.character_cost_multiplier` |
+| Request stitching guide | https://elevenlabs.io/docs/developers/guides/cookbooks/text-to-speech/request-stitching | `request-id` / `character-cost` headers, no `eleven_v3`, 2-hour limit, >3 ids → 400 |
+| Pricing (FAQ, plans) | https://elevenlabs.io/pricing | credits per character, "Commercial License" from Starter up |
+| API pricing | https://elevenlabs.io/pricing/api | USD per 1K characters by model |
+| Terms of Service (non-EEA) | https://elevenlabs.io/terms-of-use | last updated 09 Oct 2026, §1(c) commercial use |
 
-def tts_with_timestamps(base_url: str, voice_id: str, body: dict, output_format: str,
-                        key: str, timeout_s: int, backoff: list[int]) -> tuple[bytes, dict, str | None]:
-    url = f"{base_url}/v1/text-to-speech/{voice_id}/with-timestamps?output_format={output_format}"
-    data = json.dumps(body).encode()
-    for attempt, wait in enumerate([0, *backoff]):
-        time.sleep(wait)
-        req = urllib.request.Request(url, data=data, method="POST",
-                                     headers={"xi-api-key": key, "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
-                payload = json.load(resp)
-                audio = base64.b64decode(payload.pop("audio_base64"))
-                return audio, payload, resp.headers.get("request-id")
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504):
-                raise RuntimeError(f"ElevenLabs HTTP {e.code}: {e.read()[:300]!r}") from None
-        except (urllib.error.URLError, TimeoutError):
-            pass
-    raise RuntimeError("ElevenLabs: retries exhausted")
-```
-
-The Phase 5 implementation adds: attempt counting for `narration.json`, `Retry-After` handling, atomic file writes, logging through the redacting logger, and a dry-run mode that prints the plan and character count without calling the API.
+The errors reference page refused automated fetching (HTTP 403), so the error handling above follows the API reference pages and observed responses (the live `401 missing_permissions` body).

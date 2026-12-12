@@ -127,11 +127,12 @@ Do not use for:
 | Studio CLI: validate, stage, status, next | Phase 1, available | `uv run scripts/pipeline/studio.py …` |
 | Animation schema | Phase 1, available | `schemas/animation.schema.json` |
 | Procedural recipe reference code (10 recipes) | Phase 1 sample, **self-test passes on Blender 5.2.2 headless** | `templates/procedural_recipes_sample.py` |
-| Production recipe module | planned (Phase 4) | `scripts/blender/animation/` |
-| Build pass that applies `animation.json` | planned (Phase 3/4) | `scripts/blender/build_scene.py`, `scripts/blender/lib/` |
+| Production recipe module (falls with constant g / drag, holds, IK keys, look-at, idle, poses) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/animation/` |
+| Build pass that applies `animation.json` (mixamo_clip tracks refused; physics: particles only) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lib/animation.py` |
 | Mixamo clip library | empty; downloads are manual (user); import in Phase 4 | `assets/animations/` |
-| Character rigs with shape keys | none built yet (Theo is a concept) | `assets/characters/` |
-| Narration timeline generator | planned (Phase 5) | `studio.py timeline <slug>` |
+| Character rigs with shape keys | procedural Theo (17 keys) and astronaut, built at scene-build time | `scripts/blender/characters/` |
+| Narration timeline generator (measured audio → `plans/timeline.json`; keeps `timeline.previous.json` when timing moves) | exists, tested (`tests/test_audio.py`; demo run 2026-12-12) | `uv run scripts/audio/timeline.py --project <slug>` |
+| Plan re-timer after new narration (piecewise warp on sentence knots; one-shot SFX and `ballistic_fall` keep their length) | exists, tested (`tests/test_retime.py`; demo run 2026-12-12: 4 scenes rebuilt with no landing warnings) | `uv run scripts/plans/retime.py --project <slug> [--dry-run]` |
 
 ## References
 

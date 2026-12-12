@@ -169,6 +169,27 @@ def parent_to_bone(child: bpy.types.Object, armature: bpy.types.Object, bone: st
 
 
 # --------------------------------------------------------------------------- mesh building
+def gn_input_ids(mod) -> dict[str, str]:
+    """Interface input name -> socket identifier of a Geometry Nodes modifier."""
+    if mod.node_group is None:
+        return {}
+    return {it.name: it.identifier for it in mod.node_group.interface.items_tree
+            if getattr(it, "item_type", "SOCKET") == "SOCKET" and getattr(it, "in_out", None) == "INPUT"}
+
+
+def set_gn_input(mod, name: str, value) -> str:
+    """Set a GN modifier input by its interface name; returns the RNA path (relative to the object).
+
+    Blender 5.2 keeps modifier inputs at ``mod.properties.inputs.<identifier>.value``; the
+    old ``mod["Socket_1"] = v`` ID-property access raises a TypeError there.
+    """
+    ident = gn_input_ids(mod).get(name)
+    if ident is None:
+        raise BuildError(f"geometry-nodes modifier '{mod.name}' has no input '{name}'")
+    getattr(mod.properties.inputs, ident).value = value
+    return f'modifiers["{mod.name}"].properties.inputs.{ident}.value'
+
+
 def align_matrix(p0: Sequence[float], p1: Sequence[float]) -> Matrix:
     """Matrix taking local +Z (origin at 0) onto the segment p0 -> p1."""
     a, b = Vector(p0), Vector(p1)

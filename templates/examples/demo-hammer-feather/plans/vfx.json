@@ -5,9 +5,9 @@
     "project": "demo-hammer-feather",
     "created_by": "visual-effects-artist",
     "created_at": "2026-12-12T12:00:00Z",
-    "updated_at": "2026-12-12T12:00:00Z",
-    "revision": 1,
-    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist."
+    "updated_at": "2026-12-12T08:29:31Z",
+    "revision": 7,
+    "notes": "Illustrative example fixture (v2). No audio, .blend or render files exist. Phase 5: dust starts at the measured landing, measure line has explicit points and a label."
   },
   "scenes": [
     {
@@ -59,17 +59,23 @@
           "id": "s03_fx01",
           "type": "dust",
           "beat_id": "s03.b2",
-          "target": "landing point",
-          "start_s": 9.4,
+          "target": "hammer",
+          "start_s": 9.26,
           "end_s": 10.4,
           "method": "particle_system",
           "recipe": "regolith_puff",
           "params": {
+            "sources": [
+              "hammer",
+              "feather"
+            ],
             "count": 300,
+            "speed_mps": 0.8,
             "gravity_scale": 0.165,
-            "no_air_drag": true
+            "no_air_drag": true,
+            "time_scale": 0.5
           },
-          "purpose": "One shared dust puff proves the simultaneous landing.",
+          "purpose": "A dust puff under each object, kicked up in the same frame, proves the simultaneous landing (slow motion like the fall).",
           "cost": "medium",
           "fallback": "Pre-rendered card sprite puff."
         }
@@ -87,7 +93,27 @@
           "method": "mesh_animation",
           "recipe": "measure_line",
           "purpose": "Compare the two fall heights over time.",
-          "cost": "low"
+          "cost": "low",
+          "params": {
+            "from": [
+              0.4,
+              -0.75,
+              0.0
+            ],
+            "to": [
+              0.4,
+              -0.75,
+              1.6
+            ],
+            "label": "1.6 m",
+            "draw_s": 0.95,
+            "label_offset": [
+              0.05,
+              0,
+              0
+            ]
+          },
+          "target": "hammer_replay"
         },
         {
           "id": "s04_fx02",

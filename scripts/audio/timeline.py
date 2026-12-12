@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import audio_common as ac
+from studio_core.jsonio import write_json_atomic
 from studio_core.log import get_logger
 
 CREATED_BY = "elevenlabs-voice-director"
@@ -82,6 +83,12 @@ def build(project_dir: Path, pre_roll: float | None = None, post_roll: float | N
         "narration_hash": ac.sha256_file(narration_path),
         "scenes": scenes,
     }
+    if previous and [(s["id"], s["duration_s"], s.get("sentences")) for s in previous.get("scenes", [])] != \
+            [(s["id"], s["duration_s"], s.get("sentences")) for s in scenes]:
+        # Plans were timed against the old clock: keep it so scripts/plans/retime.py can re-anchor them.
+        write_json_atomic(project_dir / "plans" / "timeline.previous.json", previous)
+        warnings.append("timing changed: previous timeline kept at plans/timeline.previous.json; "
+                        "re-time the plans with scripts/plans/retime.py --project <slug>")
     ac.write_doc(project_dir / "plans" / "timeline.json", doc, "timeline")
     if logger:
         for w in warnings:

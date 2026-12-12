@@ -146,3 +146,16 @@ Differences from the suggested layout, with reasons, are in [decisions/0003](../
 | **9 First complete video** | "What happens if you fall into Jupiter?", 30–45 s, every stage end to end | Final MP4 + research, ledger, script review, storyboard, .blend, narration, sound, QC, time and cost report |
 
 Every phase ends with tests run on this machine, documented limitations and a report before the next phase starts.
+
+**Status on 2026-12-12.**
+
+| Phase | Status |
+|---|---|
+| 1–2 | ✅ done |
+| 3 | Tooling ✅. Three real Shorts analysed (captions only) and the Jupiter shortlist made; the claim ledger and script wait for the topic gate. |
+| 4 | ✅ Blocking contact sheet rendered from the demo plan. |
+| 5 | ✅ All 4 demo scenes built and previewed headless from JSON. Characters are procedural (Theo, the astronaut); MPFB/Mixamo import is not built. |
+| 6 | Tooling ✅. The timeline was locked to measured draft (macOS `say`) audio and the mix hit −14.04 LUFS / −1.79 dBTP. Real ElevenLabs narration is not run yet: the key gets a 401 on its read scopes, no voice is chosen and no cost is approved. |
+| 7 | ✅ 1080×1920 H.264 MP4 from real EEVEE renders. |
+| 8 | ✅ Seeded defects caught; a hard-killed final render was diagnosed and recovered. Final QC and `deliver` block the draft-voice demo. |
+| 9 | ⏸ Waiting at the topic gate. |

@@ -21,7 +21,24 @@
           "end_s": 1,
           "procedural": { "recipe": "float_bob", "params": { "amplitude_m": 0.05, "period_s": 2.4 } },
           "notes": "<why this motion; slow motion or dramatic licence stated here>"
+        },
+        {
+          "id": "s01_t02",
+          "target": "<prop name>",
+          "type": "constraint",
+          "beat_id": "s01.b1",
+          "start_s": 0,
+          "end_s": 1,
+          "constraint": { "type": "CHILD_OF", "parent": "<character ref>.hand_R", "rotation_deg": [0, 0, 0] },
+          "keyframes": [
+            { "t": 0, "value": 1, "interpolation": "constant" },
+            { "t": 1, "value": 0, "interpolation": "constant" }
+          ],
+          "notes": "<held until the influence drops to 0 (the release); the build bakes the prop to the hand's grip>"
         }
+      ],
+      "placements": [
+        { "target": "<character ref or object name>", "location": [0, 0, 0], "rotation_deg": [0, 0, 0], "on_ground": true, "notes": "<where it stands at the scene start>" }
       ]
     }
   ]

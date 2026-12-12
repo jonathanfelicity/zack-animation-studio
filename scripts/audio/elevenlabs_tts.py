@@ -134,7 +134,8 @@ def _fresh_id(entry: dict[str, Any] | None, now: datetime) -> str | None:
 
 def stitching(rows: list[dict[str, Any]], state: dict[str, dict[str, Any]], i: int, model_id: str, enabled: bool,
               now: datetime) -> dict[str, Any]:
-    """Request-stitching fields for segment i (docs: ≤3 ids, closest last; *_text ignored when ids are sent)."""
+    """Request-stitching fields for segment i: ids of fresh neighbouring takes (≤3, closest last), else the neighbour's
+    text. Never both for one side: the docs ignore previous_text/next_text when the matching ids are also sent."""
     if not enabled or model_id in NO_STITCHING_MODELS:
         return {}
     fields: dict[str, Any] = {}

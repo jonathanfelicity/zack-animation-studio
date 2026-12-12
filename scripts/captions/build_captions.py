@@ -405,7 +405,9 @@ def build(project_dir: Path, estimate: bool = False, max_words: int | None = Non
         style["max_chars_per_line"] = max_chars
 
     narration_path = project_dir / "narration/narration.json"
-    narr_segments = {s["id"]: s for s in load_json(narration_path)["segments"]} if narration_path.is_file() else {}
+    narr_doc = load_json(narration_path) if narration_path.is_file() else {}
+    narr_segments = {s["id"]: s for s in narr_doc.get("segments", [])}
+    draft_provider = narr_doc.get("provider") not in (None, "elevenlabs") or bool(narr_doc.get("draft"))
 
     notes: list[str] = []
     aligned_scenes: list[str] = []
@@ -474,6 +476,9 @@ def build(project_dir: Path, estimate: bool = False, max_words: int | None = Non
         out_chunks.append(item)
 
     source = "elevenlabs_alignment" if not estimated_scenes else "script_estimate"
+    if source == "elevenlabs_alignment" and draft_provider:
+        source = "draft_alignment"
+        notes.append(f"timed from draft narration ({narr_doc.get('provider')}); rebuild after the ElevenLabs narration")
     if aligned_scenes and estimated_scenes:
         notes.append(f"aligned scenes: {', '.join(aligned_scenes)}; estimated scenes: {', '.join(estimated_scenes)}")
     now = now_iso()
@@ -512,12 +517,18 @@ def caption_errors(project_dir: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("project", help="slug under projects/ or a path to a project folder")
+    parser.add_argument("project", nargs="?", help="slug under projects/ or a path to a project folder")
+    parser.add_argument("--project", dest="project_opt", metavar="PROJECT", help="same as the positional argument (media-contracts form)")
     parser.add_argument("--estimate", action="store_true", help="ignore alignment files; spread words over each sentence's timeline window")
     parser.add_argument("--max-words", type=int, help="override style max_words (Shorts: ≤ 4)")
     parser.add_argument("--max-chars", type=int, help="override style max_chars_per_line")
     parser.add_argument("--dry-run", action="store_true", help="print the chunks; write nothing")
     args = parser.parse_args(argv)
+    if args.project and args.project_opt and args.project != args.project_opt:
+        parser.error("give the project once")
+    args.project = args.project or args.project_opt
+    if not args.project:
+        parser.error("a project is required (slug or path)")
     try:
         project_dir = resolve_project(args.project)
         doc, notes = build(project_dir, args.estimate, args.max_words, args.max_chars)

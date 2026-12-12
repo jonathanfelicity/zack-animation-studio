@@ -39,4 +39,6 @@ Only lower a status when something breaks. Record why in `meta.notes`.
 
 | Id | Name | Status | Archetype |
 |---|---|---|---|
-| `theo` | Theo | concept | House protagonist / audience stand-in |
+| `theo` | Theo | rigged | House protagonist / audience stand-in (procedural: `scripts/blender/characters/theo.py`) |
+
+Generic one-off figures that a production asks for in `cast.json → requests` with `plan: "procedural_bpy"` are not library entries. They are built per scene by a recipe in `scripts/blender/characters/` (currently `astronaut.py`: plain white EVA suit, gold visor always down, no insignia or likeness of a real person). Promote one to the library only when it recurs across productions.

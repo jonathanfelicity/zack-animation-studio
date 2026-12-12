@@ -43,7 +43,7 @@ Change **one setting at a time** in steps of 0.05–0.1, and audition the same r
    - Em dash `—` = a lift or suspension; use sparingly (models vary).
    - Question mark = rising intonation. Use it for real questions only.
    - Avoid ellipses, ALL CAPS and repeated exclamation marks. Models handle them inconsistently.
-   - Do not insert SSML or audio tags unless the chosen model is verified to support them (Phase 5).
+   - Do not insert SSML or audio tags unless the chosen model is verified to support them (not yet verified: the studio sends plain text).
 6. **Emphasis** (`sentences[].emphasis`): TTS cannot be forced to stress a word reliably. Get it through word order, by putting the stressed word last in the sentence, or a short sentence of its own: "Both landed. At the same instant."
 7. **Pauses** (`sentences[].pause_after_s`): do not bake long pauses into the audio. Pauses above ~0.4 s between sentences go into the timeline as gaps, or are created in the edit. Inside a scene, the sentence break gives the natural pause.
 8. **No hidden edits.** `text_sent` must say the same words as the script, apart from the documented normalisations. If a line reads badly aloud, send it back to script-writer.

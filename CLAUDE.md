@@ -45,9 +45,28 @@ uv run scripts/pipeline/studio.py validate-file <path> --schema <name>
 uv run scripts/pipeline/studio.py stage <slug> <stage> start|done|fail|reset [--note "…"]
 uv run scripts/pipeline/studio.py approve <slug> topic|script|storyboard|style|final --note "<user's words>"
 uv run scripts/pipeline/studio.py request-changes <slug> <gate> --note "…"
-uv run scripts/pipeline/studio.py report <slug> [--json]  # per-stage status, attempts and time
+uv run scripts/pipeline/studio.py report <slug> [--json] [--full]  # per-stage status, attempts, time, costs
+uv run scripts/pipeline/studio.py script-stats <slug>    # words and spoken estimates (read-only)
+uv run scripts/pipeline/studio.py qc <slug> [--preview]  # automated video QC
+uv run scripts/pipeline/studio.py resume <slug>          # diagnose interrupted work (changes nothing)
+uv run scripts/pipeline/studio.py deliver <slug>         # copy deliverables to output/final/<slug>/ (final gate first)
 uv run scripts/pipeline/studio.py log <slug> "message"
 uv run python -m unittest discover -s tests             # test suite
+```
+
+Production tools (each folder has a README):
+
+```bash
+Blender --background --factory-startup --python-exit-code 1 --python scripts/blender/build_scene.py -- --project <slug> --all
+uv run scripts/audio/elevenlabs_tts.py --project <slug>            # dry run: characters + credits; --check-account (free reads); --confirm-cost to bill
+uv run scripts/audio/local_tts.py --project <slug>                 # macOS `say` draft narration: never deliverable
+uv run scripts/audio/timeline.py --project <slug>                  # measured audio → plans/timeline.json
+uv run scripts/plans/retime.py --project <slug> [--dry-run]        # re-anchor plans after the timing changed
+uv run scripts/audio/synth.py --project <slug> && uv run scripts/audio/mix.py --project <slug>
+uv run scripts/captions/build_captions.py --project <slug> && uv run scripts/captions/render_overlay.py --project <slug>
+uv run scripts/rendering/render_scene.py --project <slug> --all --kind preview|final   # resumable
+uv run scripts/rendering/check_frames.py --project <slug> --kind preview|final
+uv run scripts/editing/assemble.py --project <slug> [--preview]
 ```
 
 Blender headless: `/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python <script> -- <args>`. The Blender MCP (Blender Lab extension) needs Blender running with the add-on enabled. Use it for inspection and previews, and headless scripts for reproducible builds and renders.
@@ -71,7 +90,7 @@ tests/       unittest suite
 
 ## Machine facts (inspected 2026-12-12)
 
-Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Not installed: MakeHuman/MPFB, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is not set yet. Full report: `docs/architecture/technical-assessment.md`.
+Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applications/Blender.app` (engine ids `BLENDER_EEVEE`, `CYCLES` with Metal, `BLENDER_WORKBENCH`). FFmpeg 9.1 **without libass/libfreetype**, so the `subtitles`/`drawtext` filters are unavailable and captions use a Blender-rendered overlay (`docs/decisions/0007`). yt-dlp is installed. Not installed: MakeHuman/MPFB, Kdenlive, Audacity, Ollama, Whisper. `ELEVENLABS_API_KEY` is set, but on 2026-12-12 it returned 401 "missing permissions" for subscription, models and voices, so the plan, commercial-use status and voices are unknown. Draft narration uses macOS `say`, which is non-commercial and never deliverable. Full report: `docs/architecture/technical-assessment.md`.
 
 ## Build status (plan: `docs/architecture/overview.md` §8)
 
@@ -79,10 +98,10 @@ Apple M5 (10-core GPU), 24 GB RAM, macOS 27.2. Blender 5.2.2 LTS at `/Applicatio
 |---|---|---|
 | 1 | Machine inspection & architecture | done |
 | 2 | Claude Code foundation (rules, skills, agents, hooks, schemas, CLI v2) | done |
-| 3 | Research & storytelling tooling | not started |
-| 4 | Storyboard & visual design tooling | not started |
-| 5 | Blender automation | not started |
-| 6 | ElevenLabs & sound | not started |
-| 7 | Video editing | not started |
-| 8 | Quality control | not started |
-| 9 | First complete video ("What Happens If You Fall Into Jupiter?") | not started |
+| 3 | Research & storytelling tooling | built and tested; 3 real reference Shorts analysed (captions only), Jupiter topic shortlist made. Ledger + script wait for the topic gate |
+| 4 | Storyboard & visual design tooling | done: render-md boards, style sheet, blocking contact sheet rendered from the demo plan |
+| 5 | Blender automation | done: 4 demo scenes built + previewed headless from JSON, no manual steps. Characters are procedural (Theo, astronaut); MPFB/Mixamo import not built |
+| 6 | ElevenLabs & sound | tooling built and tested; timeline + mix in spec with the macOS draft voice. **Real ElevenLabs narration not yet run**: key lacks read scopes, no voice chosen, no cost approval |
+| 7 | Video editing | done: 1080×1920 H.264 MP4 assembled from real EEVEE renders of the demo (24.6 s, −14.0 LUFS, caption overlay + mov_text + SRT) |
+| 8 | Quality control | done: seeded defects caught (tests); a hard-killed final render diagnosed by `resume` and finished; final QC and `deliver` correctly refuse the draft-voice demo |
+| 9 | First complete video ("What Happens If You Fall Into Jupiter?") | waiting at the topic gate (`projects/jupiter-fall`) |

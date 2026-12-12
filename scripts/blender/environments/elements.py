@@ -343,6 +343,14 @@ def _sphere(name: str, radius: float, coll, segments: int = 96, rings: int = 48)
     return new_object(name, me, coll)
 
 
+def _unit_coords(nt, tc):
+    """Object coordinates normalised to the unit sphere: surface detail independent of the radius."""
+    norm = nt.nodes.new("ShaderNodeVectorMath")
+    norm.operation = "NORMALIZE"
+    nt.links.new(tc.outputs["Object"], norm.inputs[0])
+    return norm.outputs["Vector"]
+
+
 def _planet_surface_material(name: str, kind: str, params: dict, seed: int) -> bpy.types.Material:
     mat = bpy.data.materials.new(name)
     nt = mat.node_tree
@@ -354,8 +362,8 @@ def _planet_surface_material(name: str, kind: str, params: dict, seed: int) -> b
         noise.noise_type = "HETERO_TERRAIN"
         noise.inputs["Scale"].default_value = 1.6
         noise.inputs["Detail"].default_value = 8.0
-        noise.inputs["W"].default_value = (seed % 997) / 10.0
         noise.noise_dimensions = "4D"
+        noise.inputs["W"].default_value = (seed % 997) / 10.0
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         cr = ramp.color_ramp
         cr.interpolation = "CONSTANT"
@@ -364,7 +372,7 @@ def _planet_surface_material(name: str, kind: str, params: dict, seed: int) -> b
         cr.elements[1].color = hex_rgba(params.get("land_color", "#5B7D3A"))
         e = cr.elements.new(0.72)
         e.color = hex_rgba(params.get("desert_color", "#B59A6A"))
-        nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+        nt.links.new(_unit_coords(nt, tc), noise.inputs["Vector"])
         nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
     elif kind in ("rocky", "ice", "lava"):
@@ -375,7 +383,7 @@ def _planet_surface_material(name: str, kind: str, params: dict, seed: int) -> b
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].color = hex_rgba(base[0])
         ramp.color_ramp.elements[1].color = hex_rgba(base[1])
-        nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+        nt.links.new(_unit_coords(nt, tc), noise.inputs["Vector"])
         nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
         if kind == "lava":
@@ -483,7 +491,7 @@ def planet_sphere(ctx: BuildContext, name: str, kind: str, radius: float, locati
         ramp.color_ramp.elements[1].position = 0.68
         ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
         tc = nt.nodes.new("ShaderNodeTexCoord")
-        nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+        nt.links.new(_unit_coords(nt, tc), noise.inputs["Vector"])
         nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Alpha"])
         cm.surface_render_method = "BLENDED"

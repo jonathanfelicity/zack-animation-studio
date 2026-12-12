@@ -1,18 +1,21 @@
 # Licensing and Cost
 
-> **Verify current terms before publishing.** ElevenLabs changes plans, prices and terms. Everything below reflects general knowledge at the time of writing and is a checklist, not legal advice. Confirm on https://elevenlabs.io/pricing and the current Terms of Service before any monetized release. Record what you checked, and when, in `narration.json → license_check`.
+> **Checked 2026-12-12** on https://elevenlabs.io/terms-of-use (non-EEA terms, last updated 09 Oct 2026), https://elevenlabs.io/pricing and https://elevenlabs.io/pricing/api. ElevenLabs changes plans, prices and terms, so re-check before any monetized release and record what you checked, and when, in `narration.json → license_check`. This is a checklist, not legal advice. EEA accounts fall under the separate EEA terms: re-check if the account is in the EEA.
 
 ## 1. Commercial use depends on the plan tier
 
-| Plan (historical shape) | Commercial use | Attribution | Studio policy |
+| Plan | Commercial use (verified 2026-12-12) | Attribution | Studio policy |
 |---|---|---|---|
-| Free | Historically **not** licensed for commercial use | Historically required (credit ElevenLabs) | Allowed only for internal tests, animatics and non-monetized drafts. `commercial_use: "not_allowed"` |
-| Paid tiers (Starter and above) | Historically includes a commercial licence for generated audio | Not required on paid tiers (verify) | Required for any monetized project. `commercial_use: "allowed"` once verified |
+| Free (`status` free / free_disabled) | **Not allowed.** ToS §1(c)(i): a Free User "may only use the Services for non-commercial purposes" | No rule found in the terms or on the pricing page. The studio credits ElevenLabs anyway (`attribution_required: true`) | Internal tests, animatics and non-monetized drafts only. `commercial_use: "not_allowed"` |
+| Paid (Starter and above; `status` active / trialing) | **Allowed.** ToS §1(c)(ii): a Paid User "may use the Services for commercial purposes"; pricing lists "Commercial License" from Starter up | No requirement found | Required for any monetized project. `commercial_use: "allowed"` |
+| Other status (incomplete, past_due) or plan unreadable | Unclear | Assume required | `commercial_use: "unknown"`, which blocks monetized generation and delivery |
 | Enterprise / custom | Per contract | Per contract | Ask the user for the contract terms |
+
+`elevenlabs_tts.py --check-account` derives this block automatically from `GET /v1/user/subscription` (`api.commercial_terms`). With this studio's current key that read is refused (`401 missing_permissions`, no `user_read`), so the block says `unknown` until the user states the plan or widens the key's scope.
 
 Further points to check each time:
 
-- **Audio generated while on the free plan stays under free-plan terms.** Upgrading later does not reliably relicense old audio (verify). For monetized projects, regenerate the narration on the paid plan.
+- **Audio generated while on the free plan stays under free-plan terms.** Assume upgrading later does not relicense old audio (not confirmed either way). For monetized projects, regenerate the narration on the paid plan.
 - **Voice Library (community/shared) voices:** usable under your plan's terms, but the voice owner can withdraw a voice. Check that the chosen voice still exists (`GET /v1/voices/{voice_id}`) at the start of every production.
 - **Cloned voices:** only clone a voice you own or have written permission to clone. Never clone a real person (celebrity, creator, narrator) without documented consent. The studio does not do this.
 - **Platform disclosure:** YouTube, TikTok and Instagram may require disclosure of realistic synthetic or altered content in some cases. Narration-only AI voice over clearly animated content is commonly outside those rules, but verify the platform's current policy before publishing.
@@ -39,7 +42,7 @@ Rules:
 
 ## 3. Cost estimation
 
-ElevenLabs bills by characters of input text per generation (some models bill at a reduced rate per character; verify per model). Every retake bills again.
+ElevenLabs bills by characters of input text per generation. Through the API, Eleven v4, v3 and Multilingual v2 cost **1 credit per character**, and Turbo, Flash and v3 Conversational **0.5** (pricing FAQ, 2026-12-12). In USD that is $0.08 vs $0.04 per 1K characters (API pricing page). Every retake bills again.
 
 Rules of thumb for this studio's narration style (≈155 words/min, ≈5.6 characters per word including spaces and punctuation):
 
@@ -51,12 +54,15 @@ Rules of thumb for this studio's narration style (≈155 words/min, ≈5.6 chara
 | 5 min | 750–800 | ≈ 4,200–4,500 | ≈ 9,000 |
 | 10 min | 1,500–1,600 | ≈ 8,400–9,000 | ≈ 18,000 |
 
-Before generating, compute the actual number:
+Before generating, get the actual number from the dry run (no billed call; `--check-account` adds the free plan and quota reads):
 
-```python
-chars = sum(len(seg["text_sent"]) for seg in segments)
-print(f"{chars} characters for one take; budget {2 * chars} with retakes")
+```bash
+uv run scripts/audio/elevenlabs_tts.py --project <slug> --check-account
+# s01 78 / s02 79 / s03 132 / s04 90 characters (demo-hammer-feather):
+# To generate: 379 characters × 1 credit/char ≈ 379 credits (budget 758 with one retake each)
 ```
+
+Show that line to the user and wait for an explicit yes before `--confirm-cost`. Each billed call is appended to `logs/costs.jsonl` with the `character-cost` the API reports.
 
 Auditions also cost characters: keep each audition to the hook sentence, ≈40–80 characters.
 

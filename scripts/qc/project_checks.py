@@ -289,9 +289,9 @@ def narration_checks(ctx: QCContext) -> list[dict[str, Any]]:
               ("Narration problems: " + "; ".join(problems)) if problems else f"All {len(nar['segments'])} narration segments exist and are audible.",
               measured, fix="elevenlabs-voice-director: regenerate the listed segments only.")]
     provider = nar.get("provider")
-    ok = provider == "elevenlabs"
+    ok = provider == "elevenlabs" and not nar.get("draft", False)
     out.append(mk("narration_provider", "narration", "blocker", "pass" if ok else "fail",
-                  f"Narration provider is '{provider}'." + ("" if ok else " Draft narration (local TTS) is for previews and tests only and is never deliverable."),
+                  f"Narration provider is '{provider}'" + (" (marked draft)" if nar.get("draft") else "") + "." + ("" if ok else " Draft narration is for previews and tests only and is never deliverable."),
                   {"provider": provider}, fix="elevenlabs-voice-director: generate the final narration with ElevenLabs (after cost approval)."))
     return out
 
@@ -413,8 +413,10 @@ def captions_checks(ctx: QCContext, video_duration: float | None) -> list[dict[s
                           fix="caption-designer: captions must use the script's spelling (not pronunciation spellings)."))
     source = (caps or {}).get("source") or ecap.get("source")
     ok = source == "elevenlabs_alignment"
+    why = {"draft_alignment": " It comes from the draft voice; rebuild the captions once the ElevenLabs narration exists."}.get(
+        source, " A script estimate is not acceptable on a delivery: time captions from the narration alignment.")
     out.append(mk("captions_timing", "captions", "major", "pass" if ok else "fail",
-                  f"Caption timing source is '{source}'." + ("" if ok else " A script estimate is not acceptable on a delivery: time captions from the narration alignment."),
+                  f"Caption timing source is '{source}'." + ("" if ok else why),
                   {"source": source}, fix="caption-designer: rebuild captions from narration/alignment/*.json."))
     return out
 

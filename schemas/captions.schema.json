@@ -8,7 +8,7 @@
   "additionalProperties": false,
   "properties": {
     "meta": { "$ref": "common.schema.json#/$defs/meta" },
-    "source": { "type": "string", "enum": ["elevenlabs_alignment", "script_estimate"] },
+    "source": { "type": "string", "enum": ["elevenlabs_alignment", "draft_alignment", "script_estimate"], "description": "elevenlabs_alignment: every scene timed from ElevenLabs character alignment. draft_alignment: timed from a draft narration provider (e.g. macos_say, estimated inside sentences); never final. script_estimate: at least one scene estimated from timeline sentence windows." },
     "timeline_hash": { "$ref": "common.schema.json#/$defs/sha256" },
     "style": {
       "type": "object",

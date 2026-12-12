@@ -167,9 +167,10 @@ Render stage:
 | Render keys in `config/render_presets.json` (`use_persistent_data`, Cycles-only `texture_limit_render`, `compute_device_type` as a runtime preference) | verified headless on 5.2.2 (2026-12-12) | `references/render-presets.md` |
 | Preview override (`--python-expr` before `-a` → 50 %, 16 spp) | verified headless on 5.2.2 (540 × 960 frames, `.blend` unchanged) | Workflow B |
 | Lighting preset builder | planned (Phase 5) | `scripts/blender/lighting/presets.py` |
-| Resumable per-scene render runner (`--kind preview|final`, writes preview.json / render.json) | planned (Phase 5) | `scripts/rendering/render_scene.py` |
-| Frame checker (zero-byte, unreadable, black, magenta) | planned (Phase 5) | `scripts/rendering/check_frames.py` |
-| Preview video builder (frames + narration → preview mp4) | planned (Phase 5); manual with video-editor recipes until then | `scripts/rendering/` |
+| Resumable per-scene render runner: `uv run scripts/rendering/render_scene.py --project <slug> (--scene sNN|--all) --kind preview|final [--preset NAME] [--frames a-b]` | exists, tested (`tests/test_rendering.py`, including a real SIGKILL-and-resume run: only missing frames re-rendered, finished frames untouched) | `scripts/rendering/render_scene.py` |
+| Frame checker: missing, zero-byte, truncated (PNG signature + IEND), black, wrong resolution; prints ranges to re-render, `--json` | exists, tested | `scripts/rendering/check_frames.py` |
+| Preview video (frames + programme audio → low-res mp4) | exists, tested: `scripts/editing/assemble.py --preview` (video-editor) | `output/previews/<slug>/`, copy at `render/preview/<slug>_preview.mp4` |
+| Preset timings | measured 2026-12-12 on this M5 with `scripts/rendering/benchmark.py` on a synthetic scene (workbench 0.03 s/frame, eevee_preview 0.13, eevee_final 0.88, cycles_final 6.4–8.6); re-measure on a real built scene | `config/render_presets.json → measured` |
 | Recipe energies | starting values, **not yet tuned** by test renders | `references/lighting-recipes.md` |
 
 ## References

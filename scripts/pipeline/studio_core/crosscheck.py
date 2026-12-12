@@ -324,6 +324,43 @@ def check_animation(d: Docs) -> list[Issue]:
     return issues
 
 
+HANDS = ("hand_L", "hand_R")
+
+
+def check_animation_refs(d: Docs) -> list[Issue]:
+    """Placements and constraint tracks name things the build must find: check them against the storyboard."""
+    anim, board = d.get("animation"), d.get("storyboard")
+    if not anim or not board:
+        return []
+    issues: list[Issue] = []
+    scenes = {s["id"]: s for s in board["scenes"]}
+    for scene in anim["scenes"]:
+        sid = scene["scene_id"]
+        sb = scenes.get(sid)
+        if sb is None:
+            continue
+        chars = {c["ref"] for c in sb.get("characters", [])}
+        objects = {o["name"] for o in sb.get("objects", [])}
+        copies = set()
+        for pl in scene.get("placements", []):
+            if "copy_of" in pl:
+                if pl["copy_of"] not in objects:
+                    issues.append(Issue(ERROR, "anim_copy_unknown", f"{sid}: placement '{pl['target']}' copies '{pl['copy_of']}', which is not a storyboard object of {sid}", ("animation", "storyboard")))
+                copies.add(pl["target"])
+        for track in scene["tracks"]:
+            con = track.get("constraint")
+            if track["type"] != "constraint" or not con:
+                continue
+            owner, _, hand = con["parent"].partition(".")
+            if owner not in chars:
+                issues.append(Issue(ERROR, "anim_constraint_parent", f"track {track['id']}: parent '{con['parent']}' is not a character of {sid} ({sorted(chars) or 'none'})", ("animation", "storyboard")))
+            elif hand not in HANDS:
+                issues.append(Issue(ERROR, "anim_constraint_parent", f"track {track['id']}: parent '{con['parent']}' must end in .hand_L or .hand_R", ("animation",)))
+            if track["target"] not in objects | copies:
+                issues.append(Issue(WARNING, "anim_constraint_target", f"track {track['id']}: held object '{track['target']}' is not a storyboard object or copy in {sid}", ("animation", "storyboard")))
+    return issues
+
+
 def check_lighting(d: Docs) -> list[Issue]:
     light, board = d.get("lighting"), d.get("storyboard")
     if not light or not board:
@@ -357,7 +394,8 @@ def check_sound(d: Docs) -> list[Issue]:
             issues.append(Issue(ERROR, "sound_unknown_scene", f"cue {cue['id']} references unknown scene {cue['scene_id']}", ("sound",)))
         elif dur is not None and cue["at_s"] >= dur:
             issues.append(Issue(ERROR, "sound_overrun", f"cue {cue['id']} starts at {cue['at_s']}s, scene {cue['scene_id']} lasts {dur}s", ("sound", "timeline")))
-        if registry is not None and cue["asset_id"] not in registry:
+        # Studio-generated audio (a "generated" recipe block, scripts/audio/synth.py) has no third-party licence.
+        if registry is not None and "generated" not in cue and cue["asset_id"] not in registry:
             issues.append(Issue(WARNING, "sound_unregistered", f"cue {cue['id']} asset '{cue['asset_id']}' is not in assets/registry.json", ("sound",)))
         if not (ROOT / cue["file"]).is_file() and not (d.project_dir / cue["file"]).is_file():
             issues.append(Issue(WARNING, "sound_file_missing", f"cue {cue['id']} file {cue['file']} not found", ("sound",)))
@@ -583,7 +621,7 @@ def check_music(d: Docs) -> list[Issue]:
     registry = _registry_ids()
     for track in music["tracks"]:
         issues += _check_scene_window(d, "music", track["start_scene"], track["id"], track["start_s"], None)
-        if registry is not None and track["asset_id"] not in registry:
+        if registry is not None and "generated" not in track and track["asset_id"] not in registry:
             issues.append(Issue(ERROR if (d.get("project") or {}).get("brief", {}).get("monetized") else WARNING, "music_unregistered", f"track {track['id']} asset '{track['asset_id']}' is not in assets/registry.json", ("music",)))
         if not (ROOT / track["file"]).is_file() and not (d.project_dir / track["file"]).is_file():
             issues.append(Issue(WARNING, "music_file_missing", f"track {track['id']} file {track['file']} not found", ("music",)))
@@ -645,6 +683,7 @@ CHECKS: list[Callable[[Docs], list[Issue]]] = [
     check_timeline,
     check_shots,
     check_animation,
+    check_animation_refs,
     check_lighting,
     check_vfx,
     check_sound,

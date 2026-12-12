@@ -254,6 +254,18 @@ def remove_frames(frames_dir: Path, numbers, log, why: str) -> int:
     return count
 
 
+def build_status(project_dir: Path, sid: str) -> str | None:
+    """The scene's status in scenes/build_report.json (ok, warnings, failed), or None if unrecorded."""
+    report = project_dir / "scenes" / "build_report.json"
+    if not report.is_file():
+        return None
+    try:
+        scenes = json.loads(report.read_text(encoding="utf-8")).get("scenes", [])
+    except (OSError, ValueError):
+        return None
+    return next((s.get("status") for s in scenes if s.get("scene_id") == sid), None)
+
+
 def render_one(args, project_dir: Path, kind: str, sid: str, doc: dict, timeline: dict | None,
                preset_name: str, preset: dict, common: dict, log) -> str:
     """Render one scene; returns its final status. Raises InputError for missing input."""
@@ -261,6 +273,10 @@ def render_one(args, project_dir: Path, kind: str, sid: str, doc: dict, timeline
     blend = project_dir / "scenes" / f"{sid}.blend"
     if not blend.exists():
         raise InputError(f"{sid}: missing {blend.relative_to(project_dir)} (run the scene_build stage first)")
+    built = build_status(project_dir, sid)
+    if built == "failed":
+        raise InputError(f"{sid}: scenes/build_report.json says the last build failed; fix and rebuild it "
+                         f"(scenes/{sid}.failed.blend) before rendering")
     blender = blender_binary(args.blender)
 
     # 1. Inspect the .blend (frame range, camera, fps, base resolution) without rendering.

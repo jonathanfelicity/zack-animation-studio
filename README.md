@@ -17,13 +17,16 @@ You ask for a video in plain language. Claude, acting as production manager, the
 
 It stops for your approval at five checkpoints: **topic**, **script**, **storyboard**, **visual style** (only for a new style or a major change) and **final video**. It never publishes anything.
 
-> **Status: Phases 1–2 of 9 complete.**
+> **Status (2026-12-12): Phases 1–8 built and tested on this machine; Phase 9 (the Jupiter video) is waiting at its first approval gate.**
 >
-> **Built:** the architecture, pipeline v2, 32 schemas, the studio CLI, 25 skills, 5 subagents, hooks and rules.
+> **Proven end to end** on a 4-scene demo: draft narration → measured timeline → headless Blender build from JSON → preview and final EEVEE renders (resumable, recovered from a hard kill) → procedural SFX/music and mix (−14 LUFS) → caption overlay + SRT → 1080×1920 H.264 MP4 → automated QC. 247 unit tests pass.
 >
-> **Tested:** the CLI, schemas, hooks and the research, script-check and caption tools all have unit tests.
+> **Not done yet:**
+> - Real ElevenLabs narration. The key is set but cannot read the subscription, voices or models (401), so no voice is chosen and no credits have been spent.
+> - MPFB/Mixamo character import. Characters are procedural for now.
+> - The Jupiter production itself.
 >
-> **Not built yet:** Blender automation, ElevenLabs, assembly and the automated QC tooling (Phases 5–8). Their skills say "tooling not built yet" rather than pretending. See [Roadmap](#roadmap).
+> The demo video is a pipeline test, not a deliverable: it uses the non-commercial macOS draft voice, so QC blocks it.
 
 ## Requirements
 
@@ -36,7 +39,8 @@ It stops for your approval at five checkpoints: **topic**, **script**, **storybo
 | Blender MCP extension (Blender Lab) | live inspection by Claude | ✓ |
 | FFmpeg + ffprobe | assembly, QC | 9.1 ✓ (no libass/libfreetype, see [Captions](#captions)) |
 | yt-dlp | reference metadata and captions | ✓ |
-| ElevenLabs account + API key | narration (Phase 6) | key not set |
+| ElevenLabs account + API key | final narration | key set; lacks read scopes (401 on subscription/voices/models, 2026-12-12) |
+| macOS `say` | free draft narration for previews and tests (non-commercial, never delivered) | ✓ |
 | MPFB (MakeHuman for Blender) | optional human characters | not installed, ask first |
 | Mixamo (free Adobe account, web) | optional rigs and motion clips | manual download |
 
@@ -68,11 +72,27 @@ uv run scripts/pipeline/studio.py validate-file <file> --schema <name>
 uv run scripts/pipeline/studio.py stage <slug> <stage> start|done|fail|reset [--note …]
 uv run scripts/pipeline/studio.py approve <slug> topic|script|storyboard|style|final --note "…"
 uv run scripts/pipeline/studio.py request-changes <slug> <gate> --note "…"
-uv run scripts/pipeline/studio.py report <slug> [--json]  # time and attempts per stage
+uv run scripts/pipeline/studio.py report <slug> [--json] [--full]  # time, attempts and billed costs per stage
+uv run scripts/pipeline/studio.py script-stats <slug>     # words, per-segment spoken estimate, readability (read-only)
+uv run scripts/pipeline/studio.py qc <slug> [--preview]   # automated video QC → qc/qc_report.json + .md
+uv run scripts/pipeline/studio.py resume <slug>           # diagnose interrupted work, print recovery commands (changes nothing)
+uv run scripts/pipeline/studio.py deliver <slug>          # copy approved deliverables to output/final/<slug>/ (never uploads)
 uv run scripts/pipeline/studio.py log <slug> "message"
 ```
 
-Domain tools have their own CLIs and READMEs: `scripts/research/` (backlog, reference fetch, claim ledger, analytics import), `scripts/qc/` (script checker, first-listen packet) and `scripts/captions/` (caption builder).
+Domain tools have their own CLIs and READMEs:
+
+| Folder | Tools |
+|---|---|
+| `scripts/research/` | reference fetch (yt-dlp), transcript metrics, topic backlog, claim ledger, analytics import |
+| `scripts/qc/` | script checker, first-listen packet, video QC checks |
+| `scripts/storyboard/` | storyboard markdown, contact-sheet grid, style sheet |
+| `scripts/blender/` | headless scene build from the JSON plans, scene inspection, blocking renders |
+| `scripts/audio/` | ElevenLabs TTS (dry run by default), voice listing, macOS draft voice, timeline, procedural SFX/music, mix |
+| `scripts/plans/` | re-time plans after the narration timing changes |
+| `scripts/rendering/` | resumable per-scene render runner, frame checks, benchmarks |
+| `scripts/captions/` | caption builder, Blender caption overlay |
+| `scripts/editing/` | FFmpeg assembly, contact sheets |
 
 ## How it works
 
@@ -169,10 +189,10 @@ See [decisions/0007](docs/decisions/0007-captions-without-libass.md).
 |---|---|---|
 | 1 | Machine inspection & architecture ([assessment](docs/architecture/technical-assessment.md), [plan](docs/architecture/overview.md)) | ✅ done |
 | 2 | Claude Code foundation: rules, 25 skills, 5 agents, hooks, pipeline v2, schemas, CLI, tests | ✅ done |
-| 3 | Research & storytelling: reference analysis on real Shorts, topic shortlist, ledger, script checks | next |
-| 4 | Storyboard & visual design: boards, style sheets, contact sheets | — |
-| 5 | Blender automation: build framework, cameras, environments, characters, animation, VFX, lighting, resumable renders | — |
-| 6 | ElevenLabs & sound: TTS with timestamps, timeline lock, cost tracking, SFX/music, mixing | — |
-| 7 | Video editing: FFmpeg assembly, transitions, caption overlay, exports | — |
-| 8 | Quality control: automated checks, preview review, resume, delivery, time/cost report | — |
-| 9 | First complete video: "What Happens If You Fall Into Jupiter?" (30–45 s) | — |
+| 3 | Research & storytelling: reference analysis on real Shorts, topic shortlist, ledger, script checks | ✅ tooling; 3 Shorts analysed, Jupiter shortlist made. Ledger + script wait for the topic gate |
+| 4 | Storyboard & visual design: boards, style sheets, contact sheets | ✅ done |
+| 5 | Blender automation: build framework, cameras, environments, characters, animation, VFX, lighting, resumable renders | ✅ done (procedural characters; MPFB/Mixamo import not built) |
+| 6 | ElevenLabs & sound: TTS with timestamps, timeline lock, cost tracking, SFX/music, mixing | ◐ tooling tested; real ElevenLabs narration waits for key scopes, a voice and cost approval |
+| 7 | Video editing: FFmpeg assembly, transitions, caption overlay, exports | ✅ done |
+| 8 | Quality control: automated checks, preview review, resume, delivery, time/cost report | ✅ done |
+| 9 | First complete video: "What Happens If You Fall Into Jupiter?" (30–45 s) | ⏸ topic gate |

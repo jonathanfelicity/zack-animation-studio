@@ -54,7 +54,11 @@ def build(ctx, definition: dict, params: dict, seed: int, res) -> None:
     def height(x: float, y: float) -> float:
         d0 = math.hypot(x, y)
         calm = min(1.0, max(0.25, (d0 - hero_r * 0.5) / hero_r))
-        h = base(x, y) * 0.6 * calm + fine(x, y) * 0.04
+        # Hero disc is level with z = 0 (plans put ground_z 0 there): relief fades in from 0.35 to
+        # 1.0 x hero_radius_m, leaving only ~5 mm of texture under the action.
+        u = min(1.0, max(0.0, (d0 - hero_r * 0.35) / (hero_r * 0.65)))
+        w = u * u * (3 - 2 * u)
+        h = (base(x, y) * 0.6 * calm + fine(x, y) * 0.04) * w + fine(x, y) * 0.005 * (1 - w)
         for cx, cy, r, depth in craters:
             d = math.hypot(x - cx, y - cy)
             if d < r:

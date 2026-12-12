@@ -106,9 +106,9 @@ Tell the production manager: the effect count by cost, any `high` effects and th
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI validate / stage / status (incl. vfx cross-checks) | available | `scripts/pipeline/studio.py` |
-| Recipe functions `ghost_trail`, `air_streaks`, `measure_line`, `cutaway_plane`, `rim_atmosphere` | **tested** headless on Blender 5.2.2 (2026-12-12): self-test 9/9 checks, including one EEVEE frame | `scripts/vfx_recipes_sample.py -- --selftest` |
-| `regolith_puff`, `exploded_view`, `heat_haze`, `shockwave`, `glow`, `scale_ladder`, `time_ticker`, `cross_section` | **documented only** (methods and API names in the reference, not yet run) | `references/vfx-recipes.md` |
-| FX pass inside scene_build (reads plans/vfx.json) | planned, Phase 5 | `scripts/blender/vfx/` |
+| Recipe functions `ghost_trail`, `air_streaks`, `measure_line`, `cutaway_plane`, `rim_atmosphere`, `ballistic_burst` (regolith_puff) | **tested** headless on Blender 5.2.2 (2026-12-12): moved to `scripts/blender/vfx/`; the sample is now a thin wrapper whose self-test still passes 9/9 | `scripts/blender/vfx/`, `scripts/vfx_recipes_sample.py -- --selftest` |
+| `exploded_view`, `heat_haze`, `shockwave`, `glow`, `scale_ladder`, `time_ticker`, `cross_section` | **documented only** (methods and API names in the reference, not yet run) | `references/vfx-recipes.md` |
+| FX pass inside scene_build (reads plans/vfx.json) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lib/vfx.py` |
 | Measured cost per recipe on M5 | not measured yet: cost ratings are estimates until Phase 5 renders | `references/vfx-recipes.md` |
 
 ## References

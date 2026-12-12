@@ -40,25 +40,27 @@ Turns the approved script into finished narration and locks the film's timing. Y
 
 1. **Check gates and inputs.**
    `uv run scripts/pipeline/studio.py status <slug>`: the storyboard approval must be `approved` and not void (hash unchanged). Then `uv run scripts/pipeline/studio.py validate <slug> --stage script`. Stop if either fails.
-2. **Check the key without revealing it.** `test -n "$ELEVENLABS_API_KEY" && echo "key: set" || echo "key: not set"`. If it is unset, check that a `.env` exists at the studio root (`test -f .env`) without reading or printing it. If neither exists, stop and ask the user to add the key to `.env` (see `references/elevenlabs-api.md` §Key handling).
-3. **Licence check (blocking for monetized work).** Read `brief.monetized`. Determine the account's plan tier (the subscription endpoint in `references/elevenlabs-api.md`, or ask the user). Fill `license_check` per `references/licensing-and-cost.md`. If `monetized` is true and commercial use is not confirmed for the current plan, **stop and ask the user**. Do not generate.
-4. **Cast the voice.** Load `settings.voice_profile` from `config/voices.json`. If `voice_id` is still `REPLACE_WITH_VOICE_ID`, list the account's voices (`scripts/audio/list_voices.py`, P5), shortlist 3 that fit the persona in `script.json → voice_direction` and `config/house-style.md §10`, and audition the hook sentence only (≈50 characters each). Present the takes and let the user choose. Record the chosen `voice_id`/`voice_name` in the profile (ask before editing `config/voices.json`, which is shared config).
+2. **Check the key without revealing it.** `uv run scripts/pipeline/studio.py doctor` reports presence only. If the key is missing, stop and ask the user to add it themselves (see `references/elevenlabs-api.md` §Key handling).
+3. **Licence check (blocking for monetized work).** `uv run scripts/audio/elevenlabs_tts.py --project <slug> --check-account` (free reads, no billed call) prints the plan, commercial use and remaining credits, or says the key cannot read them. Fill `license_check` per `references/licensing-and-cost.md`. The script does this itself when it generates. If `monetized` is true and commercial use is not confirmed for the current plan, **stop and ask the user**. The script refuses to generate in that case.
+4. **Cast the voice.** Load `settings.voice_profile` from `config/voices.json`. If `voice_id` is still `REPLACE_WITH_VOICE_ID`, list the account's voices (`uv run scripts/audio/list_voices.py --propose`, free), shortlist 3 that fit the persona in `script.json → voice_direction` and `config/house-style.md §10`, and audition the hook sentence only (`elevenlabs_tts.py --audition VOICE_ID`, billed, ≈50 characters each, after a cost yes). Present the takes and let the user choose. Record the choice with `list_voices.py --set-profile <profile> --voice-id <id> --confirmed --note "<their words>"`. Billed generation refuses a voice that is not `confirmed`. If the key cannot read voices, the user can copy an id from the website: add `--no-verify --voice-name <name>`.
 5. **Prepare TTS text per segment** (`references/voice-direction.md` §Writing for TTS):
    - Join the segment's sentences in order with single spaces.
    - Apply every `script.json → pronunciations` substitution (`term` → `say_as`), whole-word, case-preserving.
    - Expand numbers, units, symbols and abbreviations that the voice might misread ("1971" stays as is; "−180 °C" → "minus one hundred eighty degrees Celsius").
    - The result is `text_sent`. Never edit `script.json` to fix pronunciation; it stays the human-readable original.
-6. **Estimate cost.** Sum `len(text_sent)` over all segments, double it as a regeneration allowance, and compare with remaining quota. Tell the production manager the number before generating anything over ~5,000 characters.
-7. **Generate in scene order** with `scripts/audio/elevenlabs_tts.py` (P5) or the documented HTTP call:
-   - Use the with-timestamps endpoint so every file has alignment data.
-   - Use request stitching: pass `previous_text`/`next_text` (neighbour segments' `text_sent`) and the previous segment's request id, so prosody flows across cuts.
-   - Retry 429 and 5xx with the backoff in `config/voices.json → api.retry_backoff_s`. Never retry 401 or 422; fix the cause.
-   - Save `narration/audio/sNN.mp3` and `narration/alignment/sNN.json` atomically (write `.part`, then rename).
-8. **Measure, don't trust.** For each file, measure the duration by decoding:
-   `ffprobe -v error -show_entries format=duration -of csv=p=0 narration/audio/s01.mp3`, cross-checked with the alignment's last `character_end_times_seconds`. Record `duration_s`, `sample_rate`, `sha256`, `characters`, `request_id`, `attempts`.
+6. **Estimate cost (dry run, the default).** `uv run scripts/audio/elevenlabs_tts.py --project <slug>` prints per-scene characters, which scenes would be generated or reused, and "N characters × rate ≈ N credits (budget 2N with one retake each)". Show it to the user and get an explicit yes before any billed call. Tell the production manager before generating anything over ~5,000 characters.
+7. **Generate in scene order** with `uv run scripts/audio/elevenlabs_tts.py --project <slug> --confirm-cost`. The script:
+   - uses the with-timestamps endpoint, so every file has alignment data;
+   - uses request stitching (fresh neighbour request ids, else neighbour text; never for `eleven_v3`);
+   - retries 429/5xx/network errors with the backoff in `config/voices.json → api.retry_backoff_s` and `Retry-After`, and stops on 401/403/quota;
+   - writes `narration/audio/sNN.<ext>` and `narration/alignment/sNN.json` atomically, rewrites `narration.json` after each segment, and appends each billed call to `logs/costs.jsonl`;
+   - regenerates only segments whose text, voice, model or settings changed, or that failed or went missing (`--scenes s02 --force` for a deliberate retake);
+   - refuses before the storyboard gate is approved (`--allow-without-gate "<reason>"` is for tooling tests only and is logged).
+8. **Measure, don't trust.** The script measures each file's duration by decoding it (not the container header) and records `duration_s`, `sample_rate`, `sha256`, `characters`, `credits`, `request_id`, `attempts`, `text_hash`. Spot-check the alignment's last `character_end_times_seconds` against the duration.
 9. **Listen-through QC** (`templates/narration-review.md`): mispronunciations, clipped first syllable, breaths or clicks, tone drift between scenes, dead air over 0.6 s inside a segment (`silencedetect`, see quality-control-director `references/automated-checks.md`), and duration within ±25 % of `script.json → segments[].estimated_duration_s`. Regenerate only the failing segments. Re-stitching with the same neighbours keeps continuity.
 10. **Write `narration/narration.json`** with `script_hash` = sha256 of `script/script.json`, `total_duration_s`, `total_characters` and the `license_check` block.
-11. **Compute the timing lock** with `uv run scripts/pipeline/studio.py timeline <slug>` (P5). Until it exists, compute by hand using the rules in `references/voice-direction.md` §Timing lock: frames = ceil((pre + audio + post) × fps), post-roll absorbs the rounding, scenes are contiguous from frame 1, and sentence times come from the alignment plus pre-roll. Set `narration_hash` = sha256 of `narration/narration.json`.
+11. **Compute the timing lock** with `uv run scripts/audio/timeline.py --project <slug>`. It applies the rules in `references/voice-direction.md` §Timing lock (frames = ceil((pre + audio + post) × fps), post-roll absorbs the rounding, scenes contiguous from frame 1, sentence times from the alignment plus pre-roll) and sets `narration_hash`.
+    *Draft timing before the real narration:* `uv run scripts/audio/local_tts.py --project <slug>` voices the script with macOS `say` (free, offline). It writes `provider: "macos_say"`, `draft: true`, `commercial_use: "not_allowed"` (Apple SLA: personal, non-commercial use only). Use it for previews and pipeline tests only, never deliverable. Its per-character timing is estimated. Re-run `timeline.py` and re-time downstream plans once the ElevenLabs narration exists.
 12. **Validate and hand off.**
     `uv run scripts/pipeline/studio.py validate <slug> --stage narration` and fix everything it reports, then mark the stage done (see Handoff).
 
@@ -106,13 +108,15 @@ Without a project: give a script (plain text or a `script.json`), pick a profile
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI: `validate`, `stage`, `status` | available (Phase 1) | `scripts/pipeline/studio.py` |
-| ElevenLabs TTS client (stdlib urllib, retries, timestamps, stitching) | planned, Phase 5 | `scripts/audio/elevenlabs_tts.py` |
-| Voice lister / auditioner | planned, Phase 5 | `scripts/audio/list_voices.py` |
-| Timeline builder | planned, Phase 5 | `studio.py timeline <slug>` |
-| ffprobe duration measurement | available (ffmpeg 9.1 installed) | `/opt/homebrew/bin/ffprobe` |
-| API key | **not set** on this machine | `ELEVENLABS_API_KEY` / `.env` |
+| ElevenLabs TTS client (stdlib urllib, retries, timestamps, stitching, dry run, cost log) | exists, tested with mocked HTTP (`tests/test_audio.py`); **live billed path untested** | `scripts/audio/elevenlabs_tts.py`, `scripts/audio/elevenlabs_api.py` |
+| Audition (`--audition VOICE_ID`, billed) | exists, untested live | `scripts/audio/elevenlabs_tts.py` |
+| Voice lister / proposer / profile recorder | exists, tested with mocks; the live listing was refused by the key (no `voices_read`) | `scripts/audio/list_voices.py` |
+| Local draft narration (macOS `say`) | exists, tested | `scripts/audio/local_tts.py` |
+| Timeline builder | exists, tested | `scripts/audio/timeline.py` |
+| Duration and loudness measurement | exists, tested (ffmpeg 9.1) | `scripts/audio/audio_common.py` |
+| API key | set and accepted, but **scoped**: free reads of subscription, models and voices return `401 missing_permissions` (checked 2026-12-12) | `ELEVENLABS_API_KEY` (environment or the git-ignored env file) |
 
-No ElevenLabs call has been made from this studio yet. Endpoints and parameters in the references are unverified until Phase 5.
+Endpoints, limits, prices and terms were verified on 2026-12-12 (sources in `references/elevenlabs-api.md`). Live calls made so far: five free GETs (subscription ×2, models ×2, voices ×1), all refused by the key's scope, and **no billed call**. The voice for `narrator_default` is not chosen yet.
 
 ## References
 

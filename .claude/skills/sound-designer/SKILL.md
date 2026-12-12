@@ -108,13 +108,13 @@ Tell the production manager: the cue count, anything still in `missing[]`, any n
 | Tool | Status | Path |
 |---|---|---|
 | Studio CLI: `validate`, `stage`, `status` | available (Phase 1) | `scripts/pipeline/studio.py` |
-| ffmpeg synthesis + prep recipes (whoosh, tick, sub swell, peak-normalise, mono check) | tested 2026-12-12 on ffmpeg 9.1 | `references/sfx-vocabulary.md`, `references/mixing-levels.md` |
-| Mixer / preview renderer (narration + SFX + ambience + music stems) | planned, Phase 6 | `scripts/audio/mix.py` |
-| Final mix + loudness normalisation | planned, Phase 7 (video-editor) | `scripts/editing/assemble.py` |
-| Registry licence audit | planned, Phase 8 | `studio.py qc <slug>` |
+| Procedural SFX and beds (whoosh, tick, subswell, thud, rustle, rise, ping, swell; wind, rumble, drone, outdoor_day) | exists, tested: deterministic per seed, SFX peak −1 dBFS, beds −23 LUFS | `scripts/audio/synth.py` (`--list`, `--recipe … --out …`, `--project <slug>`) |
+| Mixer: narration + SFX + ambience + music stems, ducking, master to −14 LUFS / −1 dBTP, measurements into `sound.json → mix_report` | exists, tested | `scripts/audio/mix.py` |
+| Final mux of the master with picture | Phase 7 (video-editor) | `scripts/editing/` |
+| Registry licence audit | Phase 8 (QC) | `scripts/qc/` |
 | Audacity | **not installed** (optional, manual editing) | n/a |
 
-No library sounds are in `assets/sounds/` yet. The example's music lives in `sound/music.json`, not in `sound.json`.
+**Generated cues.** A cue made by `synth.py` carries `"generated": {"recipe", "seed", "params"?, "duration_s"?}` and `"file": "sound/generated/<asset_id>.wav"`. It is original studio work, so it needs no `assets/registry.json` entry (`sound/generated/manifest.json` records recipe, seed and hash). *Current gap:* `studio.py validate` still warns `sound_unregistered` for them until the cross-check learns about `generated`. Cue length comes from `generated.duration_s`, else the cue's `duration_s`, else the window to the end of its (last spanned) scene. Run `synth.py --project <slug>` after the timeline exists, then `mix.py --project <slug>`. Mix exit code 2 means a target was missed: read `problems`. The example `templates/examples/demo-hammer-feather/sound/sound.json` uses only generated cues. No library sounds are in `assets/sounds/` yet.
 
 ## References
 

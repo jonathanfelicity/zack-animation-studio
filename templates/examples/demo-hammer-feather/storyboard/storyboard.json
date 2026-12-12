@@ -5,8 +5,8 @@
     "project": "demo-hammer-feather",
     "created_by": "storyboard-director",
     "created_at": "2026-12-12T12:00:00Z",
-    "updated_at": "2026-12-12T12:00:00Z",
-    "revision": 2,
+    "updated_at": "2026-12-12T07:54:40Z",
+    "revision": 3,
     "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
   },
   "title": "The Hammer and the Feather",
@@ -574,7 +574,7 @@
       ],
       "vfx": [
         {
-          "type": "text_label",
+          "type": "measure_line",
           "description": "Measure Line in Signal Yellow showing the drop height.",
           "method": "curve with animated bevel end"
         },

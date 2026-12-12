@@ -9,6 +9,7 @@
     "revision": 1
   },
   "provider": "elevenlabs",
+  "draft": false,
   "voice": {
     "profile": "narrator_default",
     "voice_id": "<voice_id>",

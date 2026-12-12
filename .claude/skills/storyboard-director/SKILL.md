@@ -60,7 +60,7 @@ Style order in v2: you board against the house style. visual-style-director writ
 12. **Write the JSON** from `templates/stages/storyboard.json`; top-level `aspect`/`fps` from the brief, `estimated_duration_s` = script total, each beat's `est_start_s`/`est_end_s` estimated from its sentences' word counts (scene-local; narration replaces them with measured times), `style_notes` for anything global (palette shift, recurring device).
 13. **Validate.** `uv run scripts/pipeline/studio.py validate <slug> --stage storyboard`. Cross-checks include ids matching the script, every sentence covered by a beat, and beat ids prefixed by their scene.
 14. **Self-review** against the checklist below, especially "no static scene".
-15. **Write `storyboard/storyboard.md`** from `templates/storyboard.md` by hand (no generator exists). It is the contact sheet in text form until visual contact sheets exist (see Tooling status). Never describe images that have not been rendered.
+15. **Write `storyboard/storyboard.md`** with `uv run scripts/storyboard/render_md.py --project <slug>` (deterministic, from `storyboard.json` and `templates/storyboard.md`), then review it. Render the grey-box blocking contact sheets with `scripts/blender/blocking.py` (see Tooling status) and check each still against its beat. Never describe images that have not been rendered.
 16. **Finish and request approval.** `uv run scripts/pipeline/studio.py stage <slug> storyboard done`, then present storyboard.md and ask the user to approve. Do not run `approve` until they say yes. On feedback: `studio.py request-changes <slug> storyboard --note "…"`, revise, bump `meta.revision`, and repeat.
 
 ## Craft rules

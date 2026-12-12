@@ -5,9 +5,9 @@
     "project": "demo-hammer-feather",
     "created_by": "character-designer",
     "created_at": "2026-12-12T12:00:00Z",
-    "updated_at": "2026-12-12T12:00:00Z",
-    "revision": 1,
-    "notes": "Illustrative example fixture (Phase 1). No audio, .blend or render files exist."
+    "updated_at": "2026-12-12T09:00:00Z",
+    "revision": 2,
+    "notes": "Illustrative example fixture (v2). Theo comes from the character library; the astronaut request is built per scene by scripts/blender/characters/astronaut.py."
   },
   "characters": [
     {
@@ -15,22 +15,31 @@
       "library_id": "theo",
       "role": "Audience stand-in who poses the question and runs the drop on Earth",
       "wardrobe": "utility_jacket",
-      "scenes": ["s01", "s02"],
+      "scenes": [
+        "s01",
+        "s02"
+      ],
       "per_scene_state": [
         {
           "scene_id": "s01",
           "state": "Standing centre lawn; hammer in right hand, feather in left; raises both to head height",
           "expression": "curious",
-          "props": ["hammer", "feather"]
+          "props": [
+            "hammer",
+            "feather"
+          ]
         },
         {
           "scene_id": "s02",
           "state": "Holds both objects at head height, then opens both hands to release them",
           "expression": "surprise",
-          "props": ["hammer", "feather"]
+          "props": [
+            "hammer",
+            "feather"
+          ]
         }
       ],
-      "notes": "Library status is 'concept': Theo needs the Phase 4 build (MPFB + Mixamo + shape keys) or a procedural stand-in before s01/s02 can render. Face only matters in s01 (push-in to medium close)."
+      "notes": "Library status is 'rigged': Theo is built procedurally by scripts/blender/characters/theo.py (utility_jacket wardrobe, IK hands, face shape keys). Face only matters in s01 (push-in to medium close)."
     }
   ],
   "requests": [

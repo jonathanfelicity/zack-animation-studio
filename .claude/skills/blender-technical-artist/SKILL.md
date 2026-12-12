@@ -133,13 +133,13 @@ Keep the same naming and collections so standalone work can later join a product
 |---|---|---|
 | Studio CLI (status, validate, stage, next, log) | exists (Phase 1) | `scripts/pipeline/studio.py` |
 | Build-pass template | exists, tested headless on Blender 5.2.2 (ok, idempotent rerun, warnings, failure, bad-args exit codes) | `.claude/skills/blender-technical-artist/templates/build_pass.template.py` |
-| Scene build driver | planned (Phase 3) | `scripts/blender/build_scene.py` |
-| Build passes library | planned (Phase 3) | `scripts/blender/lib/` |
-| Scene inspector (headless validation and report) | planned (Phase 3) | `scripts/blender/inspect_scene.py` |
-| Environment recipes | planned (Phase 4) | `scripts/blender/environments/<recipe>.py` |
-| Character import (MPFB/Mixamo) | planned (Phase 4) | `scripts/blender/characters/` |
-| Procedural animation recipes | planned (Phase 4) | `scripts/blender/animation/` |
-| Lighting presets | planned (Phase 4) | `scripts/blender/lighting/presets.py` |
+| Scene build driver | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/build_scene.py` |
+| Build passes library (9 passes incl. V01–V24 validation) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lib/` |
+| Scene inspector (JSON dump) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/inspect_scene.py` |
+| Environment recipes (backyard_lawn, lunar_surface tested; studio_void, gas_giant_bands, cloud_deck exist, untested in a project) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/environments/` |
+| Procedural characters (Theo, astronaut) + prop library | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`). MPFB/Mixamo import: not built | `scripts/blender/characters/`, `scripts/blender/props/` |
+| Procedural animation recipes | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/animation/` |
+| Lighting presets | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/lighting/presets.py` |
 | Blender Lab MCP extension 1.0.3 | installed, **untested** (Blender not running in Phase 1) | `~/Library/Application Support/Blender/5.2/extensions/user_default/mcp` |
 | BlendRelay MCP tools | available in session, **untested** | `mcp__blendrelay__*` |
 

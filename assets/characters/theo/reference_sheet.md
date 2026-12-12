@@ -4,12 +4,13 @@
 
 | Field | Value |
 |---|---|
-| Status | **concept** (spec only; no 3D file yet) |
+| Status | **rigged** (procedural build, tested in headless EEVEE renders, Phase 5) |
 | Archetype | Everyman protagonist / audience stand-in |
 | First used in | `demo-hammer-feather` (example fixture), scenes s01–s02 |
-| Build path | MPFB base mesh → stylise to 6.5 heads → Mixamo auto-rig → shape-key face (Phase 4) |
+| Built by | `scripts/blender/characters/theo.py` (procedural `bpy`; no third-party mesh or rig) |
+| Build path | Procedural: rigid body parts (lathe, capsule and ellipsoid meshes) parented to a custom armature, smooth single-shell head, shape-key face. The MPFB + Mixamo path is no longer the plan. |
 | Owner skill | character-designer |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-12 (Phase 5 build) |
 
 ## 1. One-line description
 
@@ -30,7 +31,7 @@ A curious, good-humoured man in his late twenties who runs the experiments for t
 - Hair mass: short crop with one soft wave swept up and to his **left**, giving an asymmetric bump on the head outline.
 - Signature garment: boxy utility jacket with two chest flap pockets and a stand-up collar.
 - Accessory: none (props come from the story).
-- Silhouette test (128 px, 3 poses): ☐ not yet run (no mesh).
+- Silhouette test (128 px, 3 poses): ☐ not yet run (the mesh now exists; test still to do).
 
 ## 4. Colour
 
@@ -62,16 +63,19 @@ A curious, good-humoured man in his late twenties who runs the experiments for t
 
 stand_neutral, stand_confident, hold_two_objects_up, point_forward, present_open, shrug, thinking_chin, hands_on_head, recoil, look_up_awe, fall_flail, float_spread
 
-## 8. Rig (planned)
+## 8. Rig (built, Phase 5)
 
 | Item | Value |
 |---|---|
-| Rig type | mixamo |
-| Skeleton | mixamo_standard |
-| Root bone | `mixamorig:Hips` |
-| Facial | shape_keys |
-| Scale note | Keep the imported armature scale; place via a root empty |
-| Verified clips | none yet |
+| Rig type | custom (`studio_procedural_v1`), 20 bones: root, hips, spine, chest, neck, head, and per side upper_arm, forearm, hand, fingers, thigh, shin, foot |
+| Controls | 2-bone IK on each arm (`<armature>_ik_hand_L/R_ctrl` empties plus poles), an aim target for head/neck look-ats, a finger-curl channel per hand |
+| Root bone | `root` |
+| Facial | 17 shape keys on the face mesh (the 9 expressions plus the 8 component keys above), all 0 at rest |
+| Scale note | Built at 1.78 m, armature scale 1.0; placed through `plans/animation.json → placements`, never by applying scale |
+| Mixamo | Not compatible (no retargeting): `mixamo_clip` tracks are refused by the build |
+| Verified in renders | stand_neutral, IK two-hand hold (hammer and feather), breathing idle, look-at switch, curious, blinks |
+
+**Not built yet:** the `spacesuit_white` wardrobe (space scenes use the generic astronaut character instead), the teeth gap, and the poses stand_confident, hold_two_objects_up (done with IK keys instead), present_open, shrug, thinking_chin and hands_on_head. Built poses: stand_neutral, point_forward, look_up_awe, fall_flail, float_spread, recoil.
 
 ## 9. Continuity rules
 
@@ -88,14 +92,14 @@ stand_neutral, stand_confident, hold_two_objects_up, point_forward, present_open
 - [x] No borrowed costume, uniform, logo, insignia or readable text.
 - [x] Not designed after any other channel's recurring character.
 - [x] Name "Theo" is a common given name, not tied to a famous animated character in this genre. Re-check before branding use.
-- [ ] Source assets registered: pending (nothing built yet).
+- [x] Source assets registered: not needed (procedural studio code, no third-party files).
 
 ## 11. Source files and licences
 
 | File | Source | Licence | Registry id |
 |---|---|---|---|
-| (none yet) | — | Original design; MPFB base (stated CC0, verify) and Mixamo rig (Adobe terms, verify) when built | — |
+| `scripts/blender/characters/theo.py` (+ `rig.py`, `face.py`) | studio code, generated at build time | original procedural work, commercial use allowed | — (procedural, no registry entry) |
 
 ## 12. Turnaround and renders
 
-Not produced yet (requires the Phase 4 build).
+No turnaround sheet yet. Phase 5 exit-test stills of the demo scenes (EEVEE, 50 %) show the build; a proper front/side/back turnaround is still to do.

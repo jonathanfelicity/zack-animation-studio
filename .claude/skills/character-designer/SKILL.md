@@ -127,15 +127,16 @@ Do not use for:
 | Tool | Status | Path / command |
 |---|---|---|
 | Studio CLI: validate, validate-file, stage, status, next | Phase 1, available | `uv run scripts/pipeline/studio.py …` |
-| Character schema + library entry `theo` (concept) | Phase 1, available | `schemas/character.schema.json`, `assets/characters/theo/` |
-| Character import scripts (MPFB/Mixamo FBX → library .blend) | planned (Phase 4) | `scripts/blender/characters/` |
-| Scene inspection (verify a character in a built scene) | planned (Phase 3) | `scripts/blender/inspect_scene.py` |
+| Character schema + library entry `theo` (status `rigged`) | available | `schemas/character.schema.json`, `assets/characters/theo/` |
+| Procedural Theo (mesh, 20-bone rig, IK hands, 17 shape keys) and generic astronaut | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/characters/` |
+| Character import scripts (MPFB/Mixamo FBX → library .blend) | not built | — |
+| Scene inspection (verify a character in a built scene) | exists, tested headless on Blender 5.2.2 (2026-12-12, demo example, `tests/test_blender_build.py`) | `scripts/blender/inspect_scene.py` |
 | MPFB (MakeHuman in Blender) | **not installed**. Install is a Phase 4 decision; ask the user | Blender Extensions |
 | MakeHuman standalone | not installed. Fallback only | — |
 | Mixamo | web service, manual browser download by the user | mixamo.com |
 | Blender FBX importer | available (verified on 5.2.2) | `bpy.ops.import_scene.fbx` |
 
-No character has been modelled or rigged yet. Theo exists as a `concept` spec only.
+Theo is built procedurally at scene-build time (utility_jacket wardrobe only; spacesuit_white, the teeth gap and several listed poses are not built). Mixamo clips cannot drive this rig.
 
 ## References
 

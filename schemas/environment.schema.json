@@ -48,6 +48,10 @@
         "type": { "type": "string", "enum": ["none", "mist_pass", "world_volume", "local_volume", "fog_cards"] },
         "density": { "type": "number", "minimum": 0 },
         "color": { "$ref": "common.schema.json#/$defs/color_hex" },
+        "start_m": { "type": "number", "minimum": 0, "description": "mist_pass: distance where mist starts." },
+        "depth_m": { "type": "number", "exclusiveMinimum": 0, "description": "mist_pass: distance over which mist reaches full strength." },
+        "falloff": { "type": "string", "enum": ["LINEAR", "QUADRATIC", "INVERSE_QUADRATIC"], "description": "mist_pass falloff curve." },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 1, "description": "mist_pass: how much the mist colour replaces the image at full depth." },
         "notes": { "type": "string" }
       }
     },
